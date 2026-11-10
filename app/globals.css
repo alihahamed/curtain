@@ -730,9 +730,13 @@
   z-index: 30;
   translate: -100% 0;
   opacity: 0;
+  scrollbar-width: none;
   transition-property: translate, opacity;
   transition-duration: 380ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.stage-docs::-webkit-scrollbar {
+  display: none;
 }
 .stage-docs-open {
   translate: 0 0;
@@ -751,8 +755,69 @@
     transition-duration: 420ms;
   }
   .stage-docs-open {
-    width: min(50vw, 34rem);
+    width: min(54vw, 40rem);
   }
+}
+
+/* The sections arrive after the panel does, one behind the next. Each block
+   carries its own place in the queue as --i, so the order survives the ones
+   that only some transitions have (colour). */
+@keyframes docs-in {
+  from { opacity: 0; translate: 0 14px; }
+}
+.stage-docs-open .docs-in {
+  animation: docs-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(150ms + var(--i, 0) * 55ms);
+}
+/* Closed, the panel is inert — hold the sections where they start so they do
+   not flash into place on the way out. */
+.stage-docs:not(.stage-docs-open) .docs-in {
+  opacity: 0;
+}
+
+/*
+ * Code colour. The one place on the site where colour carries content rather
+ * than state (design.md), because a code block that reads like an editor is
+ * worth more than the consistency. One hue per role, held across both themes.
+ */
+.code-block {
+  --tok-plain: #d6deeb;
+  --tok-keyword: #c792ea;
+  --tok-string: #c3e88d;
+  --tok-tag: #7fdbca;
+  --tok-component: #ffcb6b;
+  --tok-attr: #82aaff;
+  --tok-number: #f78c6c;
+  --tok-punct: #7a8794;
+  --tok-comment: #637777;
+  background: color-mix(in oklab, var(--foreground) 3%, transparent);
+  color: var(--tok-plain);
+}
+:root:not(.dark) .code-block {
+  --tok-plain: #1c1b1a;
+  --tok-keyword: #7c3aed;
+  --tok-string: #15803d;
+  --tok-tag: #0f766e;
+  --tok-component: #b45309;
+  --tok-attr: #1d4ed8;
+  --tok-number: #c2410c;
+  --tok-punct: #6f675a;
+  --tok-comment: #8a8270;
+}
+.tok-keyword { color: var(--tok-keyword); }
+.tok-string { color: var(--tok-string); }
+.tok-tag { color: var(--tok-tag); }
+.tok-component { color: var(--tok-component); }
+.tok-attr { color: var(--tok-attr); }
+.tok-number { color: var(--tok-number); }
+.tok-punct { color: var(--tok-punct); }
+.tok-comment { color: var(--tok-comment); font-style: italic; }
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 /* Sliders take the accent instead of the browser's blue. */
 input[type='range'] {
@@ -772,4 +837,5 @@ input[type='range'] {
 @media (prefers-reduced-motion: reduce) {
   .stage-docs { transition: none; }
   .stage-props { animation: none; }
+  .stage-docs-open .docs-in { animation: none; }
 }

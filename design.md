@@ -28,6 +28,7 @@ The rules the site is built to. Short on purpose; it grows as decisions are made
 - Dark by default. The page is near-black, `#0a0a0a`.
 - The transitions carry the colour; the page around them stays quiet.
 - One accent, `#ff0055`, taken from Ali's desktop scheme. It marks state, never content: focus rings, the selected row in search, text selection. As a fill it is solid with white on it, never a tint; hover goes a shade deeper. Headings, body and links stay in the foreground colour.
+- **Code is the one exception.** A code block is syntax-coloured like an editor — keyword, string, tag, component, attribute, number, each its own hue, held across both themes as `--tok-*` in `globals.css`. Colour carries content there because a block that reads like an editor is worth more than the consistency. Nowhere else on the site gets a second hue, and the accent stays out of code entirely.
 
 ## Surfaces
 
@@ -97,7 +98,9 @@ Before a UI change lands, walk this once: nested corners are concentric, icons s
 - A transition's own page is the transition, playing across the whole screen. It has its own layout with no navbar and no footer; nothing sits over the transition but the title panel and the island.
 - The demo waits rather than looping: it plays when you click the stage or press Play, so what you watch is what you asked for.
 - One island at the bottom holds everything: show or hide the docs, play, the props panel, the install command, and the two neighbours. No theme toggle; the stage is for watching. Arrow keys move between transitions, R replays, D opens the docs.
-- The docs slide in from the left and the transition keeps playing in what is left of the screen. On a phone they cover it as a sheet.
+- The docs slide in from the left and the transition keeps playing in what is left of the screen. On a phone they cover it as a sheet. No scrollbar, in the panel or in a code block inside it.
+- Each docs section is numbered and sits under a hairline that runs to the edge, so the eye finds a section before it reads one. Body text is 15px at 75% — read, not skimmed past. Props are rows, never a table; a table carried a minimum width and scrolled sideways inside the panel.
+- The sections arrive after the panel does, each one behind the last, a block every 55ms. The panel is what moves; the words only catch up.
 - The props panel is a plain list, one control per row, with no scrollbar in sight.
 - Changing a prop reloads the frame with it in the query, so what plays is what the props say.
 - The title sits on its own panel, since the demo page behind it brings its own colours.

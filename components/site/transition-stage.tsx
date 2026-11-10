@@ -70,12 +70,14 @@ export function TransitionStage({
         inert={!showDocs}
         className={`stage-docs overflow-y-auto border-border bg-background ${showDocs ? 'stage-docs-open' : ''}`}
       >
-        <div className="w-full overflow-x-hidden px-6 pt-24 pb-28 sm:px-8">
-          <Link href="/transitions" className="footer-link text-sm text-foreground/60">
-            All transitions
-          </Link>
-          <h1 className="mt-4 font-heading text-[clamp(2rem,1.6rem+1.4vw,2.75rem)] leading-[1.05] tracking-[-0.015em]">{name}</h1>
-          <p className="mt-3 text-foreground/65 text-pretty">{tagline}</p>
+        <div className="w-full overflow-x-hidden px-6 pt-20 pb-28 sm:px-9">
+          <header className="docs-in" style={{ '--i': 0 } as React.CSSProperties}>
+            <Link href="/transitions" className="footer-link text-[13px] text-foreground/50">
+              All transitions
+            </Link>
+            <h1 className="mt-3 font-heading text-[clamp(2rem,1.6rem+1.4vw,2.75rem)] leading-[1.05] tracking-[-0.015em]">{name}</h1>
+            <p className="mt-3 text-[15px] leading-[1.6] text-foreground/70 text-pretty">{tagline}</p>
+          </header>
           {docs}
         </div>
       </aside>
