@@ -1,5 +1,5 @@
-import { LowTide } from '@/components/site/posters/tide'
+import { DemoPage } from '@/components/site/demo-page'
 
 export default function A() {
-  return <LowTide href="/preview/riser/b" />
+  return <DemoPage slug="riser" />
 }

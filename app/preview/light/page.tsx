@@ -1,5 +1,5 @@
-import { Noon } from '@/components/site/posters/noon'
+import { DemoPage } from '@/components/site/demo-page'
 
 export default function A() {
-  return <Noon href="/preview/light/b" />
+  return <DemoPage slug="light" />
 }

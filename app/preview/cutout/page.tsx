@@ -1,5 +1,5 @@
-import { Deep } from '@/components/site/posters/deep'
+import { DemoPage } from '@/components/site/demo-page'
 
 export default function A() {
-  return <Deep href="/preview/cutout/b" />
+  return <DemoPage slug="cutout" />
 }

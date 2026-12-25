@@ -1,5 +1,5 @@
-import { Continued } from '@/components/site/posters/to-be'
+import { DemoPage } from '@/components/site/demo-page'
 
 export default function B() {
-  return <Continued href="/preview/spaces" />
+  return <DemoPage slug="spaces" second />
 }

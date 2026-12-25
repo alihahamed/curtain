@@ -1,5 +1,5 @@
-import { ToBe } from '@/components/site/posters/to-be'
+import { DemoPage } from '@/components/site/demo-page'
 
 export default function A() {
-  return <ToBe href="/preview/spaces/b" />
+  return <DemoPage slug="spaces" />
 }

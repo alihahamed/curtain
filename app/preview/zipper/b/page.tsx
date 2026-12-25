@@ -1,9 +1,5 @@
-import { PreviewShell } from '@/components/site/preview-shell'
+import { DemoPage } from '@/components/site/demo-page'
 
 export default function B() {
-  return (
-    <PreviewShell step="two" href="/preview/zipper" accent="#8f887c" layout="stats">
-      Open wide.
-    </PreviewShell>
-  )
+  return <DemoPage slug="zipper" second />
 }

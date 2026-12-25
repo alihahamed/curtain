@@ -1,5 +1,5 @@
-import { OhWell } from '@/components/site/posters/careful'
+import { DemoPage } from '@/components/site/demo-page'
 
 export default function B() {
-  return <OhWell href="/preview/burst" />
+  return <DemoPage slug="burst" second />
 }

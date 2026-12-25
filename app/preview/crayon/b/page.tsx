@@ -1,5 +1,5 @@
-import { Final } from '@/components/site/posters/draft'
+import { DemoPage } from '@/components/site/demo-page'
 
 export default function B() {
-  return <Final href="/preview/crayon" />
+  return <DemoPage slug="crayon" second />
 }

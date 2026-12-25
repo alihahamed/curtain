@@ -1,5 +1,5 @@
-import { Shh } from '@/components/site/posters/shh'
+import { DemoPage } from '@/components/site/demo-page'
 
 export default function A() {
-  return <Shh href="/preview/bands/b" />
+  return <DemoPage slug="bands" />
 }

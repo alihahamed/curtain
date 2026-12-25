@@ -1,5 +1,5 @@
-import { Careful } from '@/components/site/posters/careful'
+import { DemoPage } from '@/components/site/demo-page'
 
 export default function A() {
-  return <Careful href="/preview/burst/b" />
+  return <DemoPage slug="burst" />
 }

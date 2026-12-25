@@ -1,0 +1,156 @@
+import Link from 'next/link'
+import { Suspense, type ReactNode } from 'react'
+import { preload } from 'react-dom'
+import { DemoLight } from '@/components/site/demo-light'
+import { AutoAdvance } from '@/components/site/auto-advance'
+import { PreviewProbe } from '@/components/site/preview-probe'
+import type { Light } from '@/lib/demo-shader'
+
+type Layout = 'centre' | 'frame' | 'split'
+/** Which layout and light each transition is shown on, and the two headlines. Neighbours in the gallery share neither. */
+const demos: Record<string, { layout: Layout; light: Light; evening: string; morning: string }> = {
+  light: { layout: 'centre', light: 'copper', evening: 'Good light for bad weather', morning: 'Mornings need less of it' },
+  bands: { layout: 'centre', light: 'teal', evening: 'Evenings, lit properly', morning: 'Mornings, left alone' },
+  cutout: { layout: 'split', light: 'amber', evening: 'One lamp per corner', morning: 'Some corners can wait' },
+  burst: { layout: 'frame', light: 'blue', evening: 'Stay up a little later', morning: 'Get up a little slower' },
+  origin: { layout: 'centre', light: 'iris', evening: 'Start with one lamp', morning: 'Then do the room' },
+  tear: { layout: 'split', light: 'violet', evening: 'Shades made of paper', morning: 'Or linen, for daylight' },
+  spaces: { layout: 'frame', light: 'copper', evening: 'The room next door', morning: 'And the one after' },
+  slate: { layout: 'centre', light: 'amber', evening: 'Take the long way home', morning: 'Leave the hall light on' },
+  dither: { layout: 'split', light: 'teal', evening: 'Dim is a setting', morning: 'So is off' },
+  concertina: { layout: 'frame', light: 'violet', evening: 'Folds flat, ships small', morning: 'Opens up, stays put' },
+  riser: { layout: 'centre', light: 'blue', evening: 'Low lamps, high ceilings', morning: 'High shelves, low sun' },
+  'film-burn': { layout: 'split', light: 'iris', evening: 'Warm, never hot', morning: 'Bright, never harsh' },
+  zipper: { layout: 'frame', light: 'copper', evening: 'Close the day slowly', morning: 'Open the blinds' },
+  crayon: { layout: 'centre', light: 'iris', evening: 'Drawn by hand first', morning: 'Then made forty times' },
+  push: { layout: 'split', light: 'blue', evening: 'Read one more chapter', morning: 'Put the book down' },
+}
+
+const said = {
+  evening: { text: 'Lamps made slowly, for rooms you stay in after dark.', button: 'See the lamps', thing: 'Tall one, ash', about: 'Dims to nearly nothing', price: '£240' },
+  morning: { text: 'The same lamps, turned down. Most of them go very low.', button: 'See the rooms', thing: 'Short one, oak', about: 'Good beside a kettle', price: '£180' },
+}
+
+const pages = ['Lamps', 'Rooms', 'Journal']
+
+/**
+ * A page for the preview frames: the front of a lamp shop that does not exist,
+ * in one of three layouts, in the site's own type and colours. The first page
+ * is evening and dark, the second morning and paper, so there is no missing the
+ * moment one becomes the other. Sizes are in shares of the frame, so it reads
+ * the same in a card and across a whole screen (globals.css, .demo).
+ *
+ * The whole page is one link, so a click anywhere turns it. Origin grows the
+ * next page out of the thing that was clicked, so there it is the buttons.
+ */
+export function DemoPage({ slug, second = false }: { slug: string; second?: boolean }) {
+  const { layout, light, ...titles } = demos[slug]
+  const time = second ? 'morning' : 'evening'
+  const { text, button, thing, about, price } = said[time]
+  const href = `/preview/${slug}${second ? '' : '/b'}`
+  /** Two sizes. The dots turn to plaid if the browser is left to shrink them into a card. */
+  const image = (dark: boolean) => {
+    const file = `/demo/${light}-${dark ? 'dark' : 'light'}`
+    return { src: `${file}.avif`, srcSet: `${file}-small.avif 512w, ${file}.avif 1600w` }
+  }
+  // The next page has to arrive with its picture already in it.
+  const next = image(second)
+  preload(next.src, { as: 'image', imageSrcSet: next.srcSet, imageSizes: '100vw' })
+
+  const own = slug === 'origin'
+  const action = (words: string) =>
+    own ? (
+      <Link href={href} className="demo-button">
+        {words}
+      </Link>
+    ) : (
+      <span className="demo-button">{words}</span>
+    )
+  const picture = (
+    <div className="demo-light">
+      {/* eslint-disable-next-line @next/next/no-img-element -- already small, and it must be decoded in the frame the page appears */}
+      <img {...image(!second)} sizes="100vw" alt="" decoding="sync" fetchPriority="high" />
+      <DemoLight light={light} dark={!second} />
+    </div>
+  )
+  const nav = pages.map((p) => <span key={p}>{p}</span>)
+  const title = <h1>{titles[time]}</h1>
+
+  const body: Record<Layout, ReactNode> = {
+    centre: (
+      <>
+        {picture}
+        <header>
+          <b>Halden</b>
+          <nav>{nav}</nav>
+          {action('Visit')}
+        </header>
+        <div className="demo-words">
+          {title}
+          <p>{text}</p>
+          {action(button)}
+        </div>
+      </>
+    ),
+    frame: (
+      <>
+        <div className="demo-picture">
+          {picture}
+          <header>
+            <b>Halden</b>
+            <nav>{nav}</nav>
+          </header>
+        </div>
+        <div className="demo-words">
+          {title}
+          <div>
+            <p>{text}</p>
+            {action(button)}
+          </div>
+        </div>
+      </>
+    ),
+    split: (
+      <>
+        <div className="demo-picture">
+          {picture}
+          <div className="demo-thing">
+            <span>
+              {thing}
+              <small>{about}</small>
+            </span>
+            {price}
+          </div>
+        </div>
+        <div className="demo-words">
+          <header>
+            <b>Halden</b>
+            <nav>{nav}</nav>
+          </header>
+          <div>
+            {title}
+            <p>{text}</p>
+            {action(button)}
+          </div>
+        </div>
+      </>
+    ),
+  }
+
+  const cls = `demo demo-${layout} ${second ? 'demo-paper' : ''}`
+  return (
+    <>
+      {own ? (
+        <div className={cls}>{body[layout]}</div>
+      ) : (
+        <Link href={href} className={cls} aria-label={titles[time]}>
+          {body[layout]}
+        </Link>
+      )}
+      <Suspense>
+        <AutoAdvance href={href} />
+      </Suspense>
+      <PreviewProbe />
+    </>
+  )
+}

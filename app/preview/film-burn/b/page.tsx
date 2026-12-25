@@ -1,10 +1,5 @@
-import { PreviewShell } from '@/components/site/preview-shell'
+import { DemoPage } from '@/components/site/demo-page'
 
-/** Steel blue, same mid luminance as page one, for the same reason. */
 export default function B() {
-  return (
-    <PreviewShell step="two" href="/preview/film-burn" accent="#35486b" bg="#4c5f80" fg="#f1f4f9" layout="card" sub="Nothing of the old frame left.">
-      Clean stock.
-    </PreviewShell>
-  )
+  return <DemoPage slug="film-burn" second />
 }

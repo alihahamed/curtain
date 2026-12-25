@@ -1,5 +1,5 @@
-import { Draft } from '@/components/site/posters/draft'
+import { DemoPage } from '@/components/site/demo-page'
 
 export default function A() {
-  return <Draft href="/preview/crayon/b" />
+  return <DemoPage slug="crayon" />
 }

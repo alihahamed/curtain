@@ -1,5 +1,5 @@
-import { Hello } from '@/components/site/posters/shh'
+import { DemoPage } from '@/components/site/demo-page'
 
 export default function B() {
-  return <Hello href="/preview/bands" />
+  return <DemoPage slug="bands" second />
 }

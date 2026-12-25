@@ -1,5 +1,5 @@
-import { High } from '@/components/site/posters/deep'
+import { DemoPage } from '@/components/site/demo-page'
 
 export default function B() {
-  return <High href="/preview/cutout" />
+  return <DemoPage slug="cutout" second />
 }

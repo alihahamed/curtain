@@ -117,18 +117,17 @@ Before a UI change lands, walk this once: nested corners are concentric, icons s
 
 ## Demo pages
 
-The page a transition plays over is half of how the transition looks. On an empty page there is nothing to see being cut.
+The page a transition plays over is half of how the transition looks. It also has to belong to this site, and cost next to nothing.
 
-- The demo site is a theatre that does not exist, called Curtain like the library, and each page is the poster for one of its shows. The titles, the stories and the drawings are ours.
-- They are one family, and they belong to this site. The same light letters as our headings, muted colour, one soft light, a little grain. The first set was flat, bright and heavy; each poster was good alone and wrong in the gallery. Judge a poster in the gallery, at card size, next to the others, and nowhere else first.
-- What holds them together is the material. What keeps them from being a template is that no two are built the same way: a letter becomes the sun, a letter becomes a pin, the title is cut through paper, printed on cloth, folded, left as working drawings, sunk, seen too close, threaded.
-- A pair is one idea in two states, and the transition is what happens between them. Noon and Moon have a night between. Careful has a balloon and Burst goes off. The tide comes up while Riser rises. The tube leaves one page and enters the other as Spaces slides them past.
-- One idea to a poster, done to the title itself. If the drawing could be lifted out and the title would not notice, start again. Nothing is laid over the letters that makes them harder to read.
-- Two lines of small print, dry, and room around them. Never on top of the drawing.
-- The two pages of a pair share no ground colour, so the change is never in doubt.
-- Drawn in code. The title is outlines, not a font (posters/kit), so it can be bent point by point instead of filtered, and nothing loads in the middle of a transition.
-- Laid out three times: 2 to 1, which is a desktop browser once its own bars are off, 16 to 10, and tall. The last 120 units at the foot stay clear in the middle, since the stage's island sits there.
-- The rules above about type and case are for our own site. A poster can break them, except that it is still never set in capitals.
+- Three website heroes, in our own type, colours and buttons: centre, frame and split (`components/site/demo-page.tsx`). Each transition is given one of them and one of six lights, so neighbours in the gallery share neither.
+- The site is a lamp shop called Halden, which does not exist. The first page is evening and black, the second morning and paper, so there is no missing the moment one becomes the other.
+- Drawn posters were tried twice and dropped: first loud, then quiet but elaborate. Each was good alone, and in the gallery they were heavy to draw and somebody else's site. Do not go back to them.
+- The light is from openshaders.com, where the site's own fields come from. Six colours on purpose, so the gallery is not all red.
+- It moves, under four rules. A still arrives with the page, and the moving one starts from that same instant. It holds still while a transition plays. It runs only on screen, and gives its WebGL context back when it leaves, since a browser allows about sixteen and a phone fewer. With reduced motion it stays a still.
+- Sizes grow with the frame and stop at the sizes the site itself uses. A page that only scales looks zoomed in on a big screen.
+- Two places stay clear for the stage: the top left, for its title, and the middle of the foot, for its island.
+- After changing a number in `lib/demo-shader.ts`, take the stills in `public/demo` again, or the light will jump as it starts.
+- Judge them in the gallery, at card size, next to the others, before anywhere else.
 
 ## Next transitions
 

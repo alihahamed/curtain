@@ -955,34 +955,162 @@
 .fold[open] .fold-mark { rotate: 45deg; }
 
 /*
- * A poster has a drawing for each shape of frame. The one in use always fills
- * the width; what is left over in height is shared above and below, and what
- * is over is the empty strip at the foot of the drawing.
+ * The demo pages in the preview frames: a shop front in the site's own type and
+ * colours. Sizes grow with the frame, because the same page is shown in a card
+ * 380px wide and across a whole screen, and stop at the sizes the site itself
+ * uses. Two places are kept clear for the stage: the top left, where its title
+ * sits, and the middle of the foot, where its island does.
  */
-.poster-art {
-  --high: 50vw;
+.demo {
+  --ground: #0a0a0a;
+  --ink: #fafafa;
+  --line: rgb(255 255 255 / 0.13);
+  --button: #ebebeb;
+  --on-button: #171717;
+  --edge: min(1.6vw, 18px);
+  --round: min(1.6vw, 20px);
+  --title: min(3.1vw + 14px, 13.5vh, 76px);
+  position: relative;
+  display: block;
+  height: 100dvh;
+  overflow: hidden;
+  background: var(--ground);
+  color: var(--ink);
+  font-size: clamp(7.5px, 0.6vw + 5.4px, 15px);
+  font-weight: 500;
+  line-height: 1.45;
+}
+.demo-paper {
+  --ground: #f4f1ea;
+  --ink: #1c1b1a;
+  --line: rgb(28 27 26 / 0.13);
+  --button: #1c1b1a;
+  --on-button: #f4f1ea;
+}
+.demo h1 {
+  font-size: var(--title);
+  font-weight: 500;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.demo b { font-family: var(--font-heading); font-size: 1.15em; font-weight: 600; }
+.demo p { max-width: 30ch; text-wrap: pretty; opacity: 0.68; }
+.demo nav { display: flex; gap: 1.6em; }
+.demo-button {
+  display: inline-block;
+  border-radius: 0.7em;
+  padding: 0.6em 1.05em;
+  background: var(--button);
+  color: var(--on-button);
+  white-space: nowrap;
+}
+
+/* The still, and the moving one over it at the same size and place. */
+.demo-light { position: absolute; inset: 0; overflow: hidden; container-type: size; }
+.demo-light img { width: 100%; height: 100%; object-fit: cover; }
+.demo-moving canvas {
   position: absolute;
-  left: 0;
-  top: max(0px, (100dvh - var(--high)) / 2);
-  width: 100%;
-  height: var(--high);
-  overflow: visible;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 177.78cqh);
+  max-width: none;
+  aspect-ratio: 16 / 9;
+  translate: -50% -50%;
+  transition: opacity 700ms ease;
 }
-.poster-mid { --high: 62.5vw; }
-.poster-mid,
-.poster-tall { display: none; }
-@media (max-aspect-ratio: 7/4) {
-  .poster-wide { display: none; }
-  .poster-mid { display: block; }
+
+.demo-picture { position: relative; overflow: hidden; border-radius: var(--round); }
+.demo-picture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--line);
+  border-radius: inherit;
 }
+
+.demo-centre .demo-light { mask-image: linear-gradient(#000 45%, transparent 94%); }
+.demo-centre header {
+  position: absolute;
+  z-index: 1;
+  top: min(2.2vw, 22px);
+  left: 50%;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 3em;
+  border: 1px solid var(--line);
+  border-radius: 1.05em;
+  padding: 0.38em 0.38em 0.38em 1.05em;
+  background: var(--ground);
+}
+.demo-centre .demo-words {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 4vw 1vw;
+}
+.demo-centre h1 { max-width: 12ch; }
+.demo-centre p { margin: 1.4em 0 1.6em; max-width: 34ch; font-size: 1.12em; text-wrap: balance; opacity: 0.86; }
+
+.demo-frame { display: flex; flex-direction: column; padding: var(--edge); }
+.demo-frame .demo-picture { flex: 1; min-height: 0; }
+.demo-frame header {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  right: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 2.4em;
+  border-radius: 0 0 0 var(--round);
+  padding: 0.35em 0.9em 0.85em 1.5em;
+  background: var(--ground);
+}
+.demo-frame .demo-words {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  padding: min(2.2vw, 28px) 0.8em 0.6em;
+}
+.demo-frame h1 { max-width: 9ch; font-size: calc(var(--title) * 0.84); }
+.demo-frame .demo-words > div { width: 30%; }
+.demo-frame p { margin-bottom: 1em; }
+
+.demo-split { display: grid; grid-template-columns: 1fr 1fr; gap: calc(var(--edge) * 1.6); padding: var(--edge); }
+.demo-split .demo-words { position: relative; display: flex; align-items: center; }
+.demo-split header { position: absolute; top: 0.5em; left: 0; right: 0.8em; display: flex; align-items: baseline; justify-content: space-between; }
+.demo-split h1 { max-width: 8ch; }
+.demo-split p { margin: 1.4em 0 1.5em; }
+.demo-thing {
+  position: absolute;
+  z-index: 1;
+  left: 0.9em;
+  bottom: 0.9em;
+  display: flex;
+  align-items: center;
+  gap: 3em;
+  border: 1px solid var(--line);
+  border-radius: 1em;
+  padding: 0.75em 1.05em;
+  background: var(--ground);
+}
+.demo-thing small { display: block; font-size: 0.88em; opacity: 0.62; }
+
+/* A phone, held up. */
 @media (max-aspect-ratio: 1/1) {
-  .poster-mid { display: none; }
-  /* Tall enough that a squarish frame would crop it, so this one fits both ways. */
-  .poster-tall { display: block; top: 0; height: 100%; }
-}
-/* An ultrawide screen, where filling the width would lose the foot of the drawing. */
-@media (min-aspect-ratio: 9/4) {
-  .poster-wide { top: 0; height: 100%; }
+  .demo { --edge: 3.4vw; --round: 4vw; --title: min(13vw, 76px); font-size: clamp(9px, 3.5vw, 18px); }
+  .demo-centre header { top: 4vw; gap: 1.4em; }
+  .demo-frame h1 { font-size: var(--title); }
+  .demo-frame .demo-words { flex-direction: column; align-items: start; gap: 5vw; padding: 6vw 1vw 24vw; }
+  .demo-frame .demo-words > div { width: auto; }
+  .demo-split { grid-template: 1fr auto / 1fr; gap: 6vw; }
+  .demo-split .demo-words { display: block; padding: 0 1vw 22vw; }
+  .demo-split header { position: static; margin-bottom: 7vw; }
 }
 
 /* One navigation, to scale. */

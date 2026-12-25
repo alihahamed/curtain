@@ -1,5 +1,5 @@
-import { Near } from '@/components/site/posters/near'
+import { DemoPage } from '@/components/site/demo-page'
 
 export default function A() {
-  return <Near href="/preview/dither/b" />
+  return <DemoPage slug="dither" />
 }

@@ -1,9 +1,5 @@
-import { PreviewShell } from '@/components/site/preview-shell'
+import { DemoPage } from '@/components/site/demo-page'
 
 export default function B() {
-  return (
-    <PreviewShell step="two" href="/preview/origin" accent="#2f5d50" bg="#1c1b1a" fg="#f4f1ea" layout="left" fromLink sub="The page you leave only dims.">
-      And back, from either.
-    </PreviewShell>
-  )
+  return <DemoPage slug="origin" second />
 }

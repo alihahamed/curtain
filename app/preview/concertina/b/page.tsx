@@ -1,5 +1,5 @@
-import { Straight } from '@/components/site/posters/crooked'
+import { DemoPage } from '@/components/site/demo-page'
 
 export default function B() {
-  return <Straight href="/preview/concertina" />
+  return <DemoPage slug="concertina" second />
 }

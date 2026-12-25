@@ -1,5 +1,5 @@
-import { Far } from '@/components/site/posters/near'
+import { DemoPage } from '@/components/site/demo-page'
 
 export default function B() {
-  return <Far href="/preview/dither" />
+  return <DemoPage slug="dither" second />
 }

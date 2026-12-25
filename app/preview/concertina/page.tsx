@@ -1,5 +1,5 @@
-import { Crooked } from '@/components/site/posters/crooked'
+import { DemoPage } from '@/components/site/demo-page'
 
 export default function A() {
-  return <Crooked href="/preview/concertina/b" />
+  return <DemoPage slug="concertina" />
 }
