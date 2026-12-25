@@ -8,7 +8,7 @@ const heading = Bricolage_Grotesque({ variable: '--font-heading', subsets: ['lat
 const text = Onest({ variable: '--font-text', subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://curtain.dev'),
+  metadataBase: new URL('https://curtain-transitions.vercel.app'),
   title: {
     default: 'Curtain — characterful page transitions for Next.js',
     template: '%s — Curtain',

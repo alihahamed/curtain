@@ -4,6 +4,6 @@ import type { MetadataRoute } from 'next'
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: { userAgent: '*', allow: '/', disallow: ['/preview/', '/lab/', '/brand'] },
-    sitemap: 'https://curtain.dev/sitemap.xml',
+    sitemap: 'https://curtain-transitions.vercel.app/sitemap.xml',
   }
 }

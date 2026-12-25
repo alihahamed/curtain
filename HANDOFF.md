@@ -18,10 +18,9 @@ Each transition is a drop-in provider wrapped around `{children}` in
 - The eight-transition goal is met and passed. The work since has been the
   site: hero, navbar, search, install block, preview grid, testimonial ask,
   FAQ, footer, logo, listing page, and the full-screen stage.
-- The install URL in `lib/transitions.ts` still points at
-  `transitions-lib.vercel.app`, which is not deployed, and `metadataBase` says
-  `curtain.dev`. **Neither domain is real yet** — clean-install tests use the
-  dev server's `/r/` instead.
+- The site is live at `https://curtain-transitions.vercel.app`, and every install
+  link, `metadataBase` and the sitemap point there. Clean-install tests use the
+  dev server's `/r/` instead, so they see what is not deployed yet.
 
 ## Where it stands
 
@@ -202,8 +201,8 @@ a3c69db Rebuild the transitions listing as a live grid
    page: whether the shadcn MCP server installs from custom registries, and
    whether Next.js still announces the route to screen readers with each
    engine. The live `/docs` page is the older, shorter version.
-2. **Domain and install URL.** `lib/transitions.ts` and `metadataBase` name two
-   different hosts, neither deployed. One decision fixes both.
+2. **Domain.** Settled for now on the Vercel address. If a domain is bought, the
+   address is written in nine files: `git grep curtain-transitions.vercel.app`.
 3. **push** — still waiting on Ali's sign-off at `/lab/push`; then promote with
    the two-commit pattern.
 4. **`TRANSITIONS.md` "Shipped" table** lists two; it is ten.

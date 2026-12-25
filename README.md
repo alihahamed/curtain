@@ -8,7 +8,7 @@ behind their own ink, and retract away.
 ## Install
 
 ```bash
-npx shadcn@latest add https://curtain.dev/r/crayon.json
+npx shadcn@latest add https://curtain-transitions.vercel.app/r/crayon.json
 ```
 
 Then one line in your layout:

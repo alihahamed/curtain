@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { transitions } from '@/lib/transitions'
 
-const BASE = 'https://curtain.dev'
+const BASE = 'https://curtain-transitions.vercel.app'
 
 /** The site's pages plus one entry per shipped transition. */
 export default function sitemap(): MetadataRoute.Sitemap {

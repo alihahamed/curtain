@@ -7,7 +7,7 @@ import ShinyButton from '@/components/pixel-perfect/shiny-button'
 
 // Prefilled so the post reads well on its own; the cursor lands after it for their own words.
 const X_POST = `https://x.com/intent/post?text=${encodeURIComponent(
-  'My page transitions finally have some personality. Built with Curtain by @AhmedAli8177\n\nhttps://curtain.dev\n\n',
+  'My page transitions finally have some personality. Built with Curtain by @AhmedAli8177\n\nhttps://curtain-transitions.vercel.app\n\n',
 )}`
 
 const unknowns = Array.from({ length: 15 }, () => ({ glyph: '?' }))

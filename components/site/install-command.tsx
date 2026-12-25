@@ -15,7 +15,7 @@ const managers = [
 type Manager = (typeof managers)[number]['id']
 
 const KEY = 'curtain:pm'
-const HOST = 'https://curtain.dev/r/'
+const HOST = 'https://curtain-transitions.vercel.app/r/'
 const names = transitions.filter((t) => t.ready).map((t) => t.slug)
 const ROTATE_MS = 2000
 

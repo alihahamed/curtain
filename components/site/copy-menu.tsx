@@ -11,7 +11,7 @@ export const managers = [
   { id: 'yarn', run: 'yarn dlx' },
 ] as const
 
-export const install = (run: string, slug: string) => `${run} shadcn@latest add https://curtain.dev/r/${slug}.json`
+export const install = (run: string, slug: string) => `${run} shadcn@latest add https://curtain-transitions.vercel.app/r/${slug}.json`
 
 /**
  * A copy control that opens a small menu on hover or focus, one row per
