@@ -4,6 +4,32 @@
   "homepage": "https://github.com/alihahamed/curtain",
   "items": [
     {
+      "name": "burst",
+      "type": "registry:component",
+      "title": "Burst",
+      "description": "A star of coloured rings closes on the page to a spark, then goes off on the next one. The page is seen through the star the whole way. GSAP.",
+      "dependencies": [
+        "gsap",
+        "next-transition-router"
+      ],
+      "files": [
+        {
+          "path": "registry/transitions/burst.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/transitions/transition-core.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/transitions/transitions.css",
+          "type": "registry:file",
+          "target": "@components/transitions.css"
+        }
+      ],
+      "docs": "Wrap your layout with the transition. This is the only step:\n\n  // app/layout.tsx\n  import { BurstTransition } from \"@/components/burst\"\n\n  export default function RootLayout({ children }) {\n    return (\n      <html lang=\"en\">\n        <body>\n          <BurstTransition>{children}</BurstTransition>\n        </body>\n      </html>\n    )\n  }\n\nYour existing <Link>s are intercepted automatically.\n\nThe page is seen through a star that flies in, hangs for a moment filling the\nscreen, then snaps shut to a spark, turning the whole time. The route swaps\nbehind it. Then the spark goes off, and the next page is what is behind it.\n\nThe star: points sets how many (8), depth how deep the notches cut (0.62),\nwild how uneven the points are (0; 1 is a comic-book bang), size how big it is\nwhere it hangs (0.64 of the shorter side), bands how thick the rings are.\nspin turns the whole star, twist turns each ring from the one inside it.\n\nThe timing: duration is seconds to close (0.85), hold the beat on the spark\n(0.12), reveal how long the next page takes to arrive (1). from=\"click\" closes\nthe star on whatever was clicked instead of the middle of the screen.\n\nColour: palette=\"fiesta\" (default), \"sherbet\", \"lagoon\" or \"mono\". For\nanything else pass palette=\"custom\" and set --burst-ring-1 to --burst-ring-4\nand --burst-ground yourself in components/transitions.css.\n\nTo change page from code, use useTransitionRouter from next-transition-router;\nthe ordinary router.push() goes there with no animation. Browser back/forward\nis not animated, and the route does not start loading until the star has shut\n(~0.85s).\n\nInspired by the transition on designbomb.it."
+    },
+    {
       "name": "origin",
       "type": "registry:component",
       "title": "Origin",
