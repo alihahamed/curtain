@@ -189,7 +189,7 @@ export default function RootLayout({ children }) {
       'Browser back and forward are not animated — history navigation snaps.',
     ],
     inspiredBy: { name: 'Prism', url: 'https://prismscience.org/' },
-    ready: false,
+    ready: true,
   },
   {
     slug: 'bands',
