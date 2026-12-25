@@ -69,7 +69,7 @@ export const transitions: TransitionMeta[] = [
     engine: 'GSAP',
     dependencies: ['gsap', 'next-transition-router'],
     accent: ['#ffb400', '#ff3d81', '#6a4cff'],
-    duration: 2370,
+    duration: 2570,
     beats: { before: 'The star closes to a spark', after: 'The spark goes off', swapAt: 850 },
     usage: `import { BurstTransition } from '@/components/burst'
 
@@ -98,7 +98,8 @@ export default function RootLayout({ children }) {
       { name: 'spin', type: 'number', def: '180', description: 'Degrees the star turns while it closes, and again while it opens.' },
       { name: 'twist', type: 'number', def: '0', description: 'Degrees each ring is turned from the one inside it.' },
       { name: 'from', type: '"center" | "click"', def: '"center"', description: 'Where the star closes to: the middle of the screen, or wherever was clicked.' },
-      { name: 'duration', type: 'number', def: '0.85', description: 'Seconds the star takes to close. Opening takes about two thirds longer.' },
+      { name: 'duration', type: 'number', def: '0.85', description: 'Seconds the star takes to close.' },
+      { name: 'reveal', type: 'number', def: '1', description: 'Seconds the next page takes to arrive, once the star has opened to its full size.' },
       { name: 'hold', type: 'number', def: '0.12', description: 'Seconds the spark sits before it goes off. The route swaps during this beat.' },
       { name: 'speed', type: 'number', def: '1', description: 'Multiplies the whole timeline. Above 1 is faster.' },
       { name: 'palette', type: '"fiesta" | "sherbet" | "lagoon" | "mono" | "custom"', def: '"fiesta"', description: 'Ring and ground colours. "custom" applies no preset, leaving --burst-ring-1 to 4 and --burst-ground to you.' },
@@ -114,12 +115,13 @@ export default function RootLayout({ children }) {
       { kind: 'range', key: 'twist', label: 'Twist', min: -30, max: 30, step: 1, def: 0 },
       { kind: 'select', key: 'from', label: 'Closes to', options: ['center', 'click'], def: 'center' },
       { kind: 'range', key: 'duration', label: 'Duration', min: 0.3, max: 1.8, step: 0.05, def: 0.85 },
+      { kind: 'range', key: 'reveal', label: 'Reveal', min: 0.3, max: 2, step: 0.05, def: 1 },
       { kind: 'range', key: 'hold', label: 'Hold', min: 0, max: 0.6, step: 0.02, def: 0.12 },
       { kind: 'range', key: 'speed', label: 'Speed', min: 0.4, max: 2.5, step: 0.05, def: 1 },
     ],
     looks: [
-      { name: 'Bang', values: { points: 14, depth: 0.6, wild: 0.8, size: 0.8, spin: 40, duration: 0.6 } },
-      { name: 'Kaleidoscope', values: { palette: 'lagoon', points: 6, depth: 0.4, bands: 0.6, spin: 240, twist: 12, duration: 1.1 } },
+      { name: 'Bang', values: { points: 14, depth: 0.6, wild: 0.8, size: 0.8, spin: 40, duration: 0.6, reveal: 0.5 } },
+      { name: 'Kaleidoscope', values: { palette: 'lagoon', points: 6, depth: 0.4, bands: 0.6, spin: 240, twist: 12, duration: 1.1, reveal: 1.2 } },
       { name: 'Four points', values: { palette: 'mono', points: 4, depth: 0.74, size: 0.9, bands: 0.5, spin: 270 } },
     ],
     notes: [

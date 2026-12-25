@@ -38,8 +38,10 @@ export type BurstOptions = {
   twist: number
   /** Where it closes to: the middle of the screen, or wherever was clicked. */
   from: 'center' | 'click'
-  /** Seconds the star takes to close. Opening takes about two thirds longer. */
+  /** Seconds the star takes to close. */
   duration: number
+  /** Seconds the next page takes to arrive, once the star has opened to its full size. */
+  reveal: number
   /** Seconds the spark sits before it goes off. The route swaps during this beat. */
   hold: number
   /** Multiplies the whole timeline. Above 1 is faster. */
@@ -58,6 +60,7 @@ const DEFAULTS: BurstOptions = {
   twist: 0,
   from: 'center',
   duration: 0.85,
+  reveal: 1,
   hold: 0.12,
   speed: 1,
   palette: 'fiesta',
@@ -67,12 +70,13 @@ const DEFAULTS: BurstOptions = {
 const LAYERS = [1, 2, 3, 4, 5]
 /** Radius of the outermost ring while the screen is covered, in px. */
 const SPARK = 9
-/**
- * Opening, as shares of the time closing takes: out to where it hangs, then off
- * the edges. The second is the next page arriving, so it gets the longest.
- */
+/** From a spark back out to where it hangs, as a share of the time closing takes. */
 const OUT = 0.7
-const REVEAL = 0.95
+/**
+ * The star leaving is the next page arriving, so it gathers speed more gently
+ * than it did shutting. Any harder and the page is flung open rather than shown.
+ */
+const leaving = (p: number) => Math.pow(p, 1.6)
 
 type Rig = {
   paths: SVGPathElement[]
@@ -221,7 +225,7 @@ export const BurstTransition = createTransition<BurstOptions>({
       },
     })
     tl.to(v, { hole: r.hang, turn: spin * 1.5, duration: r.o.duration * OUT, ease: 'power1.out' }, r.o.hold)
-    tl.to(v, { hole: r.full, turn: spin * 2, duration: r.o.duration * REVEAL, ease: 'power1.in' })
+    tl.to(v, { hole: r.full, turn: spin * 2, duration: r.o.reveal, ease: leaving })
     tl.timeScale(r.o.speed)
     return () => tl.kill()
   },
