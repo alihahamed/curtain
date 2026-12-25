@@ -64,12 +64,12 @@ function tokenise(code: string, rules: Rules) {
  * Coloured a line at a time, so a line can be lit when the reader has changed
  * it. A lit line is keyed by its text: change it again and it lights afresh.
  */
-function Highlighted({ code, lit }: { code: string; lit?: number[] }): ReactNode {
+function Highlighted({ code, lit, own }: { code: string; lit?: number[]; own?: number[] }): ReactNode {
   const rules = /^\s*(?:npx|npm|pnpm|bunx|bun|yarn)\b/.test(code) ? BASH : TSX
   return code.split('\n').map((line, i) => {
     const on = lit?.includes(i)
     return (
-      <span key={on ? `${i}${line}` : i} className={`code-line ${on ? 'code-line-lit' : ''}`}>
+      <span key={on ? `${i}${line}` : i} className={`code-line ${on ? 'code-line-lit' : ''} ${own && !own.includes(i) ? 'code-line-theirs' : ''}`}>
         {line
           ? tokenise(line, rules).map((t, n) => (
               <Fragment key={n}>
@@ -112,7 +112,8 @@ export function CopyButton({ text, label, children, className = '' }: { text: st
   )
 }
 
-export function CodeBlock({ code, label, lit }: { code: string; label?: string; lit?: number[] }) {
+/** `lit` marks lines the reader has just changed; `own` the ones to add, with the rest of the file held back. */
+export function CodeBlock({ code, label, lit, own }: { code: string; label?: string; lit?: number[]; own?: number[] }) {
   return (
     <div className="code-block overflow-hidden rounded-[14px] border border-border">
       <div className="flex items-center justify-between gap-3 border-b border-border/70 py-1.5 pr-1.5 pl-3.5">
@@ -121,7 +122,7 @@ export function CodeBlock({ code, label, lit }: { code: string; label?: string; 
       </div>
       <pre className="no-scrollbar overflow-x-auto py-3.5 text-[13px] leading-[1.75]">
         <code className="block w-max min-w-full">
-          <Highlighted code={code} lit={lit} />
+          <Highlighted code={code} lit={lit} own={own} />
         </code>
       </pre>
     </div>

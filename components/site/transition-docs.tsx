@@ -1,33 +1,44 @@
 'use client'
 
+import { Plus } from 'lucide-react'
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { CodeBlock, CopyButton } from '@/components/site/code-block'
-import { install } from '@/components/site/copy-menu'
 import type { Values } from '@/components/site/customize'
+import { InstallCommand } from '@/components/site/install-command'
 import { PropRow } from '@/components/site/prop-row'
 import type { TransitionMeta } from '@/lib/transitions'
 import { liveUsage } from '@/lib/usage'
 
 const SECTIONS = [
-  ['add', 'Add it'],
-  ['use', 'Use it'],
-  ['tune', 'Make it yours'],
-  ['how', 'How it works'],
-  ['notes', 'Worth knowing'],
+  ['add', 'Add it', 'One command. The files land in your project and are yours to edit.'],
+  ['use', 'Use it', 'The bright lines are what you add. The rest is your layout already.'],
+  ['tune', 'Make it yours', 'Change something and the stage plays it back.'],
+  ['how', 'How it works', 'One navigation, start to finish.'],
+  ['notes', 'Worth knowing', 'Before you ship it.'],
 ] as const
 
 type Id = (typeof SECTIONS)[number][0]
 
-/** `docs-in` is what the drawer staggers on when it opens. */
+/**
+ * Three levels and no more: the title, one quiet line under it, then the thing
+ * itself. A rule across the whole panel closes each section. `docs-in` is what
+ * the drawer staggers on when it opens.
+ */
 function Section({ id, aside, children }: { id: Id; aside?: ReactNode; children: ReactNode }) {
   const i = SECTIONS.findIndex(([s]) => s === id)
+  const [, title, sub] = SECTIONS[i]
   return (
-    <section id={id} className="docs-in scroll-mt-20 pt-14 first-of-type:pt-8" style={{ '--i': i + 1 } as CSSProperties}>
+    <section
+      id={id}
+      className="docs-in -mx-6 scroll-mt-14 border-b border-border px-6 py-16 last:border-0 sm:-mx-9 sm:px-9"
+      style={{ '--i': i + 1 } as CSSProperties}
+    >
       <div className="flex items-baseline justify-between gap-4">
-        <h2 className="font-heading text-[22px] leading-tight tracking-[-0.01em] text-foreground">{SECTIONS[i][1]}</h2>
+        <h2 className="font-heading text-[30px] leading-none font-semibold tracking-[-0.02em] text-foreground">{title}</h2>
         {aside}
       </div>
-      <div className="mt-4">{children}</div>
+      <p className="mt-3 text-[15px] leading-normal text-foreground/50 text-pretty">{sub}</p>
+      <div className="mt-8">{children}</div>
     </section>
   )
 }
@@ -48,17 +59,39 @@ function useReading() {
   return { root, reading }
 }
 
-const prose = 'max-w-[60ch] text-[15px] leading-[1.65] text-pretty'
-
-/** A note opens with its point; the rest is the reasoning, a shade quieter. */
-function Note({ children }: { children: string }) {
-  const cut = children.match(/^.*?(?:[.:] | (?=— ))/)?.[0].length ?? children.length
+/** A label and the few things it covers, for facts that do not need a sentence. */
+function Fact({ label, items }: { label: string; items: string[] }) {
   return (
-    <li className={`${prose} text-foreground/65`}>
-      <span className="text-foreground">{children.slice(0, cut)}</span>
-      {children.slice(cut)}
-    </li>
+    <div className="flex items-baseline gap-4">
+      <dt className="w-20 shrink-0 text-[14px] text-foreground/50">{label}</dt>
+      <dd className="flex flex-wrap gap-x-4 gap-y-1.5 text-[15px] text-foreground">
+        {items.map((d) => (
+          <span key={d}>{d}</span>
+        ))}
+      </dd>
+    </div>
   )
+}
+
+/** The point, always in view, with its reasoning one click behind it. */
+function Fold({ summary, children }: { summary: ReactNode; children: ReactNode }) {
+  return (
+    <details className="fold">
+      <summary className="group flex min-h-14 items-center justify-between gap-6 py-3.5 text-[16px] leading-snug text-foreground/90 hover:text-foreground">
+        <span className="text-pretty">{summary}</span>
+        <Plus aria-hidden="true" className="fold-mark size-4 shrink-0 text-foreground/50 group-hover:text-foreground" />
+      </summary>
+      <div className="max-w-[58ch] space-y-3.5 pb-6 text-[14.5px] leading-[1.65] text-foreground/60 text-pretty">{children}</div>
+    </details>
+  )
+}
+
+/** Splits a note at the end of its point. A tail too short to be worth a click stays on the line. */
+function splitNote(note: string) {
+  const cut = note.match(/^.*?(?:[.:] | (?=— ))/)?.[0].length ?? note.length
+  const rest = note.slice(cut)
+  if (rest.length < 60) return { point: note, rest: '' }
+  return { point: note.slice(0, cut).trim().replace(/[.:]$/, ''), rest: rest.replace(/^— /, '').replace(/^./, (c) => c.toUpperCase()) }
 }
 
 /**
@@ -80,15 +113,28 @@ export function TransitionDocs({
   timeline: ReactNode
 }) {
   const { root, reading } = useReading()
-  const { code, lit, css } = liveUsage(t, values)
+  const { code, lit, own, css } = liveUsage(t, values)
   const tuned = lit.length > 0 || css !== null
   const version = [lit.length > 0 || !css ? code : '', css ? `/* transitions.css */\n${css}` : ''].filter(Boolean).join('\n\n')
 
   const set = (key: string) => (v: string | number) => onChange({ ...values, [key]: v })
+  const controlOf = (name: string) => t.controls.find((c) => c.key === name)
+  const isPreset = (name: string) => {
+    const c = controlOf(name)
+    return c?.kind === 'select' && !!t.swatches?.some((s) => c.options.includes(s.name))
+  }
+  // Colour first, since it is what people reach for; then the knobs; then what can only be typed.
+  const rank = (name: string) => (isPreset(name) ? 0 : controlOf(name) ? 1 : 2)
+  const props = [...t.props].sort((a, b) => rank(a.name) - rank(b.name))
+  const preset = t.props.find((p) => isPreset(p.name))
   const colours = t.controls.filter((c) => c.kind === 'color')
 
+  // "The View Transitions API — Chrome 111+, Safari 18+. Older browsers…"
+  const [, api, browsers, fallback] = t.requires?.match(/^The (.+?) — (.+?)\. (.+)$/) ?? []
+  const [lead, ...rest] = t.description.split('\n\n')
+
   return (
-    <div ref={root} className="mt-8 pb-24">
+    <div ref={root} className="mt-10">
       <nav
         aria-label="On this page"
         className="docs-in sticky top-0 z-10 -mx-6 flex h-14 items-center justify-between gap-3 border-b border-border bg-background px-6 sm:-mx-9 sm:px-9"
@@ -109,22 +155,19 @@ export function TransitionDocs({
       </nav>
 
       <Section id="add">
-        <CodeBlock code={install('npx', t.slug)} label="Terminal" />
-        <div className="mt-3.5 flex flex-wrap items-center gap-2 text-[14px] text-foreground/65">
-          {t.dependencies.length ? 'pulls in' : 'pulls in nothing else'}
-          {t.dependencies.map((d) => (
-            <span key={d} className="rounded-full border border-border px-2.5 py-1 text-[13px] text-foreground/80">
-              {d}
-            </span>
-          ))}
-        </div>
-        {t.requires && <p className={`${prose} mt-3 text-foreground/75`}>Needs {t.requires[0].toLowerCase() + t.requires.slice(1)}</p>}
+        <InstallCommand slug={t.slug} />
+        <dl className="mt-7 space-y-3">
+          <Fact label="Pulls in" items={t.dependencies.length ? t.dependencies : ['nothing else']} />
+          {api && <Fact label="Needs" items={[api]} />}
+          {browsers && <Fact label="Runs in" items={browsers.split(', ')} />}
+        </dl>
+        {fallback && <p className="mt-3 pl-24 text-[13.5px] leading-[1.55] text-foreground/55 text-pretty">{fallback}</p>}
       </Section>
 
       <Section id="use">
-        <CodeBlock code={code} label="app/layout.tsx" lit={lit} />
+        <CodeBlock code={code} label="app/layout.tsx" lit={lit} own={own} />
         {css && (
-          <div className="mt-3">
+          <div className="mt-4">
             <CodeBlock code={css} label="components/transitions.css" />
           </div>
         )}
@@ -140,43 +183,59 @@ export function TransitionDocs({
           )
         }
       >
-        <p className={`${prose} text-foreground/75`}>Change a prop and the stage plays it back. The code above keeps up.</p>
-        <ul className="mt-2">
-          {t.props.map((p) => {
-            const control = t.controls.find((c) => c.key === p.name)
-            return (
-              <PropRow key={p.name} prop={p} control={control} value={values[p.name]} swatches={t.swatches} onChange={set(p.name)} />
-            )
-          })}
+        <ul className="-my-5">
           {colours.map((c) => (
             <PropRow
               key={c.key}
-              prop={{ name: c.label, type: `CSS variable ${c.cssVar}`, def: c.def, description: `Colour of ${c.label.toLowerCase()}, set in transitions.css.` }}
+              prop={{ name: c.label, type: c.cssVar, def: c.def, description: 'A CSS variable in transitions.css.' }}
               control={c}
               value={values[c.key]}
               onChange={set(c.key)}
             />
+          ))}
+          {props.map((p) => (
+            <PropRow key={p.name} prop={p} control={controlOf(p.name)} value={values[p.name]} swatches={isPreset(p.name) ? t.swatches : undefined} onChange={set(p.name)} />
           ))}
         </ul>
       </Section>
 
       <Section id="how">
         {timeline}
-        <div className="mt-7 space-y-4">
-          {t.description.split('\n\n').map((para) => (
-            <p key={para} className={`${prose} text-foreground/80`}>
-              {para}
-            </p>
-          ))}
-        </div>
+        <p className="mt-10 max-w-[52ch] text-[16px] leading-[1.6] text-foreground/85 text-pretty">{lead}</p>
+        {rest.length > 0 && (
+          <div className="mt-6 border-y border-border">
+            <Fold summary="The longer version">
+              {rest.map((para) => (
+                <p key={para}>{para}</p>
+              ))}
+            </Fold>
+          </div>
+        )}
       </Section>
 
       <Section id="notes">
-        <ul className="space-y-4">
-          {t.notes.map((note) => (
-            <Note key={note}>{note}</Note>
-          ))}
-        </ul>
+        <div className="-mt-3 divide-y divide-border">
+          {t.notes.map((note) => {
+            const { point, rest: why } = splitNote(note)
+            return why ? (
+              <Fold key={note} summary={point}>
+                <p>{why}</p>
+              </Fold>
+            ) : (
+              <p key={note} className="flex min-h-14 items-center py-3.5 text-[16px] leading-snug text-foreground/90 text-pretty">
+                {point}
+              </p>
+            )
+          })}
+          {preset && (
+            <Fold summary="Every colour reads from a CSS variable">
+              <p>
+                So a preset is only a class. Pass one as {preset.name}, or set the variables yourself for anything the
+                presets do not cover.
+              </p>
+            </Fold>
+          )}
+        </div>
       </Section>
     </div>
   )

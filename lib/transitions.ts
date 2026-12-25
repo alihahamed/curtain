@@ -157,7 +157,7 @@ export default function RootLayout({ children }) {
       'No two tears are alike. The seam, which half comes free first, how hard each side is pulled and the gust that carries the pieces off are drawn fresh for every navigation.',
       'The seam starts above where you clicked and leans towards that point on its way down, and the tear catches and rips in fits the way paper does.',
       'Paper keeps its creases: once torn, a fold does not spring back out.',
-      'Rendered with three.js. That is roughly 130KB gzipped on top of the library, the only transition that costs that, and the WebGL context is created while the page is idle so the first navigation does not pay for it.',
+      'Adds roughly 130KB gzipped, for three.js. It is the only transition that costs that, and the WebGL context is created while the page is idle so the first navigation does not pay for it.',
       'Browser back and forward are not animated \u2014 history navigation snaps.',
     ],
     ready: true,

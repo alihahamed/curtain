@@ -23,8 +23,9 @@ const ROTATE_MS = 2000
  * The install line for the hero. Switching managers draws the new command
  * across the line like a curtain; copying sweeps the accent through the text
  * and holds the button pink for a beat. The chosen manager is remembered.
+ * Given a slug it stays on that one; without, it turns through them all.
  */
-export function InstallCommand({ className = '' }: { className?: string }) {
+export function InstallCommand({ slug, className = '' }: { slug?: string; className?: string }) {
   const [pm, setPm] = useState<Manager>('bun')
   const [copied, setCopied] = useState(false)
   const [sweep, setSweep] = useState(0)
@@ -34,17 +35,17 @@ export function InstallCommand({ className = '' }: { className?: string }) {
   const [held, setHeld] = useState(false)
   const measure = useRef<HTMLSpanElement>(null)
   const [nameW, setNameW] = useState<number | null>(null)
-  const name = names[idx]
+  const name = slug ?? names[idx]
 
   // The transition name turns over every two seconds, unless the pointer or
   // focus is on the block, so what you see is what you copy.
   useEffect(() => {
-    if (held || copied) return
+    if (slug || held || copied) return
     const id = window.setInterval(() => {
       if (document.visibilityState === 'visible') setIdx((i) => (i + 1) % names.length)
     }, ROTATE_MS)
     return () => window.clearInterval(id)
-  }, [held, copied])
+  }, [slug, held, copied])
 
   // The name's box is sized to the incoming word so the caret glides rather than jumps.
   useLayoutEffect(() => {
@@ -146,17 +147,20 @@ export function InstallCommand({ className = '' }: { className?: string }) {
       >
         <span key={pm} className="install-text block">
           <span className="text-muted-foreground">{run}</span> shadcn@latest add{' '}
-          <span className="whitespace-nowrap">
-            <span className="text-muted-foreground">{HOST}</span>
-            <span className="install-name relative inline-block" style={{ width: nameW ?? undefined }}>
-              <span key={name} className="install-name-in inline-block">
-                {name}
+          {/* In the hero the name turns over, so the line must not rewrap under it. Fixed to one, the host can wrap. */}
+          <span className={slug ? '' : 'whitespace-nowrap'}>
+            <span className={`text-muted-foreground ${slug ? 'break-all' : ''}`}>{HOST}</span>
+            <span className="whitespace-nowrap">
+              <span className="install-name relative inline-block" style={{ width: nameW ?? undefined }}>
+                <span key={name} className="install-name-in inline-block">
+                  {name}
+                </span>
+                <span ref={measure} aria-hidden="true" className="invisible absolute left-0 top-0 whitespace-pre">
+                  {name}
+                </span>
               </span>
-              <span ref={measure} aria-hidden="true" className="invisible absolute left-0 top-0 whitespace-pre">
-                {name}
-              </span>
+              .json
             </span>
-            .json
           </span>
           <span aria-hidden="true" className="install-caret ml-[0.15em] inline-block h-[1.05em] w-[2px] translate-y-[0.2em] rounded-full bg-foreground/70" />
         </span>

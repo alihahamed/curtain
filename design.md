@@ -101,9 +101,11 @@ Before a UI change lands, walk this once: nested corners are concentric, icons s
 - The docs slide in from the left and the transition keeps playing in what is left of the screen. On a phone they cover it as a sheet. No scrollbar, in the panel or in a code block inside it.
 - The docs are where you change things, not only where you read about them. Each prop is a row with its own control, the stage plays the change back once, and the snippet rewrites itself, so what is copied is what was just watched. The props panel on the island turns the same values.
 - A number's slider is the rule that closes its row. A tick marks the default, and the stretch between the default and the current value takes the accent, which is state and so is allowed it.
-- Nothing written about a transition is hidden behind a click or a hover. Length is handled by the section links that stay at the top, by short paragraphs, and by a note opening with its point at full strength.
+- Three levels in the docs and no more. A 30px semibold title, one quiet line under it at half strength, then the thing itself. A rule across the whole panel and 64px either side separate the sections.
+- Nothing written is cut, but reasoning folds. The point of a note and the first paragraph of how it works are always in view, with the rest one click behind them. What a prop does is never folded.
+- Show it before saying it. Colour presets are tiles, a type is its choices, a default is named under its tick, and in the usage snippet the lines to add are bright while the reader's own layout is held back.
 - How it works opens with a timeline to scale: a curve of how much of the screen is taken, with the page swap flagged on it. It runs off the real frame, and once a prop has changed it shows the timing of the run just watched.
-- Sections have plain headings and no numbers, since they are not a sequence. Body text is 15px at 75%, read and not skimmed past. Props are rows, never a table; a table carried a minimum width and scrolled sideways inside the panel.
+- Sections have plain headings and no numbers, since they are not a sequence. Props are rows, never a table; a table carried a minimum width and scrolled sideways inside the panel.
 - With the docs open on a wide screen the island centres on the stage, so it never sits on the words.
 - The sections arrive after the panel does, each one behind the last, a block every 55ms. The panel is what moves; the words only catch up.
 - The props panel is a plain list, one control per row, with no scrollbar in sight.

@@ -92,8 +92,8 @@ export function TransitionStage({
             <Link href="/transitions" className="footer-link text-[13px] text-foreground/60">
               All transitions
             </Link>
-            <h1 className="mt-3 font-heading text-[clamp(2rem,1.6rem+1.4vw,2.75rem)] leading-[1.05] tracking-[-0.015em]">{name}</h1>
-            <p className="mt-3 text-[15px] leading-[1.6] text-foreground/80 text-pretty">{tagline}</p>
+            <h1 className="mt-5 font-heading text-[clamp(2.75rem,2rem+2.4vw,4rem)] leading-[0.95] font-semibold tracking-[-0.03em]">{name}</h1>
+            <p className="mt-4 max-w-[34ch] text-[17px] leading-[1.45] text-foreground/60 text-balance">{tagline}</p>
           </header>
           <TransitionDocs
             t={t}

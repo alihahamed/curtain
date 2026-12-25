@@ -5,49 +5,86 @@ import type { Control, PropDoc, TransitionMeta } from '@/lib/transitions'
 
 type Value = string | number
 
-/** One option, with its colours beside it when the transition ships them. */
+/** What the type allows that there is no control for, such as "custom". */
+const unlisted = (type: string, options: string[]) =>
+  (type.match(/"[^"]+"/g) ?? []).map((s) => s.slice(1, -1)).filter((s) => !options.includes(s))
+
+/** The choices, as colours when the transition ships them and as chips when it does not. */
 function Options({
   control,
+  type,
   value,
   swatches,
   describedBy,
   onChange,
 }: {
   control: Extract<Control, { kind: 'select' }>
+  type: string
   value: Value
   swatches: TransitionMeta['swatches']
   describedBy: string
   onChange: (v: Value) => void
 }) {
   const group = useId()
+  const tiles = swatches?.some((s) => control.options.includes(s.name))
   return (
-    <div role="radiogroup" aria-label={control.key} aria-describedby={describedBy} className="mt-3 mb-5 flex flex-wrap gap-2">
+    <div
+      role="radiogroup"
+      aria-label={control.key}
+      aria-describedby={describedBy}
+      className={tiles ? 'mt-5 grid grid-cols-[repeat(auto-fill,minmax(5rem,1fr))] gap-x-3 gap-y-5' : 'mt-4 flex flex-wrap gap-2'}
+    >
       {control.options.map((o) => {
         const swatch = swatches?.find((s) => s.name === o)
-        return (
+        const input = (
+          <input type="radio" name={group} value={o} checked={String(value) === o} onChange={() => onChange(o)} className="peer sr-only" />
+        )
+        const isDefault = o === control.def && <span className="text-[12px] text-foreground/50">default</span>
+        return tiles ? (
+          <label key={o} className="group cursor-pointer text-[13px] text-foreground/65 has-checked:text-foreground">
+            {input}
+            <span
+              aria-hidden="true"
+              className="prop-tile block h-16 rounded-[12px] border border-foreground/15 peer-checked:border-transparent peer-checked:outline-2 peer-checked:outline-offset-3 peer-checked:outline-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-3 peer-focus-visible:outline-brand"
+              style={{ background: swatch ? `linear-gradient(115deg, ${swatch.from} 50%, ${swatch.to} 50%)` : 'color-mix(in oklab, var(--foreground) 7%, transparent)' }}
+            />
+            <span className="mt-2.5 flex flex-col leading-snug">
+              {o}
+              {isDefault}
+            </span>
+          </label>
+        ) : (
           <label
             key={o}
-            className="nav-control flex h-10 cursor-pointer items-center gap-2.5 rounded-[10px] border border-border px-3.5 text-[14px] text-foreground/75 has-checked:border-foreground/60 has-checked:text-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand"
+            className="nav-control flex h-10 cursor-pointer items-center gap-2 rounded-[10px] bg-foreground/[0.06] px-3.5 text-[14px] text-foreground/70 has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand has-checked:[&>span]:text-background/60"
           >
-            <input type="radio" name={group} value={o} checked={String(value) === o} onChange={() => onChange(o)} className="sr-only" />
-            {swatch && (
-              <span aria-hidden="true" className="flex overflow-hidden rounded-full border border-foreground/20">
-                <span className="h-4 w-2" style={{ background: swatch.from }} />
-                <span className="h-4 w-2" style={{ background: swatch.to }} />
-              </span>
-            )}
+            {input}
             {o}
+            {isDefault}
           </label>
         )
       })}
+      {!tiles &&
+        unlisted(type, control.options).map((o) => (
+          <span key={o} className="flex h-10 items-center rounded-[10px] border border-dashed border-foreground/20 px-3.5 text-[14px] text-foreground/50">
+            {o}
+          </span>
+        ))}
+      {tiles &&
+        unlisted(type, control.options).map((o) => (
+          <span key={o} className="text-[13px] text-foreground/50">
+            <span aria-hidden="true" className="block h-16 rounded-[12px] border border-dashed border-foreground/20" />
+            <span className="mt-2.5 block">{o}</span>
+          </span>
+        ))}
     </div>
   )
 }
 
 /**
- * A prop, what it does, and the thing that changes it. For a number the rule
- * that closes the row is the slider itself; a prop with nothing to turn closes
- * with a plain one.
+ * A prop in two layers: its name and value, which are read, and a quiet line
+ * on what it does, which is there when wanted. For a number the rule that
+ * closes the row is the slider itself.
  */
 export function PropRow({
   prop,
@@ -64,13 +101,13 @@ export function PropRow({
 }) {
   const id = useId()
   const changed = control !== undefined && value !== control.def
-  const presets = control?.kind === 'select' && swatches?.some((s) => control.options.includes(s.name))
 
   let input: ReactNode = null
   if (control?.kind === 'range') {
     const along = (v: number) => (v - control.min) / (control.max - control.min)
     input = (
-      <div className="prop-track" style={{ '--p': along(Number(value)), '--d': along(control.def) } as CSSProperties}>
+      <div className="prop-track mt-2 mb-5" style={{ '--p': along(Number(value)), '--d': along(control.def) } as CSSProperties}>
+        <span className="prop-home text-[12px] whitespace-nowrap text-foreground/50 tabular-nums">default {control.def}</span>
         <input
           type="range"
           min={control.min}
@@ -85,52 +122,49 @@ export function PropRow({
       </div>
     )
   } else if (control?.kind === 'select') {
-    input = <Options control={control} value={value!} swatches={swatches} describedBy={id} onChange={onChange} />
+    input = <Options control={control} type={prop.type} value={value!} swatches={swatches} describedBy={id} onChange={onChange} />
   }
 
+  // A choice shows its own type, in the choices. Anything else says it by the name.
+  const type = control?.kind === 'select' ? null : prop.type
+
   return (
-    <li className={`pt-4 ${control?.kind === 'range' ? '' : 'border-b border-foreground/16'} ${input ? '' : 'pb-5'}`}>
-      <div className="flex min-h-7 items-center justify-between gap-4">
-        <h3 className="text-[16px] text-foreground">{prop.name}</h3>
-        <div className="flex items-center gap-3 text-[15px]">
+    <li className="py-5">
+      <div className="flex min-h-8 items-center justify-between gap-4">
+        <h3 className="flex items-baseline gap-2.5 text-[17px] text-foreground">
+          {prop.name}
+          {type && <span className="font-sans text-[13px] font-medium text-foreground/45">{type}</span>}
+        </h3>
+        <div className="flex items-center gap-4">
           {changed && (
             <button
               type="button"
               onClick={() => onChange(control.def)}
-              className="footer-link relative text-[13px] text-foreground/60 before:absolute before:-inset-x-2 before:-inset-y-2.5 before:content-['']"
+              className="footer-link relative text-[13px] text-foreground/55 before:absolute before:-inset-x-2 before:-inset-y-2.5 before:content-['']"
             >
               put it back
             </button>
           )}
-          {control?.kind === 'range' && <output className="tabular-nums text-foreground">{value}</output>}
+          {control?.kind === 'range' && <output className="font-heading text-[22px] leading-none tabular-nums text-foreground">{value}</output>}
           {control?.kind === 'color' && (
-            <label className="relative flex cursor-pointer items-center gap-2.5 before:absolute before:-inset-2 before:content-['']">
-              <span className="tabular-nums">{value}</span>
+            <label className="relative flex cursor-pointer items-center gap-3 text-[15px] before:absolute before:-inset-2 before:content-['']">
+              {value}
               <input
                 type="color"
                 value={String(value)}
                 onChange={(e) => onChange(e.target.value)}
                 aria-label={prop.name}
                 aria-describedby={id}
-                className="colour-well relative size-7 cursor-pointer rounded-[8px] border border-foreground/20 bg-transparent"
+                className="colour-well relative h-9 w-14 cursor-pointer rounded-[10px] border border-foreground/20 bg-transparent"
               />
             </label>
           )}
+          {!control && prop.def !== '—' && <span className="text-[13px] text-foreground/50">default {prop.def}</span>}
         </div>
       </div>
-      <p id={id} className="mt-1 max-w-[60ch] text-[15px] leading-[1.6] text-foreground/75 text-pretty">
+      <p id={id} className="mt-0.5 max-w-[56ch] text-[13.5px] leading-[1.55] text-foreground/55 text-pretty">
         {prop.description}
       </p>
-      <p className="mt-1.5 text-[13px] leading-[1.6] text-foreground/55">
-        {prop.type}
-        {prop.def !== '—' && `, default ${prop.def}`}
-      </p>
-      {presets && (
-        <p className="mt-3 max-w-[60ch] text-[15px] leading-[1.6] text-foreground/75 text-pretty">
-          Every colour reads from a CSS variable, so a preset is only a class. Pass one
-          as {prop.name}, or set the variables yourself for anything the presets do not cover.
-        </p>
-      )}
       {input}
     </li>
   )

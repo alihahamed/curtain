@@ -828,6 +828,12 @@
   display: block;
   padding-inline: 0.875rem;
 }
+/* The layout the reader already has, held back so the lines to add stand out. */
+.code-line-theirs {
+  opacity: 0.42;
+  transition: opacity 200ms ease-out;
+}
+.code-block:hover .code-line-theirs { opacity: 0.75; }
 /* A line the reader has written, by moving something. Flashes as it changes, then stays lifted. */
 .code-line-lit {
   background: color-mix(in oklab, var(--foreground) 7%, transparent);
@@ -907,6 +913,37 @@
 .prop-range:active::-webkit-slider-thumb { scale: 1.5 0.9; }
 .prop-range:active::-moz-range-thumb { scale: 1.5 0.9; }
 
+/* The default, named under its tick. Slides back by its own share so it never leaves the rail. */
+.prop-home {
+  position: absolute;
+  top: calc(50% + 0.85rem);
+  left: calc(var(--d) * 100%);
+  translate: calc(var(--d) * -100%) 0;
+  pointer-events: none;
+}
+
+/* A note or a chapter that keeps its reasoning folded. */
+.fold::details-content {
+  height: 0;
+  overflow: clip;
+  opacity: 0;
+  transition-property: height, opacity, content-visibility;
+  transition-duration: 260ms, 200ms, 260ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transition-behavior: allow-discrete;
+}
+.fold[open]::details-content {
+  height: auto;
+  opacity: 1;
+}
+@supports (interpolate-size: allow-keywords) {
+  .fold { interpolate-size: allow-keywords; }
+}
+.fold > summary { list-style: none; cursor: pointer; }
+.fold > summary::-webkit-details-marker { display: none; }
+.fold-mark { transition: rotate 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+.fold[open] .fold-mark { rotate: 45deg; }
+
 /* One navigation, to scale. */
 .timeline-beat {
   position: absolute;
@@ -976,6 +1013,7 @@ input[type='range'] {
   .stage-docs { transition: none; scroll-behavior: auto; }
   .stage-island { transition: none; }
   .code-line-lit { animation: none; }
+  .fold::details-content, .fold-mark { transition: none; }
   .timeline-head { display: none; }
   .stage-props { animation: none; }
   .stage-docs-open .docs-in { animation: none; }
