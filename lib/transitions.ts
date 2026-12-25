@@ -69,7 +69,7 @@ export const transitions: TransitionMeta[] = [
     engine: 'GSAP',
     dependencies: ['gsap', 'next-transition-router'],
     accent: ['#ffb400', '#ff3d81', '#6a4cff'],
-    duration: 2160,
+    duration: 2370,
     beats: { before: 'The star closes to a spark', after: 'The spark goes off', swapAt: 850 },
     usage: `import { BurstTransition } from '@/components/burst'
 
@@ -98,7 +98,7 @@ export default function RootLayout({ children }) {
       { name: 'spin', type: 'number', def: '180', description: 'Degrees the star turns while it closes, and again while it opens.' },
       { name: 'twist', type: 'number', def: '0', description: 'Degrees each ring is turned from the one inside it.' },
       { name: 'from', type: '"center" | "click"', def: '"center"', description: 'Where the star closes to: the middle of the screen, or wherever was clicked.' },
-      { name: 'duration', type: 'number', def: '0.85', description: 'Seconds the star takes to close. Opening takes two fifths longer.' },
+      { name: 'duration', type: 'number', def: '0.85', description: 'Seconds the star takes to close. Opening takes about two thirds longer.' },
       { name: 'hold', type: 'number', def: '0.12', description: 'Seconds the spark sits before it goes off. The route swaps during this beat.' },
       { name: 'speed', type: 'number', def: '1', description: 'Multiplies the whole timeline. Above 1 is faster.' },
       { name: 'palette', type: '"fiesta" | "sherbet" | "lagoon" | "mono" | "custom"', def: '"fiesta"', description: 'Ring and ground colours. "custom" applies no preset, leaving --burst-ring-1 to 4 and --burst-ground to you.' },
