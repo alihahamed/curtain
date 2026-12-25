@@ -25,7 +25,7 @@ Each transition is a drop-in provider wrapped around `{children}` in
 
 ## Where it stands
 
-**Shipped (13)** — in `registry.json`, built to `public/r/`, `ready: true`,
+**Shipped (14)** — in `registry.json`, built to `public/r/`, `ready: true`,
 listed at `/transitions`: crayon, zipper, film-burn, riser, concertina,
 dither, slate, spaces, tear, origin, burst,
 cutout, bands, folder.

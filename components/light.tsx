@@ -7,10 +7,12 @@ import './transitions.css'
 /**
  * Light.
  *
- * A soft edge crosses the page on the diagonal and leaves it in the dark, with
- * two streams of light low on the screen. The route swaps while they drift.
- * Then they sink out of sight, and the same edge comes through again with the
- * next page behind it.
+ * A shadow swings across the page and leaves it in the dark, with two streams
+ * of light low on the screen. The route swaps while they drift. Then they sink
+ * out of sight, and the shadow swings on, the same way round, off the next page.
+ *
+ * Its edge turns the whole time, the way one goes round a room in a day, and it
+ * is sharper near what it turns about and softer further out, as a real one is.
  *
  * One small fragment shader on a canvas, and no library to run it. Nothing in
  * it is sharp, so it is drawn at part of the screen's resolution and stretched,
@@ -22,9 +24,11 @@ import './transitions.css'
  *   <LightTransition>{children}</LightTransition>
  */
 export type LightOptions = {
-  /** Which way the edge travels, in degrees up from flat. 0 crosses left to right, 90 rises from the foot. */
+  /** Which way the shadow comes across, in degrees up from flat. 0 crosses left to right, 90 rises from the foot. */
   angle: number
-  /** How blurred the edge is, as a share of the screen's height. */
+  /** Degrees the edge turns on the way out, and as many again on the way in. 0 keeps it straight. */
+  turn: number
+  /** How blurred the edge is at its middle, as a share of the screen's height. */
   softness: number
   /** How bright the streams are, 0 to 1.5. 0 leaves only the dark. */
   streams: number
@@ -43,7 +47,8 @@ export type LightOptions = {
 }
 
 const DEFAULTS: LightOptions = {
-  angle: 57,
+  angle: 45,
+  turn: 55,
   softness: 0.17,
   streams: 1,
   glow: 0,
@@ -75,6 +80,7 @@ uniform vec2 size;      // of the canvas, in its own pixels
 uniform vec2 way;       // which way the edge travels, a unit vector
 uniform float edge;     // how far it has got, in screen heights
 uniform float soft;
+uniform float spread;   // how much softer it is at the far end than the near one
 uniform float open;     // 0 going dark, 1 clearing
 uniform float drift;    // seconds the streams have been moving
 uniform float set;      // 0 the streams are up, 1 they have gone below the screen
@@ -111,12 +117,14 @@ void main() {
 
   // The edge. Going dark, the light runs on ahead of it.
   float s = dot(q, way);
+  float along = dot(q - vec2(0.5 * size.x / size.y, 0.5), vec2(way.y, -way.x));
+  float blur = soft * (1.0 + spread * clamp(along, -1.0, 1.0));
   float lead = (1.0 - open) * 0.42 * clamp(a + b * 0.8 + c, 0.0, 1.0) * min(streams, 1.0);
-  float past = smoothstep(edge + soft, edge - soft, s - lead);
+  float past = smoothstep(edge + blur, edge - blur, s - lead);
   float cover = mix(past, 1.0 - past, open);
 
   // Clearing, some of the light is on the edge itself.
-  float rim = open * glow * exp(-pow((s - edge - soft * 0.35) / (soft * 1.1), 2.0));
+  float rim = open * glow * exp(-pow((s - edge - blur * 0.35) / (blur * 1.1), 2.0));
   col = mix(col, mix(cool, pale, smoothstep(0.1, 0.9, x)), rim * 0.8);
 
   // A grain too fine to see, or the dark would show its steps.
@@ -182,7 +190,14 @@ function colour(host: Element, name: string): Colour {
   return [r / 255, g / 255, b / 255]
 }
 
-type Shot = { draw: (edge: number, open: 0 | 1, drift: number, set?: number) => void; clear: () => void; from: number; to: number }
+type Shot = {
+  /** `gone` is how far across the edge is, 0 clear of one side to 1 clear of the other. */
+  draw: (gone: number, open: 0 | 1, drift: number, set?: number) => void
+  clear: () => void
+}
+
+/** How much softer the far end of the edge is than the middle, when it turns. */
+const SPREAD = 0.7
 
 /** Everything that holds still for a navigation, measured as it starts. */
 function prepare(overlay: HTMLDivElement, o: LightOptions): Shot | null {
@@ -196,22 +211,32 @@ function prepare(overlay: HTMLDivElement, o: LightOptions): Shot | null {
   canvas.height = Math.round(h * SCALE)
   gl.viewport(0, 0, canvas.width, canvas.height)
 
-  const turn = (Math.min(90, Math.max(0, o.angle)) * Math.PI) / 180
-  const way = [Math.cos(turn), Math.sin(turn)]
   const host = overlay.firstElementChild as Element
   set('size', canvas.width, canvas.height)
-  set('way', way[0], way[1])
   set('soft', o.softness)
+  set('spread', o.turn ? SPREAD * Math.sign(o.turn) : 0)
   set('streams', o.streams)
   set('glow', o.glow)
   for (const name of ['ground', 'cool', 'deep', 'pale']) set(name, ...colour(host, `--light-${name}`))
 
+  const blur = o.softness * (o.turn ? 1 + SPREAD : 1)
+  /** Which way the edge faces, and how near and far the screen's corners are in that direction. */
+  const facing = (degrees: number) => {
+    const a = (degrees * Math.PI) / 180
+    const x = Math.cos(a)
+    const y = Math.sin(a)
+    const corners = [0, (w / h) * x, y, (w / h) * x + y]
+    return { x, y, near: Math.min(...corners), far: Math.max(...corners) }
+  }
+
   return {
-    // From clear of one corner to clear of the other, blur and all.
-    from: -o.softness - 0.45,
-    to: (w / h) * way[0] + way[1] + o.softness,
-    draw: (edge, open, drift, down = 0) => {
-      set('edge', edge)
+    draw: (gone, open, drift, down = 0) => {
+      // It turns by `turn` going dark and carries straight on by as much again coming clear.
+      const { x, y, near, far } = facing(o.angle + o.turn * (gone - 0.5 + open))
+      // Going dark it sets off from further back, for the light that runs ahead of it.
+      const from = near - blur - (open ? 0 : 0.45)
+      set('way', x, y)
+      set('edge', from + (far + blur - from) * gone)
       set('open', open)
       set('drift', drift)
       set('set', down)
@@ -253,21 +278,21 @@ export const LightTransition = createTransition<LightOptions>({
       return
     }
     const s = shot
-    const v = { edge: s.from }
+    const v = { gone: 0 }
     // The next page may take its time. The streams go on moving until it is here.
     const wait = (_: number, ms: number) => {
       drifted += (ms / 1000) * o.speed
-      s.draw(s.to, 0, drifted)
+      s.draw(1, 0, drifted)
     }
     const tl = gsap.timeline({
-      onUpdate: () => s.draw(v.edge, 0, tl.time()),
+      onUpdate: () => s.draw(v.gone, 0, tl.time()),
       onComplete: () => {
         drifted = o.duration
         gsap.ticker.add(wait)
         done()
       },
     })
-    tl.to(v, { edge: s.to, duration: o.duration, ease: 'sine.inOut' })
+    tl.to(v, { gone: 1, duration: o.duration, ease: 'sine.inOut' })
     tl.timeScale(o.speed)
     return () => {
       tl.kill()
@@ -282,17 +307,16 @@ export const LightTransition = createTransition<LightOptions>({
       return
     }
     const s = shot
-    // From where the blur first touches the corner. Any further back is time in the dark.
-    const v = { edge: -o.softness, down: 0 }
+    const v = { gone: 0, down: 0 }
     const tl = gsap.timeline({
-      onUpdate: () => s.draw(v.edge, 1, drifted + tl.time(), v.down),
+      onUpdate: () => s.draw(v.gone, 1, drifted + tl.time(), v.down),
       onComplete: () => {
         s.clear()
         done()
       },
     })
     tl.to(v, { down: 1, duration: SINK, ease: 'sine.in' }, 0)
-    tl.to(v, { edge: s.to, duration: o.reveal, ease: glide }, o.hold)
+    tl.to(v, { gone: 1, duration: o.reveal, ease: glide }, o.hold)
     tl.timeScale(o.speed)
     return () => tl.kill()
   },
