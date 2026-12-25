@@ -120,8 +120,9 @@ Before a UI change lands, walk this once: nested corners are concentric, icons s
 The page a transition plays over is half of how the transition looks. On an empty page there is nothing to see being cut.
 
 - The demo site is a theatre that does not exist, called Curtain like the library, and each page is the poster for one of its shows. One site, one menu, and every page free to look like nothing else, the way real posters do.
-- A show is written for its transition: The Long Fuse has a lit fuse, and Burst goes off. The titles, the stories and the drawings are ours. Another site can teach us to fill the screen; it does not lend us its cans.
+- A show is written for its transition: The Long Fuse has a lit fuse, and Burst goes off; Quiet Please is what follows. The titles, the stories and the drawings are ours. Another site can teach us to fill the screen; it does not lend us its cans.
 - Filled to the edges, one huge thing, two or three flat colours. The two pages of a pair share no colour, so the change is never in doubt, and neither background is a colour the transition uses.
+- Few things, each with room around it. Nothing lies over the title by accident: a drawing either stays clear of the letters or plainly plays with them, like a cat asleep on a word.
 - Drawn in code, from flat shapes. The title is outlines, not a font, so letters can pass in front of the drawing and behind it, and nothing loads in the middle of a transition.
 - Three drawings to a poster: 2 to 1, which is a desktop browser once its own bars are off, 16 to 10, and tall. Each fills the width. The last 120 units at the foot stay clear, since the stage's island sits there. Check it at 450px too, which is a card on the home page.
 - The rules above about type and case are for our own site. A poster can break them, except that it is still never set in capitals.
@@ -130,8 +131,8 @@ The page a transition plays over is half of how the transition looks. On an empt
 
 Five picked by Ali on 25 December 2026 from live sites, built one at a time, each in the lab until it is signed off. In order:
 
-- **Burst**, after [designbomb.it](https://www.designbomb.it/). A star of coloured rings flies in, hangs, and snaps shut on the page to a spark, then goes off on the next one. Theirs cuts to black first; ours shows the page through the star the whole way. In the lab.
-- **Shape**, after [therechabite.com.au](https://therechabite.com.au/). The page itself is cut into a shape and spins away, and the next one grows out of a different shape. Both pages have to be on screen, so this one is on View Transitions.
+- **Burst**, after [designbomb.it](https://www.designbomb.it/). A star of coloured rings flies in, hangs, and snaps shut on the page to a spark, then goes off on the next one. Theirs cuts to black first; ours shows the page through the star the whole way. Shipped.
+- **Cutout**, after [therechabite.com.au](https://therechabite.com.au/). The page itself is cut into a shape and thrown away, and the next one arrives as a different shape and opens. Theirs slides; ours tumbles end over end and lands with a wobble, and will take a shape of your own. On View Transitions. In the lab.
 - **Bands**, after [sweet-tape.com](https://sweet-tape.com/). Thick curved stripes sweep down over the page and off it. Crayon's sibling.
 - **Light**, after [prismscience.org](https://prismscience.org/). Soft streaks of light wash across and clear on a diagonal. The hard one; it has to be found without three.js.
 - **Folder**, after [theneue.academy](https://www.theneue.academy/). The page shrinks onto a desk and the next one slides over it as a tabbed folder.
@@ -139,7 +140,7 @@ Five picked by Ali on 25 December 2026 from live sites, built one at a time, eac
 What a site lends is the idea. The rules for taking one:
 
 - Rebuilt from scratch by watching it, never from its code. Its colours, images, typefaces and name stay behind.
-- Something about ours has to be better than what it came from, and it can be said in one sentence.
+- Match the timing first, then add a twist you can see. Something about ours has to be different from what it came from, and better, and it can be said in one sentence.
 - Three looks that move differently, not one look in three colours.
 - Its timing is measured, not judged by eye: record the original, track what moves frame by frame, and lay our curve over theirs before calling it a match. Burst went by eye first and missed the pause that made it.
 - Covered and clear in about two seconds at the defaults, and nothing on the way that feels like waiting.

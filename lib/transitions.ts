@@ -61,6 +61,72 @@ export type TransitionMeta = {
 
 export const transitions: TransitionMeta[] = [
   {
+    slug: 'cutout',
+    name: 'Cutout',
+    tagline: 'The page is cut to a shape and tossed. The next one tumbles in as another.',
+    description:
+      'The page is cut down to a shape, turning as it goes, and the piece is tossed off the top like a card, end over end. The next page tumbles up from the bottom as a different shape, lands with a wobble, and opens until there is no shape left.\n\nThe cut closes and turns over a page that stays where it is, at the size it was, so what is on it can be read until it is thrown.\n\nEach outline is measured against the screen at the moment of the click, to find the size at which it holds the whole page. That is why a shape of your own works as well as the ones it comes with.',
+    engine: 'Native',
+    dependencies: [],
+    accent: ['#b79bff', '#ff5a36', '#cde04a'],
+    duration: 1800,
+    beats: { after: 'One piece is tossed off, the next lands and opens', swapAt: 0 },
+    requires:
+      'The View Transitions API — Chrome 111+, Safari 18+, Firefox 132+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
+    usage: `import { CutoutTransition } from '@/components/cutout'
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <CutoutTransition>{children}</CutoutTransition>
+      </body>
+    </html>
+  )
+}`,
+    swatches: [
+      { name: 'lilac', from: '#b79bff', to: '#cdb9ff' },
+      { name: 'poppy', from: '#ff5a36', to: '#ff7d5f' },
+      { name: 'lime', from: '#cde04a', to: '#dcea7c' },
+      { name: 'ink', from: '#121212', to: '#2e2e2e' },
+    ],
+    props: [
+      { name: 'children', type: 'ReactNode', def: '—', description: 'Your app. Wrap the contents of <body>. (Required)' },
+      { name: 'out', type: '"mixed" | "keyhole" | "ticket" | "flower" | "heart" | points', def: '"mixed"', description: 'What the page is cut to on its way out. "mixed" picks one each time. Or a list of points around 0,0, for a shape of your own.' },
+      { name: 'into', type: '"mixed" | "keyhole" | "ticket" | "flower" | "heart" | points', def: '"mixed"', description: 'What the next page arrives as. "mixed" never picks the one that is leaving.' },
+      { name: 'size', type: 'number', def: '0.52', description: 'How big the piece is once it has been cut, as a share of the screen’s shorter side.' },
+      { name: 'spin', type: 'number', def: '90', description: 'Degrees the leaving piece has turned by the time it is gone. The next one turns half as far.' },
+      { name: 'flip', type: 'number', def: '180', description: 'Degrees each piece tumbles, end over end, on its way off and on. 0 keeps them flat.' },
+      { name: 'drift', type: '"up" | "down" | "left" | "right"', def: '"up"', description: 'Which way the piece is thrown. The next page comes from the opposite side.' },
+      { name: 'duration', type: 'number', def: '1.8', description: 'Seconds the whole thing takes.' },
+      { name: 'speed', type: 'number', def: '1', description: 'Divides the duration. Above 1 is faster.' },
+      { name: 'palette', type: '"lilac" | "poppy" | "lime" | "ink" | "custom"', def: '"lilac"', description: 'The colour behind the pieces. "custom" applies no preset, leaving --cutout-ground to you.' },
+    ],
+    controls: [
+      { kind: 'select', key: 'palette', label: 'Palette', options: ['lilac', 'poppy', 'lime', 'ink'], def: 'lilac' },
+      { kind: 'select', key: 'out', label: 'Leaves as', options: ['mixed', 'keyhole', 'ticket', 'flower', 'heart'], def: 'mixed' },
+      { kind: 'select', key: 'into', label: 'Arrives as', options: ['mixed', 'keyhole', 'ticket', 'flower', 'heart'], def: 'mixed' },
+      { kind: 'select', key: 'drift', label: 'Thrown', options: ['up', 'down', 'left', 'right'], def: 'up' },
+      { kind: 'range', key: 'size', label: 'Size', min: 0.2, max: 0.9, step: 0.02, def: 0.52 },
+      { kind: 'range', key: 'spin', label: 'Spin', min: -360, max: 360, step: 10, def: 90 },
+      { kind: 'range', key: 'flip', label: 'Flip', min: -540, max: 540, step: 20, def: 180 },
+      { kind: 'range', key: 'duration', label: 'Duration', min: 0.6, max: 3, step: 0.05, def: 1.8 },
+      { kind: 'range', key: 'speed', label: 'Speed', min: 0.4, max: 2.5, step: 0.05, def: 1 },
+    ],
+    looks: [
+      { name: 'Peephole', values: { palette: 'ink', out: 'keyhole', into: 'keyhole', spin: 0, flip: 0, size: 0.6, duration: 2.1 } },
+      { name: 'Bouquet', values: { palette: 'poppy', out: 'flower', into: 'flower', spin: 240, flip: 0 } },
+      { name: 'Box office', values: { palette: 'lime', out: 'ticket', into: 'ticket', drift: 'left', spin: -20, flip: 360, size: 0.5, duration: 1.4 } },
+    ],
+    notes: [
+      'It can be your own logo. Give out and into a list of points around 0,0 and the page is cut to it. The outline has to be one that could be drawn from its centre without crossing itself.',
+      'No dependencies. The outlines are worked out at the click and run through the Web Animations API.',
+      'Browser back and forward are not animated — history navigation snaps.',
+    ],
+    inspiredBy: { name: 'The Rechabite', url: 'https://therechabite.com.au/' },
+    ready: false,
+  },
+  {
     slug: 'burst',
     name: 'Burst',
     tagline: 'A star closes on the page, then goes off on the next one.',

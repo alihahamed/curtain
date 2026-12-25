@@ -1,5 +1,5 @@
-import { NobodyHome } from '@/components/site/posters/nobody-home'
+import { QuietPlease } from '@/components/site/posters/quiet-please'
 
 export default function B() {
-  return <NobodyHome href="/preview/burst" />
+  return <QuietPlease href="/preview/burst" />
 }

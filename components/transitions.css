@@ -914,3 +914,29 @@
 .burst-sherbet { --burst-ring-1: #ff9ec4; --burst-ring-2: #ffd56b; --burst-ring-3: #8be0c8; --burst-ring-4: #7fb2ff; --burst-ground: #fff6ea; }
 .burst-lagoon  { --burst-ring-1: #d8fff1; --burst-ring-2: #5ee0c1; --burst-ring-3: #1b9aaa; --burst-ring-4: #0b4f6c; --burst-ground: #04202c; }
 .burst-mono    { --burst-ring-1: #ffffff; --burst-ring-2: #bdbdbd; --burst-ring-3: #7a7a7a; --burst-ring-4: #3a3a3a; --burst-ground: #0a0a0a; }
+
+/* ---------- cutout ---------- */
+
+/*
+ * The pieces are clipped and moved from cutout.tsx, since their outlines are
+ * worked out from the screen. Here is only what they lie on: the pair's own
+ * background, which nothing covers once the page has been cut down.
+ */
+:root { --cutout-ground: #b79bff; }
+:root[data-cutout='lilac'] { --cutout-ground: #b79bff; }
+:root[data-cutout='poppy'] { --cutout-ground: #ff5a36; }
+:root[data-cutout='lime']  { --cutout-ground: #cde04a; }
+:root[data-cutout='ink']   { --cutout-ground: #121212; }
+
+.vt-cutout::view-transition-group(root) {
+  animation: none;
+}
+.vt-cutout::view-transition-image-pair(root) {
+  isolation: auto;
+  background: var(--cutout-ground);
+}
+.vt-cutout::view-transition-old(root),
+.vt-cutout::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
