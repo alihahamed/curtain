@@ -924,6 +924,14 @@
   pointer-events: none;
 }
 
+/* A look, picked whole. */
+.look {
+  transition-property: background-color, color, scale;
+  transition-duration: 150ms;
+  transition-timing-function: ease-out;
+}
+.look:active { scale: 0.96; }
+
 /* A note or a chapter that keeps its reasoning folded. */
 .fold::details-content {
   height: 0;

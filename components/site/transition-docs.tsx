@@ -3,7 +3,7 @@
 import { Plus } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { CodeBlock, CopyButton } from '@/components/site/code-block'
-import type { Values } from '@/components/site/customize'
+import { defaultsOf, type Values } from '@/components/site/customize'
 import { InstallCommand } from '@/components/site/install-command'
 import { PropRow } from '@/components/site/prop-row'
 import type { TransitionMeta } from '@/lib/transitions'
@@ -12,7 +12,7 @@ import { liveUsage } from '@/lib/usage'
 const SECTIONS = [
   ['add', 'Add it', 'One command. The files land in your project and are yours to edit.'],
   ['use', 'Use it', 'The bright lines are what you add. The rest is your layout already.'],
-  ['tune', 'Make it yours', 'Change something and the stage plays it back.'],
+  ['tune', 'Make it yours', 'Start from a look, or change one thing. The stage plays it back.'],
   ['how', 'How it works', 'One navigation, start to finish.'],
   ['notes', 'Worth knowing', 'Before you ship it.'],
 ] as const
@@ -116,6 +116,35 @@ function Fold({ summary, children }: { summary: ReactNode; children: ReactNode }
   )
 }
 
+/** Whole settings to start from. The one in force is filled, until something is changed. */
+function Looks({ t, values, onChange }: { t: TransitionMeta; values: Values; onChange: (next: Values) => void }) {
+  const defaults = defaultsOf(t.controls)
+  return (
+    <div role="group" aria-label="Looks" className="mb-6 flex flex-wrap gap-2">
+      {[{ name: 'As it comes', values: {} }, ...t.looks].map((look) => {
+        const next: Values = { ...defaults, ...look.values }
+        const on = t.controls.every((c) => values[c.key] === next[c.key])
+        return (
+          <button
+            key={look.name}
+            type="button"
+            aria-pressed={on}
+            onClick={() => onChange(next)}
+            className={`look h-11 rounded-[12px] px-4 text-[15px] ${on ? 'bg-foreground text-background' : 'bg-foreground/[0.07] text-foreground/80 hover:bg-foreground/[0.13] hover:text-foreground'}`}
+          >
+            {look.name}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+const FROM_CODE = `import { useTransitionRouter } from 'next-transition-router'
+
+const router = useTransitionRouter()
+router.push('/work')`
+
 /** Splits a note at the end of its point. A tail too short to be worth a click stays on the line. */
 function splitNote(note: string) {
   const cut = note.match(/^.*?(?:[.:] | (?=— ))/)?.[0].length ?? note.length
@@ -204,6 +233,21 @@ export function TransitionDocs({
             <CodeBlock code={css} label="components/transitions.css" />
           </div>
         )}
+        <div className="mt-6 border-y border-border">
+          <Fold summary="Changing page from code, not a link">
+            {t.dependencies.includes('next-transition-router') ? (
+              <>
+                <p>Next&rsquo;s own router.push() changes the page with no animation. Use this one and it plays.</p>
+                <CodeBlock code={FROM_CODE} label="any client component" />
+              </>
+            ) : (
+              <p>
+                This one plays on links only. router.push() still changes the page, with no animation, so use a Link
+                wherever you want it seen.
+              </p>
+            )}
+          </Fold>
+        </div>
       </Section>
 
       <Section
@@ -214,7 +258,8 @@ export function TransitionDocs({
           </button>
         }
       >
-        <ul className="-my-5">
+        <Looks t={t} values={values} onChange={onChange} />
+        <ul className="-mb-5">
           {colours.map((c) => (
             <PropRow
               key={c.key}
@@ -258,6 +303,9 @@ export function TransitionDocs({
               </p>
             )
           })}
+          <p className="flex min-h-14 items-center py-3.5 text-[16px] leading-snug text-foreground/90 text-pretty">
+            Visitors who ask for reduced motion get the page straight away, with nothing to set up.
+          </p>
           {preset && (
             <Fold summary="Every colour reads from a CSS variable">
               <p>

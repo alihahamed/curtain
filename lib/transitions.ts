@@ -47,6 +47,8 @@ export type TransitionMeta = {
   props: PropDoc[]
   /** Live knobs, for Customize and the lab harness. */
   controls: Control[]
+  /** Settings worth starting from. Only what differs from the defaults. */
+  looks: { name: string; values: Record<string, string | number> }[]
   /** State the harness can scrub, if the transition renders from one. */
   scrub?: { key: string; label: string }[]
   /** Shown as a notice on the detail page when a transition needs something. */
@@ -94,6 +96,11 @@ export default function RootLayout({ children }) {
       { kind: 'range', key: 'bulge', label: 'Bulge', min: 0, max: 0.3, step: 0.01, def: 0.12 },
       { kind: 'range', key: 'dim', label: 'Dim', min: 0, max: 0.7, step: 0.01, def: 0.25 },
       { kind: 'range', key: 'minScale', label: 'Start scale', min: 0.05, max: 1, step: 0.01, def: 0.35 },
+    ],
+    looks: [
+      { name: 'Snap', values: { duration: 0.4, bulge: 0.04, dim: 0.1 } },
+      { name: 'Balloon', values: { duration: 1.2, bulge: 0.28, minScale: 0.15 } },
+      { name: 'Lights down', values: { duration: 0.9, dim: 0.6, bulge: 0.08 } },
     ],
     notes: [
       'No dependencies. The window’s shape is a path computed from the click and run through the Web Animations API; everything else is the stylesheet.',
@@ -152,6 +159,11 @@ export default function RootLayout({ children }) {
       { kind: 'range', key: 'jag', label: 'Jag', min: 0, max: 1, step: 0.05, def: 0.6 },
       { kind: 'range', key: 'duration', label: 'Tear duration', min: 0.15, max: 1, step: 0.05, def: 0.35 },
       { kind: 'range', key: 'speed', label: 'Speed', min: 0.4, max: 2.5, step: 0.05, def: 1 },
+    ],
+    looks: [
+      { name: 'Slow and heavy', values: { paper: 'kraft', stiffness: 1, gravity: 1.2, duration: 0.8, speed: 0.8 } },
+      { name: 'Old letter', values: { paper: 'newsprint', stiffness: 0.4, jag: 0.9 } },
+      { name: 'Rip it', values: { gravity: 5, pull: 1.2, duration: 0.15, speed: 1.4 } },
     ],
     notes: [
       'A real simulation, not keyframes: the physics runs at a fixed 120Hz whatever the display rate, so it looks the same at 60 and 120Hz.',
@@ -219,6 +231,11 @@ export default function RootLayout({ children }) {
       { kind: 'range', key: 'lag', label: 'Lag', min: 0, max: 80, step: 4, def: 16 },
       { kind: 'range', key: 'speed', label: 'Speed', min: 0.4, max: 2.5, step: 0.05, def: 1 },
     ],
+    looks: [
+      { name: 'Flat', values: { gap: 0, lift: 0, radius: 0, bank: 0, lag: 0 } },
+      { name: 'Springy', values: { bounce: 0.28, duration: 0.8, lift: 6 } },
+      { name: 'Film strip', values: { gap: 40, lift: 2, radius: 4, bank: 0, duration: 0.7 } },
+    ],
     notes: [
       'No dependencies and no JavaScript animating anything. The direction, gap, lift and spring are written as custom properties once per navigation and the stylesheet does the rest.',
       'The spring is a real damped spring, simulated and written out as a CSS linear() easing, not a bezier approximation.',
@@ -278,6 +295,11 @@ export default function RootLayout({ children }) {
       { kind: 'range', key: 'shake', label: 'Shake', min: 0, max: 8, step: 0.5, def: 2 },
       { kind: 'range', key: 'speed', label: 'Speed', min: 0.4, max: 2.5, step: 0.05, def: 1 },
     ],
+    looks: [
+      { name: 'Quick cut', values: { duration: 0.25, hold: 0, settle: 2, speed: 1.5 } },
+      { name: 'Heavy hand', values: { angle: 36, settle: 14, drift: 12, shake: 7 } },
+      { name: 'Other side', values: { palette: 'chalk', hinge: 'right', angle: 30 } },
+    ],
     notes: [
       'The clap is the cut. The screen is only fully covered for the beat the stick is shut, and that is when the route swaps.',
       'The stick opens far enough that its tip leaves the frame, the way a real clapstick swings well clear of the board. The gap above the board is where the new page is first seen.',
@@ -331,6 +353,11 @@ export default function RootLayout({ children }) {
       { kind: 'range', key: 'speed', label: 'Speed', min: 0.4, max: 2.5, step: 0.05, def: 1 },
     ],
     scrub: [{ key: 'fill', label: 'fill \u2014 0 clear, 1 solid' }],
+    looks: [
+      { name: '8-bit', values: { cells: 16, matrix: '2', duration: 0.7 } },
+      { name: 'Newsprint', values: { palette: 'paper', cells: 64, matrix: '8' } },
+      { name: 'Blueprint', values: { palette: 'blueprint', cells: 40, hold: 0.1 } },
+    ],
     notes: [
       'Cells pop on and off; nothing fades. Linear timing on purpose \u2014 a constant rate of cells is what keeps the weave\u2019s steps evenly spaced.',
       'Drawn on a canvas from one number. Nothing is in the DOM per cell, so cells across is free to go high.',
@@ -385,6 +412,11 @@ export default function RootLayout({ children }) {
       { kind: 'range', key: 'duration', label: 'Duration', min: 0.3, max: 1.6, step: 0.05, def: 1 },
       { kind: 'range', key: 'speed', label: 'Speed', min: 0.4, max: 2.5, step: 0.05, def: 1 },
     ],
+    looks: [
+      { name: 'Campfire', values: { palette: 'ember', bow: 28, duration: 1.3 } },
+      { name: 'Blinds', values: { palette: 'inverse', bow: 0, span: 100 } },
+      { name: 'Brisk', values: { spread: 3, duration: 0.5, speed: 1.2 } },
+    ],
     notes: [
       'The slot a page lands on comes from a hash of its path, so it is stable without you listing your routes anywhere.',
       'The row slides by exactly one slat pitch per slot, so whichever slat lands at the centre lines up with the page.',
@@ -430,6 +462,11 @@ export default function RootLayout({ children }) {
       { kind: 'range', key: 'duration', label: 'Duration', min: 0.15, max: 1.2, step: 0.01, def: 0.42 },
       { kind: 'range', key: 'parallax', label: 'Parallax', min: 0, max: 1, step: 0.02, def: 0.28 },
       { kind: 'range', key: 'dim', label: 'Dim', min: 0, max: 0.7, step: 0.01, def: 0.22 },
+    ],
+    looks: [
+      { name: 'Lift', values: { direction: 'up', duration: 0.6 } },
+      { name: 'Stacked', values: { parallax: 0, dim: 0.5 } },
+      { name: 'One strip', values: { parallax: 1, dim: 0 } },
     ],
     notes: [
       'No dependencies and no JavaScript animating anything — the stylesheet drives both halves.',
@@ -481,6 +518,11 @@ export default function RootLayout({ children }) {
       { kind: 'range', key: 'perspective', label: 'Perspective', min: 500, max: 2200, step: 50, def: 800 },
       { kind: 'range', key: 'dim', label: 'Dim', min: 0, max: 1, step: 0.05, def: 0.35 },
     ],
+    looks: [
+      { name: 'Deep drop', values: { duration: 1, depth: 0.6, tilt: 28, perspective: 600 } },
+      { name: 'Flat card', values: { depth: 0.94, tilt: 0, dim: 0.15 } },
+      { name: 'Side door', values: { direction: 'right', travel: 20, tilt: 12 } },
+    ],
     notes: [
       'No dependencies and no JavaScript animating anything — the stylesheet drives both halves.',
       'Nothing is assumed about your markup. It does not reach into your headings or split any text.',
@@ -529,6 +571,11 @@ export default function RootLayout({ children }) {
       { kind: 'range', key: 'band', label: 'Edge thickness', min: 12, max: 180, step: 4, def: 64 },
       { kind: 'range', key: 'turbulence', label: 'Edge chew', min: 0, max: 160, step: 4, def: 78 },
       { kind: 'range', key: 'seed', label: 'Shape', min: 1, max: 20, step: 1, def: 3 },
+    ],
+    looks: [
+      { name: 'Flash', values: { palette: 'magnesium', duration: 0.7, turbulence: 120 } },
+      { name: 'Smoulder', values: { duration: 3, band: 28, turbulence: 140 } },
+      { name: 'Cold fire', values: { palette: 'cold', band: 120 } },
     ],
     notes: [
       'Four palettes ship as presets. For anything else pass palette="custom" and set --burn-core, --burn-hot, --burn-mid and --burn-edge yourself.',
@@ -589,6 +636,11 @@ export default function RootLayout({ children }) {
       { key: 'zip', label: 'Zip — 1 closed, 0 open' },
       { key: 'swing', label: 'Swing — 0 shut, 1 travelled away' },
     ],
+    looks: [
+      { name: 'In a hurry', values: { speed: 2.2, sealHold: 0.2, unzip: 0.8 } },
+      { name: 'Winter coat', values: { palette: 'brass', speed: 0.8, pitch: 28, head: 20 } },
+      { name: 'Fine teeth', values: { palette: 'steel', pitch: 12, head: 8 } },
+    ],
     notes: [
       'Five presets ship as classes — put zip-brass, zip-steel, zip-gunmetal or zip-copper on any ancestor.',
       'Or set --zip-metal-hi/-metal/-mid/-lo/-edge and --zip-tape/-lo yourself for any colour you like.',
@@ -632,6 +684,11 @@ export default function RootLayout({ children }) {
       { kind: 'color', key: 'crayon1', label: 'Stroke 1', def: '#ff2d87', cssVar: '--crayon-1' },
       { kind: 'color', key: 'crayon2', label: 'Stroke 2', def: '#aaff00', cssVar: '--crayon-2' },
       { kind: 'color', key: 'crayon3', label: 'Stroke 3', def: '#0066ff', cssVar: '--crayon-3' },
+    ],
+    looks: [
+      { name: 'Fat marker', values: { speed: 1.2, thickness: 1000, stagger: 0.12 } },
+      { name: 'One at a time', values: { speed: 0.9, stagger: 0.7 } },
+      { name: 'Ink', values: { crayon1: '#1b1b1f', crayon2: '#2d3a8c', crayon3: '#0b0b0d' } },
     ],
     notes: [
       'Recolour with --crayon-1, --crayon-2 and --crayon-3 in transitions.css.',
