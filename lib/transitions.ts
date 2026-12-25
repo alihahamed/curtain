@@ -61,6 +61,72 @@ export type TransitionMeta = {
 
 export const transitions: TransitionMeta[] = [
   {
+    slug: 'bands',
+    name: 'Bands',
+    tagline: 'Stripes drop over the page, and the next page is the last of them.',
+    description:
+      'Stripes of colour drop over the page one behind the other, and the next page is the last of them. Nothing goes blank and nothing is rewound: it is one sweep from the first page to the second.\n\nEach edge hangs like cloth. The sag deepens as the stripe gathers speed and comes out of it as it lands.\n\nThe first stripes snap. Each one after is given a little longer and a softer curve, so by the time the page arrives it is not in a hurry.',
+    engine: 'Native',
+    dependencies: [],
+    accent: ['#5b2a86', '#ff6fb5', '#ffd23f'],
+    duration: 1700,
+    beats: { after: 'The stripes fall, and the page falls in behind them', swapAt: 0 },
+    requires:
+      'The View Transitions API — Chrome 111+, Safari 18+, Firefox 132+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
+    usage: `import { BandsTransition } from '@/components/bands'
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <BandsTransition>{children}</BandsTransition>
+      </body>
+    </html>
+  )
+}`,
+    swatches: [
+      { name: 'orchard', from: '#ff6fb5', to: '#2bb673' },
+      { name: 'pool', from: '#1f6feb', to: '#a5ecff' },
+      { name: 'embers', from: '#9c1636', to: '#ffb02e' },
+      { name: 'mono', from: '#0b0b0b', to: '#b9b9b9' },
+    ],
+    props: [
+      { name: 'children', type: 'ReactNode', def: '—', description: 'Your app. Wrap the contents of <body>. (Required)' },
+      { name: 'stripes', type: 'number', def: '5', description: 'How many stripes go ahead of the page, 1 to 5.' },
+      { name: 'sag', type: 'number', def: '0.1', description: 'How far the edges hang, as a share of the width they hang across. 0 is straight.' },
+      { name: 'drape', type: 'number', def: '0.5', description: 'How much the sag follows the speed, 0 to 1. 0 keeps every edge the same shape.' },
+      { name: 'stagger', type: 'number', def: '0.09', description: 'Seconds between one stripe setting off and the next.' },
+      { name: 'duration', type: 'number', def: '0.875', description: 'Seconds the first stripe takes to cross.' },
+      { name: 'reveal', type: 'number', def: '1.25', description: 'Seconds the page takes to cross, last of all. The stripes between are shared out from one to the other.' },
+      { name: 'from', type: '"top" | "bottom" | "left" | "right"', def: '"top"', description: 'The side they come from.' },
+      { name: 'speed', type: 'number', def: '1', description: 'Divides all the times. Above 1 is faster.' },
+      { name: 'palette', type: '"orchard" | "pool" | "embers" | "mono" | "custom"', def: '"orchard"', description: 'Stripe colours. "custom" applies no preset, leaving --bands-1 to --bands-5 to you.' },
+    ],
+    controls: [
+      { kind: 'select', key: 'palette', label: 'Palette', options: ['orchard', 'pool', 'embers', 'mono'], def: 'orchard' },
+      { kind: 'select', key: 'from', label: 'From', options: ['top', 'bottom', 'left', 'right'], def: 'top' },
+      { kind: 'range', key: 'stripes', label: 'Stripes', min: 1, max: 5, step: 1, def: 5 },
+      { kind: 'range', key: 'sag', label: 'Sag', min: 0, max: 0.3, step: 0.01, def: 0.1 },
+      { kind: 'range', key: 'drape', label: 'Drape', min: 0, max: 1, step: 0.05, def: 0.5 },
+      { kind: 'range', key: 'stagger', label: 'Stagger', min: 0.02, max: 0.3, step: 0.01, def: 0.09 },
+      { kind: 'range', key: 'duration', label: 'Duration', min: 0.4, max: 2, step: 0.025, def: 0.875 },
+      { kind: 'range', key: 'reveal', label: 'Reveal', min: 0.5, max: 2.5, step: 0.05, def: 1.25 },
+      { kind: 'range', key: 'speed', label: 'Speed', min: 0.4, max: 2.5, step: 0.05, def: 1 },
+    ],
+    looks: [
+      { name: 'Deep end', values: { palette: 'pool', from: 'bottom', sag: 0.16, drape: 0.8, stagger: 0.12, reveal: 1.4 } },
+      { name: 'Three ribbons', values: { palette: 'embers', from: 'left', stripes: 3, sag: 0.06, stagger: 0.18, duration: 1, reveal: 1.35 } },
+      { name: 'Ruler', values: { palette: 'mono', sag: 0, stagger: 0.07 } },
+    ],
+    notes: [
+      'There is no empty screen in the middle. The browser holds both pages at once, so the next one can follow straight on behind the colour.',
+      'No dependencies. The stripes are gradients and the pages are clipped to their edges, a frame at a time.',
+      'Browser back and forward are not animated — history navigation snaps.',
+    ],
+    inspiredBy: { name: 'SweetTape', url: 'https://sweet-tape.com/' },
+    ready: false,
+  },
+  {
     slug: 'cutout',
     name: 'Cutout',
     tagline: 'The page is cut to a shape and tossed. The next one tumbles in as another.',

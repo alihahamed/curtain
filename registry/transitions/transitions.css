@@ -940,3 +940,31 @@
   animation: none;
   mix-blend-mode: normal;
 }
+
+/* ---------- bands ---------- */
+
+/*
+ * The edges are worked out a frame at a time in bands.tsx and handed over as
+ * three properties: the stripes themselves, which lie behind both pages, and
+ * what each page has left of it.
+ */
+:root { --bands-1: #5b2a86; --bands-2: #ff6fb5; --bands-3: #ffd23f; --bands-4: #2bb673; --bands-5: #fff3d2; }
+:root[data-bands='orchard'] { --bands-1: #5b2a86; --bands-2: #ff6fb5; --bands-3: #ffd23f; --bands-4: #2bb673; --bands-5: #fff3d2; }
+:root[data-bands='pool']    { --bands-1: #0b2a6f; --bands-2: #1f6feb; --bands-3: #4cc3ff; --bands-4: #a5ecff; --bands-5: #ffffff; }
+:root[data-bands='embers']  { --bands-1: #2b0a12; --bands-2: #9c1636; --bands-3: #ffb02e; --bands-4: #ffd27a; --bands-5: #fff0d0; }
+:root[data-bands='mono']    { --bands-1: #0b0b0b; --bands-2: #3d3d3d; --bands-3: #7a7a7a; --bands-4: #b9b9b9; --bands-5: #f2f2f2; }
+
+.vt-bands::view-transition-group(root) {
+  animation: none;
+}
+.vt-bands::view-transition-image-pair(root) {
+  isolation: auto;
+  background: var(--bands-stripes);
+}
+.vt-bands::view-transition-old(root),
+.vt-bands::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.vt-bands::view-transition-old(root) { clip-path: var(--bands-old); }
+.vt-bands::view-transition-new(root) { clip-path: var(--bands-new); }
