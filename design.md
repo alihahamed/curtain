@@ -114,6 +114,24 @@ Before a UI change lands, walk this once: nested corners are concentric, icons s
 - Nothing under the pointer moves. The snippet above the controls grows as props are added, and the panel scrolls by the same amount in the same frame. Buttons that come and go keep their space.
 - The title sits on its own panel, since the demo page behind it brings its own colours.
 
+## Next transitions
+
+Five picked by Ali on 25 December 2026 from live sites, built one at a time, each in the lab until it is signed off. In order:
+
+- **Burst**, after [designbomb.it](https://www.designbomb.it/). A star of coloured rings closes on the page to a spark, then goes off on the next one. Theirs cuts to black first; ours shows the page through the star the whole way. In the lab.
+- **Shape**, after [therechabite.com.au](https://therechabite.com.au/). The page itself is cut into a shape and spins away, and the next one grows out of a different shape. Both pages have to be on screen, so this one is on View Transitions.
+- **Bands**, after [sweet-tape.com](https://sweet-tape.com/). Thick curved stripes sweep down over the page and off it. Crayon's sibling.
+- **Light**, after [prismscience.org](https://prismscience.org/). Soft streaks of light wash across and clear on a diagonal. The hard one; it has to be found without three.js.
+- **Folder**, after [theneue.academy](https://www.theneue.academy/). The page shrinks onto a desk and the next one slides over it as a tabbed folder.
+
+What a site lends is the idea. The rules for taking one:
+
+- Rebuilt from scratch by watching it, never from its code. Its colours, images, typefaces and name stay behind.
+- Something about ours has to be better than what it came from, and it can be said in one sentence.
+- Three looks that move differently, not one look in three colours.
+- Covered and clear in under two seconds at the defaults, and nothing on the way that feels like waiting.
+- Credited wherever the work goes: in the docs under Worth knowing, and in the comment at the top of the file, which is what lands in someone else's project. "Inspired by", with a link, and no suggestion that they had a hand in it.
+
 ## Footer
 
 - The footer appears on the home page only.
