@@ -9,8 +9,8 @@ import './transitions.css'
  *
  * A soft edge crosses the page on the diagonal and leaves it in the dark, with
  * two streams of light low on the screen. The route swaps while they drift.
- * Then the same edge comes through again, with a little light along it, and
- * the next page is what it leaves behind.
+ * Then they sink out of sight, and the same edge comes through again with the
+ * next page behind it.
  *
  * One small fragment shader on a canvas, and no library to run it. Nothing in
  * it is sharp, so it is drawn at part of the screen's resolution and stretched,
@@ -28,11 +28,11 @@ export type LightOptions = {
   softness: number
   /** How bright the streams are, 0 to 1.5. 0 leaves only the dark. */
   streams: number
-  /** How much light there is along the edge as the next page comes in, 0 to 1. */
+  /** How much light there is along the edge as the next page comes in, 0 to 1. 0 leaves it clean. */
   glow: number
   /** Seconds the edge takes to cross the page being left. */
   duration: number
-  /** Seconds the streams are left to drift. The route swaps during this beat. */
+  /** Seconds in the dark before the next page starts to show. The route swaps during this beat. */
   hold: number
   /** Seconds the edge takes to bring in the next page. */
   reveal: number
@@ -46,9 +46,9 @@ const DEFAULTS: LightOptions = {
   angle: 57,
   softness: 0.17,
   streams: 1,
-  glow: 0.5,
+  glow: 0,
   duration: 0.55,
-  hold: 0.1,
+  hold: 0.15,
   reveal: 1.3,
   speed: 1,
   palette: 'dusk',
@@ -60,6 +60,9 @@ const DEFAULTS: LightOptions = {
  * then quickly, then slowly. Easing on top of that would rush the middle.
  */
 const glide = (p: number) => 0.5 * p + 0.5 * Math.sin((p * Math.PI) / 2)
+
+/** Seconds the streams take to sink out of sight, so the next page comes in behind a clean edge. */
+const SINK = 0.5
 
 /** Share of the screen's resolution it is drawn at. */
 const SCALE = 0.6
@@ -74,6 +77,7 @@ uniform float edge;     // how far it has got, in screen heights
 uniform float soft;
 uniform float open;     // 0 going dark, 1 clearing
 uniform float drift;    // seconds the streams have been moving
+uniform float set;      // 0 the streams are up, 1 they have gone below the screen
 uniform float streams;
 uniform float glow;
 uniform vec3 ground, cool, deep, pale;
@@ -88,17 +92,18 @@ void main() {
   float x = uv.x;
 
   // The streams. One runs nearly level; the other lies along the foot and
-  // climbs to the right. Both sink as they go.
+  // climbs to the right. Both sink as they go, and drop away at the end.
   float sink = drift * 0.075;
-  float a = beam(uv.y, 0.345 - sink + 0.012 * sin(x * 3.0 + drift), 0.052 + 0.014 * sin(x * 2.4 - drift * 0.8));
+  float y = uv.y + set * 0.62;
+  float a = beam(y, 0.345 - sink + 0.012 * sin(x * 3.0 + drift), 0.052 + 0.014 * sin(x * 2.4 - drift * 0.8));
   float climb = 0.02 - sink * 0.8 + 0.27 * pow(x, 1.7);
-  float b = beam(uv.y, climb, 0.105 + 0.05 * x) * 0.95;
-  float c = beam(uv.y, 0.125 - sink + 0.02 * sin(x * 2.0 + 1.0), 0.035) * (1.0 - smoothstep(0.05, 0.62, x));
+  float b = beam(y, climb, 0.105 + 0.05 * x) * 0.95;
+  float c = beam(y, 0.125 - sink + 0.02 * sin(x * 2.0 + 1.0), 0.035) * (1.0 - smoothstep(0.05, 0.62, x));
 
   // Colour runs along them, and moves.
   float warm = smoothstep(0.25, 0.8, x - 0.12 * drift + 0.1);
   vec3 one = mix(cool, pale, warm);
-  vec3 two = mix(cool, deep, smoothstep(0.2, 1.0, x) * (0.55 + 0.45 * smoothstep(climb - 0.1, climb + 0.12, uv.y)));
+  vec3 two = mix(cool, deep, smoothstep(0.2, 1.0, x) * (0.55 + 0.45 * smoothstep(climb - 0.1, climb + 0.12, y)));
   vec3 col = ground;
   col = mix(col, two, clamp(b * streams, 0.0, 1.0));
   col = mix(col, mix(cool, pale, 0.35), clamp(c * streams * 0.9, 0.0, 1.0));
@@ -177,7 +182,7 @@ function colour(host: Element, name: string): Colour {
   return [r / 255, g / 255, b / 255]
 }
 
-type Shot = { draw: (edge: number, open: 0 | 1, drift: number) => void; clear: () => void; from: number; to: number }
+type Shot = { draw: (edge: number, open: 0 | 1, drift: number, set?: number) => void; clear: () => void; from: number; to: number }
 
 /** Everything that holds still for a navigation, measured as it starts. */
 function prepare(overlay: HTMLDivElement, o: LightOptions): Shot | null {
@@ -205,10 +210,11 @@ function prepare(overlay: HTMLDivElement, o: LightOptions): Shot | null {
     // From clear of one corner to clear of the other, blur and all.
     from: -o.softness - 0.45,
     to: (w / h) * way[0] + way[1] + o.softness,
-    draw: (edge, open, drift) => {
+    draw: (edge, open, drift, down = 0) => {
       set('edge', edge)
       set('open', open)
       set('drift', drift)
+      set('set', down)
       gl.drawArrays(gl.TRIANGLES, 0, 3)
     },
     clear: () => {
@@ -277,14 +283,15 @@ export const LightTransition = createTransition<LightOptions>({
     }
     const s = shot
     // From where the blur first touches the corner. Any further back is time in the dark.
-    const v = { edge: -o.softness }
+    const v = { edge: -o.softness, down: 0 }
     const tl = gsap.timeline({
-      onUpdate: () => s.draw(v.edge, 1, drifted + tl.time()),
+      onUpdate: () => s.draw(v.edge, 1, drifted + tl.time(), v.down),
       onComplete: () => {
         s.clear()
         done()
       },
     })
+    tl.to(v, { down: 1, duration: SINK, ease: 'sine.in' }, 0)
     tl.to(v, { edge: s.to, duration: o.reveal, ease: glide }, o.hold)
     tl.timeScale(o.speed)
     return () => tl.kill()

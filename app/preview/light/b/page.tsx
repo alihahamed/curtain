@@ -1,5 +1,5 @@
-import { Understudy } from '@/components/site/posters/understudy'
+import { Evening } from '@/components/site/posters/one-room'
 
 export default function B() {
-  return <Understudy href="/preview/light" />
+  return <Evening href="/preview/light" />
 }
