@@ -1,5 +1,5 @@
-import { BadWeather } from '@/components/site/posters/bad-weather'
+import { Shh } from '@/components/site/posters/shh'
 
 export default function A() {
-  return <BadWeather href="/preview/bands/b" />
+  return <Shh href="/preview/bands/b" />
 }

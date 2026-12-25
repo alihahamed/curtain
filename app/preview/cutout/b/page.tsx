@@ -1,5 +1,5 @@
-import { SomethingFishy } from '@/components/site/posters/something-fishy'
+import { High } from '@/components/site/posters/deep'
 
 export default function B() {
-  return <SomethingFishy href="/preview/cutout" />
+  return <High href="/preview/cutout" />
 }

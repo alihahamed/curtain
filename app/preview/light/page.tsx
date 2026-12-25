@@ -1,5 +1,5 @@
-import { Morning } from '@/components/site/posters/one-room'
+import { Noon } from '@/components/site/posters/noon'
 
 export default function A() {
-  return <Morning href="/preview/light/b" />
+  return <Noon href="/preview/light/b" />
 }

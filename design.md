@@ -119,14 +119,15 @@ Before a UI change lands, walk this once: nested corners are concentric, icons s
 
 The page a transition plays over is half of how the transition looks. On an empty page there is nothing to see being cut.
 
-- The demo site is a theatre that does not exist, called Curtain like the library, and each page is the poster for one of its shows. One site, one menu, and every page free to look like nothing else, the way real posters do.
-- A show is written for its transition: The Long Fuse has a lit fuse, and Burst goes off; Quiet Please is what follows. The titles, the stories and the drawings are ours. Another site can teach us to fill the screen; it does not lend us its cans.
-- Filled to the edges, one huge thing, two or three flat colours. The two pages of a pair share no colour, so the change is never in doubt, and neither background is a colour the transition uses.
-- The drawing does something to the title. A cat sleeps on it, a fuse runs through it, the wind takes the end off it, an egg slides down it, a fish has most of it. A title on the left with an object on the right is a template, however good the object; if the drawing could be lifted out and the title would not notice, start again.
-- Few things, each with room around it. One idea to a poster.
-- Loud is not the only voice. A soft transition gets a quiet pair: the light cut of the letters, one ink, most of the page left alone. Morning and Evening are the pattern: one wall, the sun through a window, and the letters dark only where it falls. Quiet is not bare: the detail is in the shadows, tulips in a bottle that open and droop between the two, a branch outside, the letters' own shadows, a little plaster. The drawing still acts on the title, and the pair says what the transition is, which is the night between them. What the drawing leaves faint has to stay easy to read, or the part it picks out becomes the title.
-- Drawn in code, from flat shapes. The title is outlines, not a font, so letters can pass in front of the drawing and behind it, and nothing loads in the middle of a transition.
-- Three drawings to a poster: 2 to 1, which is a desktop browser once its own bars are off, 16 to 10, and tall. Each fills the width. The last 120 units at the foot stay clear, since the stage's island sits there. Check it at 450px too, which is a card on the home page.
+- The demo site is a theatre that does not exist, called Curtain like the library, and each page is the poster for one of its shows. The titles, the stories and the drawings are ours.
+- They are one family, and they belong to this site. The same light letters as our headings, muted colour, one soft light, a little grain. The first set was flat, bright and heavy; each poster was good alone and wrong in the gallery. Judge a poster in the gallery, at card size, next to the others, and nowhere else first.
+- What holds them together is the material. What keeps them from being a template is that no two are built the same way: a letter becomes the sun, a letter becomes a pin, the title is cut through paper, printed on cloth, folded, left as working drawings, sunk, seen too close, threaded.
+- A pair is one idea in two states, and the transition is what happens between them. Noon and Moon have a night between. Careful has a balloon and Burst goes off. The tide comes up while Riser rises. The tube leaves one page and enters the other as Spaces slides them past.
+- One idea to a poster, done to the title itself. If the drawing could be lifted out and the title would not notice, start again. Nothing is laid over the letters that makes them harder to read.
+- Two lines of small print, dry, and room around them. Never on top of the drawing.
+- The two pages of a pair share no ground colour, so the change is never in doubt.
+- Drawn in code. The title is outlines, not a font (posters/kit), so it can be bent point by point instead of filtered, and nothing loads in the middle of a transition.
+- Laid out three times: 2 to 1, which is a desktop browser once its own bars are off, 16 to 10, and tall. The last 120 units at the foot stay clear in the middle, since the stage's island sits there.
 - The rules above about type and case are for our own site. A poster can break them, except that it is still never set in capitals.
 
 ## Next transitions

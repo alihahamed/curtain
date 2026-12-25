@@ -1,6 +1,8 @@
 /**
- * The letters of poster-letters.ts again, at full width and a light weight, for
- * the posters that keep their voices down. Generated the same way.
+ * The site's heading face, Bricolage Grotesque, as outlines: full width, light
+ * weight, a thousand units to the em. The posters are drawn from these, so a
+ * title can be folded, sunk or cut through, and no font loads in the middle of
+ * a transition. Generated from the font (SIL Open Font License) with fontTools.
  */
 export const lightLetters: Record<string, [advance: number, path: string]> = {
   A: [596, 'M11 0 247 -660H348L585 0H505L300 -594H294L91 0ZM114 -153V-215H489V-153Z'],

@@ -1,9 +1,5 @@
-import { PreviewShell } from '@/components/site/preview-shell'
+import { Crooked } from '@/components/site/posters/crooked'
 
 export default function A() {
-  return (
-    <PreviewShell step="one" href="/preview/concertina/b" accent="#8d97a8" bg="#20242c" layout="stats">
-      Fold it away.
-    </PreviewShell>
-  )
+  return <Crooked href="/preview/concertina/b" />
 }

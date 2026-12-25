@@ -1,5 +1,5 @@
-import { LostProperty } from '@/components/site/posters/lost-property'
+import { Deep } from '@/components/site/posters/deep'
 
 export default function A() {
-  return <LostProperty href="/preview/cutout/b" />
+  return <Deep href="/preview/cutout/b" />
 }

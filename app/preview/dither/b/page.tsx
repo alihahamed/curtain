@@ -1,9 +1,5 @@
-import { PreviewShell } from '@/components/site/preview-shell'
+import { Far } from '@/components/site/posters/near'
 
 export default function B() {
-  return (
-    <PreviewShell step="two" href="/preview/dither" accent="#54636d" bg="#b8c6cf" fg="#151a1e" layout="card" sub="In reverse this time.">
-      Back through the weave.
-    </PreviewShell>
-  )
+  return <Far href="/preview/dither" />
 }

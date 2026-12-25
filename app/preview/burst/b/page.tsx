@@ -1,5 +1,5 @@
-import { QuietPlease } from '@/components/site/posters/quiet-please'
+import { OhWell } from '@/components/site/posters/careful'
 
 export default function B() {
-  return <QuietPlease href="/preview/burst" />
+  return <OhWell href="/preview/burst" />
 }

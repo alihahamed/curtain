@@ -1,5 +1,5 @@
-import { TheLongFuse } from '@/components/site/posters/the-long-fuse'
+import { Careful } from '@/components/site/posters/careful'
 
 export default function A() {
-  return <TheLongFuse href="/preview/burst/b" />
+  return <Careful href="/preview/burst/b" />
 }
