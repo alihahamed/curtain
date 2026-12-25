@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Customize, useCustomize } from '@/components/site/customize'
 import { CopyMenu } from '@/components/site/copy-menu'
 import { IconButton } from '@/components/site/icon-button'
+import { Colours, Looks, looksOf } from '@/components/site/looks'
 import { Timeline } from '@/components/site/timeline'
 import { Tip } from '@/components/site/tip'
 import { TransitionDocs } from '@/components/site/transition-docs'
@@ -20,7 +21,8 @@ type Neighbour = { slug: string; name: string }
  * neighbours and the docs. Opening the docs splits the screen and the
  * transition keeps playing beside them. The docs and the props panel turn the
  * same values: change one and the running page takes it and plays once. Arrow
- * keys move between transitions, R replays, D opens the docs.
+ * keys move between transitions, the number keys pick a look, R replays, D
+ * opens the docs.
  */
 export function TransitionStage({
   t,
@@ -97,12 +99,14 @@ export function TransitionStage({
       if ((e.target as HTMLElement | null)?.closest('input, textarea, [contenteditable]')) return
       if (e.key === 'r') replay()
       if (e.key === 'd') setShowDocs((v) => !v)
+      const look = looksOf(t)[Number(e.key) - 1]
+      if (look) setValues(look.values)
       if (e.key === 'ArrowLeft') location.assign(`/transitions/${prev.slug}`)
       if (e.key === 'ArrowRight') location.assign(`/transitions/${next.slug}`)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [prev.slug, next.slug, replay])
+  }, [prev.slug, next.slug, replay, setValues, t])
 
   return (
     <div className="fixed inset-0 flex overflow-hidden bg-background">
@@ -154,48 +158,55 @@ export function TransitionStage({
 
       {/* Controls, in an island over the stage. */}
       <div className={`stage-island pointer-events-none bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] z-40 flex justify-center px-4 ${showDocs ? 'stage-island-aside' : ''}`}>
-        <div className="pointer-events-auto relative flex items-center gap-1 rounded-[16px] border border-border bg-background/95 p-1.5 backdrop-blur-xl">
-          <Tip content={showDocs ? 'Hide the words' : 'Read the docs'}>
-            <button
-              type="button"
-              onClick={() => setShowDocs((v) => !v)}
-              aria-pressed={showDocs}
-              aria-label={showDocs ? 'Hide docs' : 'Show docs'}
-              className="nav-control flex h-10 items-center gap-2 rounded-[10px] bg-foreground/[0.06] px-3 text-sm"
-            >
-              {showDocs ? <X className="size-4" aria-hidden="true" /> : <PanelLeftOpen className="size-4" aria-hidden="true" />}
-              <span className="hidden sm:inline">{showDocs ? 'Hide docs' : 'Show docs'}</span>
-            </button>
-          </Tip>
+        <div className="pointer-events-auto relative max-w-full rounded-[16px] border border-border bg-background/95 backdrop-blur-xl">
+          {/* The style, over the controls: a look, then a colour. No need to open anything. */}
+          <div className="no-scrollbar flex items-center gap-3 overflow-x-auto border-b border-border p-1.5">
+            <Looks t={t} values={values} onChange={setValues} className="gap-1" pill="h-9 rounded-[10px] px-3 text-[14px]" />
+            <Colours t={t} values={values} onChange={setValues} />
+          </div>
+          <div className="flex items-center justify-center gap-1 p-1.5">
+            <Tip content={showDocs ? 'Hide the words' : 'Read the docs'}>
+              <button
+                type="button"
+                onClick={() => setShowDocs((v) => !v)}
+                aria-pressed={showDocs}
+                aria-label={showDocs ? 'Hide docs' : 'Show docs'}
+                className="nav-control flex h-10 items-center gap-2 rounded-[10px] bg-foreground/[0.06] px-3 text-sm"
+              >
+                {showDocs ? <X className="size-4" aria-hidden="true" /> : <PanelLeftOpen className="size-4" aria-hidden="true" />}
+                <span className="hidden sm:inline">{showDocs ? 'Hide docs' : 'Show docs'}</span>
+              </button>
+            </Tip>
 
-          <span className="mx-0.5 h-6 w-px bg-border" />
+            <span className="mx-0.5 h-6 w-px bg-border" />
 
-          <Tip content="Play it again">
-            <IconButton label="Play the transition" onClick={replay}>
-              <Play />
-            </IconButton>
-          </Tip>
-          {controls.length > 0 && (
-            <Tip content="Fiddle with it">
-              <IconButton label="Customise this transition" aria-expanded={showProps} onClick={() => setShowProps((v) => !v)} className={showProps ? 'bg-foreground/[0.1]' : ''}>
-                <Settings2 />
+            <Tip content="Play it again">
+              <IconButton label="Play the transition" onClick={replay}>
+                <Play />
               </IconButton>
             </Tip>
-          )}
-          <CopyMenu slug={slug} />
+            {controls.length > 0 && (
+              <Tip content="Fiddle with it">
+                <IconButton label="Customise this transition" aria-expanded={showProps} onClick={() => setShowProps((v) => !v)} className={showProps ? 'bg-foreground/[0.1]' : ''}>
+                  <Settings2 />
+                </IconButton>
+              </Tip>
+            )}
+            <CopyMenu slug={slug} />
 
-          <span className="mx-0.5 h-6 w-px bg-border" />
+            <span className="mx-0.5 h-6 w-px bg-border" />
 
-          <Tip content={prev.name}>
-            <Link href={`/transitions/${prev.slug}`} aria-label={`Previous: ${prev.name}`} className="nav-control grid size-10 place-items-center rounded-[10px]">
-              <ChevronLeft className="size-4" aria-hidden="true" />
-            </Link>
-          </Tip>
-          <Tip content={next.name}>
-            <Link href={`/transitions/${next.slug}`} aria-label={`Next: ${next.name}`} className="nav-control grid size-10 place-items-center rounded-[10px]">
-              <ChevronRight className="size-4" aria-hidden="true" />
-            </Link>
-          </Tip>
+            <Tip content={prev.name}>
+              <Link href={`/transitions/${prev.slug}`} aria-label={`Previous: ${prev.name}`} className="nav-control grid size-10 place-items-center rounded-[10px]">
+                <ChevronLeft className="size-4" aria-hidden="true" />
+              </Link>
+            </Tip>
+            <Tip content={next.name}>
+              <Link href={`/transitions/${next.slug}`} aria-label={`Next: ${next.name}`} className="nav-control grid size-10 place-items-center rounded-[10px]">
+                <ChevronRight className="size-4" aria-hidden="true" />
+              </Link>
+            </Tip>
+          </div>
 
           {showProps && controls.length > 0 && (
             <div

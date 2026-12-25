@@ -3,8 +3,9 @@
 import { Plus } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { CodeBlock, CopyButton } from '@/components/site/code-block'
-import { defaultsOf, type Values } from '@/components/site/customize'
+import type { Values } from '@/components/site/customize'
 import { InstallCommand } from '@/components/site/install-command'
+import { Looks } from '@/components/site/looks'
 import { PropRow } from '@/components/site/prop-row'
 import type { TransitionMeta } from '@/lib/transitions'
 import { liveUsage } from '@/lib/usage'
@@ -113,30 +114,6 @@ function Fold({ summary, children }: { summary: ReactNode; children: ReactNode }
       </summary>
       <div className="max-w-[58ch] space-y-3.5 pb-6 text-[14.5px] leading-[1.65] text-foreground/60 text-pretty">{children}</div>
     </details>
-  )
-}
-
-/** Whole settings to start from. The one in force is filled, until something is changed. */
-function Looks({ t, values, onChange }: { t: TransitionMeta; values: Values; onChange: (next: Values) => void }) {
-  const defaults = defaultsOf(t.controls)
-  return (
-    <div role="group" aria-label="Looks" className="mb-6 flex flex-wrap gap-2">
-      {[{ name: 'As it comes', values: {} }, ...t.looks].map((look) => {
-        const next: Values = { ...defaults, ...look.values }
-        const on = t.controls.every((c) => values[c.key] === next[c.key])
-        return (
-          <button
-            key={look.name}
-            type="button"
-            aria-pressed={on}
-            onClick={() => onChange(next)}
-            className={`look h-11 rounded-[12px] px-4 text-[15px] ${on ? 'bg-foreground text-background' : 'bg-foreground/[0.07] text-foreground/80 hover:bg-foreground/[0.13] hover:text-foreground'}`}
-          >
-            {look.name}
-          </button>
-        )
-      })}
-    </div>
   )
 }
 
@@ -258,7 +235,7 @@ export function TransitionDocs({
           </button>
         }
       >
-        <Looks t={t} values={values} onChange={onChange} />
+        <Looks t={t} values={values} onChange={onChange} className="mb-6 flex-wrap gap-2" pill="h-11 rounded-[12px] px-4 text-[15px]" />
         <ul className="-mb-5">
           {colours.map((c) => (
             <PropRow

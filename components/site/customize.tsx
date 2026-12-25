@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useId, useMemo, useState, type CSSProperties } from 'react'
 import type { Control } from '@/lib/transitions'
 
 export type Values = Record<string, string | number>
@@ -25,6 +25,7 @@ function Row({
   onChange: (v: string | number) => void
   bare?: boolean
 }) {
+  const name = useId()
   const base = bare
     ? 'flex items-center gap-4 px-4 py-2.5'
     : 'flex items-center gap-3 rounded-lg border border-border bg-muted/20 px-3 py-2.5'
@@ -48,36 +49,40 @@ function Row({
 
   if (control.kind === 'select') {
     return (
-      <label className={base}>
-        <span className="flex-1 text-[13px]">{control.label}</span>
-        <select
-          value={String(value)}
-          onChange={(e) => onChange(e.target.value)}
-          className="rounded-md border border-border bg-background px-2 py-1 font-mono text-[11px] text-foreground"
-        >
+      <fieldset className={`${base} flex-wrap`}>
+        <legend className="float-left text-[13px]">{control.label}</legend>
+        <span className="ml-auto flex flex-wrap justify-end gap-1">
           {control.options.map((o) => (
-            <option key={o} value={o}>
+            <label
+              key={o}
+              className="nav-control flex h-8 cursor-pointer items-center rounded-[8px] bg-foreground/[0.06] px-2.5 text-[13px] text-foreground/70 has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand"
+            >
+              <input type="radio" name={name} value={o} checked={String(value) === o} onChange={() => onChange(o)} className="sr-only" />
               {o}
-            </option>
+            </label>
           ))}
-        </select>
-      </label>
+        </span>
+      </fieldset>
     )
   }
 
+  const along = (v: number) => (v - control.min) / (control.max - control.min)
   return (
     <label className={base}>
       <span className="w-24 shrink-0 text-[13px]">{control.label}</span>
-      <input
-        type="range"
-        min={control.min}
-        max={control.max}
-        step={control.step}
-        value={Number(value)}
-        onChange={(e) => onChange(+e.target.value)}
-        className="min-w-0 flex-1"
-      />
-      <code className="w-12 shrink-0 text-right font-mono text-[11px] text-muted-foreground">
+      {/* The same slider as the docs: a tick at the default, the accent on what has moved. */}
+      <span className="prop-track -my-2 min-w-0 flex-1" style={{ '--p': along(Number(value)), '--d': along(control.def) } as CSSProperties}>
+        <input
+          type="range"
+          min={control.min}
+          max={control.max}
+          step={control.step}
+          value={Number(value)}
+          onChange={(e) => onChange(+e.target.value)}
+          className="prop-range"
+        />
+      </span>
+      <code className="w-12 shrink-0 text-right text-[13px] tabular-nums text-foreground/80">
         {Number(value)}
       </code>
     </label>
