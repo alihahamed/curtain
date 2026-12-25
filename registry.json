@@ -334,6 +334,29 @@
         }
       ],
       "docs": "Wrap your layout with the transition. This is the only step:\n\n  // app/layout.tsx\n  import { CrayonTransition } from \"@/components/crayon\"\n\n  export default function RootLayout({ children }) {\n    return (\n      <html lang=\"en\">\n        <body>\n          <CrayonTransition>{children}</CrayonTransition>\n        </body>\n      </html>\n    )\n  }\n\nYour existing <Link>s are intercepted automatically. Recolour with\n--crayon-1, --crayon-2 and --crayon-3 in components/transitions.css.\n\nNote: browser back/forward is not animated, and the route does not start\nloading until the leave phase finishes (~1.75s)."
+    },
+    {
+      "name": "folder",
+      "type": "registry:component",
+      "title": "Folder",
+      "description": "The page is filed in a row of folders with its name on the tab, and the next one is tossed up in front of it. No dependencies.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/transitions/folder.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/transitions/view-transition-core.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/transitions/transitions.css",
+          "type": "registry:file",
+          "target": "@components/transitions.css"
+        }
+      ],
+      "docs": "Wrap your layout with the transition. This is the only step:\n\n  // app/layout.tsx\n  import { FolderTransition } from \"@/components/folder\"\n\n  export default function RootLayout({ children }) {\n    return (\n      <html lang=\"en\">\n        <body>\n          <FolderTransition>{children}</FolderTransition>\n        </body>\n      </html>\n    )\n  }\n\nYour existing <Link>s and <a>s are intercepted automatically. New tabs,\nmodified clicks, downloads, external links and same-page hashes are left alone.\n\nThe page shrinks into a row of folders with its own name on the tab, and the\nnext page is tossed up from below as another folder, straightening as it lands\nin front.\n\nThe names: a tab takes the last part of the path, so /our-work is \"Our work\" and\nthe front page is \"Home\". For your own, pass label={(path) => ...}. A function\ncannot be handed over from a server component, so do that from a small file of\nyours that starts with \"use client\".\n\nThe motion: tilt is how far the next page leans as it comes up (14; below 0\nleans it the other way), size how small the page gets when it is filed (0.8),\nfiles how many folders stand behind it (2, up to 3). duration is seconds to file\nthe page (0.6), reveal how long the next one takes to land (0.95).\n\nColour: palette=\"manila\" (default), \"stationery\", \"blueprint\" or \"graphite\". For\nanything else pass palette=\"custom\" and set --folder-desk, --folder-last,\n--folder-next, --folder-1 to 3 and --folder-ink yourself in\ncomponents/transitions.css.\n\nIt plays on links only: router.push() still changes the page, with no animation.\nNeeds the View Transitions API: Chrome 111+, Safari 18+, Firefox 132+. Older\nbrowsers navigate normally. Browser back/forward is not animated.\n\nInspired by the transition on theneue.academy."
     }
   ]
 }
