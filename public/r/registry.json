@@ -4,6 +4,29 @@
   "homepage": "https://github.com/alihahamed/curtain",
   "items": [
     {
+      "name": "cutout",
+      "type": "registry:component",
+      "title": "Cutout",
+      "description": "The page is cut to a shape and tossed off the screen; the next one tumbles in as another shape and opens. Takes a shape of your own. No dependencies.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/transitions/cutout.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/transitions/view-transition-core.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/transitions/transitions.css",
+          "type": "registry:file",
+          "target": "@components/transitions.css"
+        }
+      ],
+      "docs": "Wrap your layout with the transition. This is the only step:\n\n  // app/layout.tsx\n  import { CutoutTransition } from \"@/components/cutout\"\n\n  export default function RootLayout({ children }) {\n    return (\n      <html lang=\"en\">\n        <body>\n          <CutoutTransition>{children}</CutoutTransition>\n        </body>\n      </html>\n    )\n  }\n\nYour existing <Link>s and <a>s are intercepted automatically. New tabs,\nmodified clicks, downloads, external links and same-page hashes are left alone.\n\nThe page is cut down to a shape, turning as it goes, and tossed off the top like\na card. The next page tumbles up from the bottom as a different shape and does\nthe same thing backwards until there is no shape left.\n\nThe shapes: out and into each take \"keyhole\", \"ticket\", \"flower\", \"heart\" or\n\"mixed\" (default), which picks one each time and never the same for both. Or\ngive a list of points around 0,0 for a shape of your own, a logo say. It has to\nbe an outline that could be drawn from its centre without crossing itself.\n\nThe motion: size is how big the piece is once cut (0.52 of the shorter side),\nspin how far it turns (90), flip how far it tumbles end over end (180; 0 keeps\nit flat), drift which way it is thrown. duration is seconds to cut and throw\n(0.65), reveal how long the next page takes to arrive and open (1.45).\n\nColour: palette=\"lilac\" (default), \"poppy\", \"lime\" or \"ink\". For anything else\npass palette=\"custom\" and set --cutout-ground yourself in\ncomponents/transitions.css.\n\nIt plays on links only: router.push() still changes the page, with no animation.\nNeeds the View Transitions API: Chrome 111+, Safari 18+, Firefox 132+. Older\nbrowsers navigate normally. Browser back/forward is not animated.\n\nInspired by the transition on therechabite.com.au."
+    },
+    {
       "name": "burst",
       "type": "registry:component",
       "title": "Burst",

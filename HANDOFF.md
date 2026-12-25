@@ -25,12 +25,13 @@ Each transition is a drop-in provider wrapped around `{children}` in
 
 ## Where it stands
 
-**Shipped (11)** — in `registry.json`, built to `public/r/`, `ready: true`,
+**Shipped (12)** — in `registry.json`, built to `public/r/`, `ready: true`,
 listed at `/transitions`: crayon, zipper, film-burn, riser, concertina,
-dither, slate, spaces, tear, origin, burst.
+dither, slate, spaces, tear, origin, burst,
+cutout.
 
-**Lab only (2)** — `cutout` (View Transitions; the second of the five in
-`design.md`, "Next transitions", waiting on Ali at `/transitions/cutout`) and
+**Lab only (2)** — `bands` (View Transitions; the third of the five in
+`design.md`, "Next transitions", waiting on Ali at `/transitions/bands`) and
 `push` (choreography, View Transitions, parallax 0.28,
 420ms, `power3`). Built and verified, `ready: false`, not in the registry.
 Ali never signed off; it is at `/lab/push`.
