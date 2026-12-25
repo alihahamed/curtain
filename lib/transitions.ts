@@ -124,7 +124,7 @@ export default function RootLayout({ children }) {
       'Browser back and forward are not animated — history navigation snaps.',
     ],
     inspiredBy: { name: 'SweetTape', url: 'https://sweet-tape.com/' },
-    ready: false,
+    ready: true,
   },
   {
     slug: 'cutout',
