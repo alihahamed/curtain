@@ -60,39 +60,68 @@ function tokenise(code: string, rules: Rules) {
   return out
 }
 
-function Highlighted({ code }: { code: string }): ReactNode {
+/**
+ * Coloured a line at a time, so a line can be lit when the reader has changed
+ * it. A lit line is keyed by its text: change it again and it lights afresh.
+ */
+function Highlighted({ code, lit }: { code: string; lit?: number[] }): ReactNode {
   const rules = /^\s*(?:npx|npm|pnpm|bunx|bun|yarn)\b/.test(code) ? BASH : TSX
-  return tokenise(code, rules).map((t, n) => (
-    <Fragment key={n}>
-      {t.kind === 'plain' ? t.text : <span className={`tok-${t.kind}`}>{t.text}</span>}
-    </Fragment>
-  ))
+  return code.split('\n').map((line, i) => {
+    const on = lit?.includes(i)
+    return (
+      <span key={on ? `${i}${line}` : i} className={`code-line ${on ? 'code-line-lit' : ''}`}>
+        {line
+          ? tokenise(line, rules).map((t, n) => (
+              <Fragment key={n}>
+                {t.kind === 'plain' ? t.text : <span className={`tok-${t.kind}`}>{t.text}</span>}
+              </Fragment>
+            ))
+          : '\n'}
+      </span>
+    )
+  })
 }
 
-export function CodeBlock({ code, label }: { code: string; label?: string }) {
+/** Copies, then shows a tick for a moment. With children it is a labelled button, without it is the icon. */
+export function CopyButton({ text, label, children, className = '' }: { text: string; label: string; children?: ReactNode; className?: string }) {
   const [copied, setCopied] = useState(false)
 
-  const copy = () => {
-    navigator.clipboard.writeText(code)
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text)
+    } catch {
+      return
+    }
     setCopied(true)
     setTimeout(() => setCopied(false), 1600)
   }
 
   return (
+    <button
+      type="button"
+      onClick={copy}
+      aria-label={copied ? 'Copied' : label}
+      className={`nav-control relative shrink-0 before:absolute before:-inset-1.5 before:content-[''] ${className}`}
+    >
+      {children}
+      <span className="grid size-4 place-items-center [&>svg]:col-start-1 [&>svg]:row-start-1 [&>svg]:size-3.5" aria-hidden="true">
+        <Copy className={`icon-swap ${copied ? 'icon-swap-out' : ''}`} />
+        <Check className={`icon-swap text-brand ${copied ? '' : 'icon-swap-out'}`} />
+      </span>
+    </button>
+  )
+}
+
+export function CodeBlock({ code, label, lit }: { code: string; label?: string; lit?: number[] }) {
+  return (
     <div className="code-block overflow-hidden rounded-[14px] border border-border">
       <div className="flex items-center justify-between gap-3 border-b border-border/70 py-1.5 pr-1.5 pl-3.5">
-        <span className="truncate text-[12px] text-foreground/45">{label ?? 'code'}</span>
-        <button
-          onClick={copy}
-          aria-label={copied ? 'Copied' : 'Copy to clipboard'}
-          className="nav-control grid size-7 shrink-0 place-items-center rounded-[8px] text-foreground/45"
-        >
-          {copied ? <Check className="size-3.5 text-brand" /> : <Copy className="size-3.5" />}
-        </button>
+        <span className="truncate text-[12px] text-foreground/55">{label ?? 'code'}</span>
+        <CopyButton text={code} label="Copy to clipboard" className="grid size-7 place-items-center rounded-[8px] text-foreground/55" />
       </div>
-      <pre className="no-scrollbar overflow-x-auto px-3.5 py-3.5 text-[13px] leading-[1.75]">
-        <code>
-          <Highlighted code={code} />
+      <pre className="no-scrollbar overflow-x-auto py-3.5 text-[13px] leading-[1.75]">
+        <code className="block w-max min-w-full">
+          <Highlighted code={code} lit={lit} />
         </code>
       </pre>
     </div>

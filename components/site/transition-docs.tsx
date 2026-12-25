@@ -1,94 +1,180 @@
-import type { ReactNode } from 'react'
-import { installCommand, type TransitionMeta } from '@/lib/transitions'
-import { ApiReference } from '@/components/site/api-reference'
-import { CodeBlock } from '@/components/site/code-block'
+'use client'
 
-/**
- * A numbered rule over each heading, so the eye can find a section without
- * reading it. `docs-in` is what the drawer staggers on when it opens.
- */
-function Section({ n, title, children }: { n: number; title: string; children: ReactNode }) {
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { CodeBlock, CopyButton } from '@/components/site/code-block'
+import { install } from '@/components/site/copy-menu'
+import type { Values } from '@/components/site/customize'
+import { PropRow } from '@/components/site/prop-row'
+import type { TransitionMeta } from '@/lib/transitions'
+import { liveUsage } from '@/lib/usage'
+
+const SECTIONS = [
+  ['add', 'Add it'],
+  ['use', 'Use it'],
+  ['tune', 'Make it yours'],
+  ['how', 'How it works'],
+  ['notes', 'Worth knowing'],
+] as const
+
+type Id = (typeof SECTIONS)[number][0]
+
+/** `docs-in` is what the drawer staggers on when it opens. */
+function Section({ id, aside, children }: { id: Id; aside?: ReactNode; children: ReactNode }) {
+  const i = SECTIONS.findIndex(([s]) => s === id)
   return (
-    <section className="docs-in mt-11 first:mt-0" style={{ '--i': n } as React.CSSProperties}>
-      <div className="flex items-center gap-3">
-        <span className="text-[12px] tabular-nums text-foreground/35">
-          {String(n).padStart(2, '0')}
-        </span>
-        <h2 className="font-heading text-[15px] tracking-[0.01em] text-foreground">{title}</h2>
-        <span className="h-px flex-1 bg-border" />
+    <section id={id} className="docs-in scroll-mt-20 pt-14 first-of-type:pt-8" style={{ '--i': i + 1 } as CSSProperties}>
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 className="font-heading text-[22px] leading-tight tracking-[-0.01em] text-foreground">{SECTIONS[i][1]}</h2>
+        {aside}
       </div>
       <div className="mt-4">{children}</div>
     </section>
   )
 }
 
-/** Everything written about one transition: install, usage, props, how it works, colour, notes. */
-export function TransitionDocs({ t }: { t: TransitionMeta }) {
-  // Numbered as rendered, since colour is only there for some of them.
-  let n = 0
+/** Which section is under the links, so the reader always knows where they are. */
+function useReading() {
+  const root = useRef<HTMLDivElement>(null)
+  const [reading, setReading] = useState<Id>('add')
+  useEffect(() => {
+    const seen = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setReading(e.target.id as Id)),
+      // A thin band a third of the way down: whichever section crosses it is the one being read.
+      { rootMargin: '-30% 0px -69% 0px' },
+    )
+    root.current?.querySelectorAll('section[id]').forEach((s) => seen.observe(s))
+    return () => seen.disconnect()
+  }, [])
+  return { root, reading }
+}
+
+const prose = 'max-w-[60ch] text-[15px] leading-[1.65] text-pretty'
+
+/** A note opens with its point; the rest is the reasoning, a shade quieter. */
+function Note({ children }: { children: string }) {
+  const cut = children.match(/^.*?(?:[.:] | (?=— ))/)?.[0].length ?? children.length
+  return (
+    <li className={`${prose} text-foreground/65`}>
+      <span className="text-foreground">{children.slice(0, cut)}</span>
+      {children.slice(cut)}
+    </li>
+  )
+}
+
+/**
+ * Everything written about one transition. The props are the controls: turning
+ * one replays the stage and rewrites the snippet, so what gets copied is what
+ * was just watched.
+ */
+export function TransitionDocs({
+  t,
+  values,
+  onChange,
+  onReset,
+  timeline,
+}: {
+  t: TransitionMeta
+  values: Values
+  onChange: (next: Values) => void
+  onReset: () => void
+  timeline: ReactNode
+}) {
+  const { root, reading } = useReading()
+  const { code, lit, css } = liveUsage(t, values)
+  const tuned = lit.length > 0 || css !== null
+  const version = [lit.length > 0 || !css ? code : '', css ? `/* transitions.css */\n${css}` : ''].filter(Boolean).join('\n\n')
+
+  const set = (key: string) => (v: string | number) => onChange({ ...values, [key]: v })
+  const colours = t.controls.filter((c) => c.kind === 'color')
 
   return (
-    <div className="mt-12 pb-24">
-      <Section n={++n} title="Installation">
-        <CodeBlock code={installCommand(t.slug)} label="Terminal" />
-        {t.dependencies.length > 0 && (
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className="text-[13px] text-foreground/45">pulls in</span>
-            {t.dependencies.map((d) => (
-              <span
-                key={d}
-                className="rounded-full border border-border px-2.5 py-1 text-[12px] text-foreground/70"
-              >
-                {d}
-              </span>
-            ))}
+    <div ref={root} className="mt-8 pb-24">
+      <nav
+        aria-label="On this page"
+        className="docs-in sticky top-0 z-10 -mx-6 flex h-14 items-center justify-between gap-3 border-b border-border bg-background px-6 sm:-mx-9 sm:px-9"
+        style={{ '--i': 1 } as CSSProperties}
+      >
+        <div className="no-scrollbar flex h-full gap-4 overflow-x-auto text-[13px] whitespace-nowrap">
+          {SECTIONS.map(([id, title]) => (
+            <a key={id} href={`#${id}`} aria-current={reading === id || undefined} className="docs-link flex h-full items-center">
+              {title}
+            </a>
+          ))}
+        </div>
+        {tuned && (
+          <CopyButton text={version} label="Copy your version" className="flex h-8 items-center gap-2 rounded-[8px] bg-foreground/[0.08] px-3 text-[13px] whitespace-nowrap">
+            Copy yours
+          </CopyButton>
+        )}
+      </nav>
+
+      <Section id="add">
+        <CodeBlock code={install('npx', t.slug)} label="Terminal" />
+        <div className="mt-3.5 flex flex-wrap items-center gap-2 text-[14px] text-foreground/65">
+          {t.dependencies.length ? 'pulls in' : 'pulls in nothing else'}
+          {t.dependencies.map((d) => (
+            <span key={d} className="rounded-full border border-border px-2.5 py-1 text-[13px] text-foreground/80">
+              {d}
+            </span>
+          ))}
+        </div>
+        {t.requires && <p className={`${prose} mt-3 text-foreground/75`}>Needs {t.requires[0].toLowerCase() + t.requires.slice(1)}</p>}
+      </Section>
+
+      <Section id="use">
+        <CodeBlock code={code} label="app/layout.tsx" lit={lit} />
+        {css && (
+          <div className="mt-3">
+            <CodeBlock code={css} label="components/transitions.css" />
           </div>
         )}
       </Section>
 
-      <Section n={++n} title="Usage">
-        <CodeBlock code={t.usage} label="app/layout.tsx" />
+      <Section
+        id="tune"
+        aside={
+          tuned && (
+            <button type="button" onClick={onReset} className="footer-link relative text-[14px] text-foreground/65 before:absolute before:-inset-2.5 before:content-['']">
+              Reset all
+            </button>
+          )
+        }
+      >
+        <p className={`${prose} text-foreground/75`}>Change a prop and the stage plays it back. The code above keeps up.</p>
+        <ul className="mt-2">
+          {t.props.map((p) => {
+            const control = t.controls.find((c) => c.key === p.name)
+            return (
+              <PropRow key={p.name} prop={p} control={control} value={values[p.name]} swatches={t.swatches} onChange={set(p.name)} />
+            )
+          })}
+          {colours.map((c) => (
+            <PropRow
+              key={c.key}
+              prop={{ name: c.label, type: `CSS variable ${c.cssVar}`, def: c.def, description: `Colour of ${c.label.toLowerCase()}, set in transitions.css.` }}
+              control={c}
+              value={values[c.key]}
+              onChange={set(c.key)}
+            />
+          ))}
+        </ul>
       </Section>
 
-      <Section n={++n} title="Props">
-        <ApiReference props={t.props} />
+      <Section id="how">
+        {timeline}
+        <div className="mt-7 space-y-4">
+          {t.description.split('\n\n').map((para) => (
+            <p key={para} className={`${prose} text-foreground/80`}>
+              {para}
+            </p>
+          ))}
+        </div>
       </Section>
 
-      <Section n={++n} title="How it works">
-        <p className="text-[15px] leading-[1.65] text-foreground/75 text-pretty">{t.description}</p>
-      </Section>
-
-      {t.swatches && (
-        <Section n={++n} title="Colour">
-          <p className="text-[15px] leading-[1.65] text-foreground/75 text-pretty">
-            Every colour reads from a CSS variable, so a preset is only a class. Pass one
-            as <code className="rounded-[6px] bg-foreground/[0.06] px-1.5 py-0.5 text-[13px]">palette</code>,
-            or set the variables yourself for anything the presets do not cover.
-          </p>
-          <ul className="mt-4 flex flex-wrap gap-2">
-            {t.swatches.map((s) => (
-              <li
-                key={s.name}
-                className="flex items-center gap-2.5 rounded-full border border-border py-1.5 pr-3.5 pl-1.5"
-              >
-                <span className="flex overflow-hidden rounded-full border border-border/60">
-                  <span className="size-4" style={{ background: s.from }} />
-                  <span className="size-4" style={{ background: s.to }} />
-                </span>
-                <span className="text-[13px] text-foreground/70">{s.name}</span>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      )}
-
-      <Section n={++n} title="Worth knowing">
-        <ul className="space-y-3">
+      <Section id="notes">
+        <ul className="space-y-4">
           {t.notes.map((note) => (
-            <li key={note} className="flex gap-3 text-[15px] leading-[1.65] text-foreground/75">
-              <span aria-hidden="true" className="mt-[0.6em] size-1 shrink-0 rounded-full bg-foreground/30" />
-              <span className="text-pretty">{note}</span>
-            </li>
+            <Note key={note}>{note}</Note>
           ))}
         </ul>
       </Section>

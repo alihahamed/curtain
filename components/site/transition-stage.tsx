@@ -2,12 +2,15 @@
 
 import { ChevronLeft, ChevronRight, PanelLeftOpen, Play, Settings2, X } from 'lucide-react'
 import Link from 'next/link'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Customize, useCustomize } from '@/components/site/customize'
 import { CopyMenu } from '@/components/site/copy-menu'
 import { IconButton } from '@/components/site/icon-button'
+import { Timeline } from '@/components/site/timeline'
 import { Tip } from '@/components/site/tip'
-import type { Control } from '@/lib/transitions'
+import { TransitionDocs } from '@/components/site/transition-docs'
+import { usePlayback } from '@/components/site/use-playback'
+import type { TransitionMeta } from '@/lib/transitions'
 
 type Neighbour = { slug: string; name: string }
 
@@ -15,40 +18,54 @@ type Neighbour = { slug: string; name: string }
  * One transition, playing across the whole screen, with its controls in an
  * island at the bottom: replay, the props panel, the install command, the two
  * neighbours and the docs. Opening the docs splits the screen and the
- * transition keeps playing beside them. Arrow keys move between transitions,
- * R replays, D opens the docs.
+ * transition keeps playing beside them. The docs and the props panel turn the
+ * same values: change one and the frame reloads with it and plays once. Arrow
+ * keys move between transitions, R replays, D opens the docs.
  */
 export function TransitionStage({
-  slug,
-  name,
-  tagline,
-  controls,
+  t,
   prev,
   next,
-  docs,
 }: {
-  slug: string
-  name: string
-  tagline: string
-  controls: Control[]
+  t: TransitionMeta
   prev: Neighbour
   next: Neighbour
-  docs: ReactNode
 }) {
+  const { slug, name, tagline, controls } = t
   const frame = useRef<HTMLIFrameElement>(null)
   const { values, setValues, reset, query } = useCustomize(controls)
   const [showDocs, setShowDocs] = useState(false)
   const [showProps, setShowProps] = useState(false)
   const [reloads, setReloads] = useState(0)
-  const src = query ? `/preview/${slug}?${query}` : `/preview/${slug}`
+  // What the frame is playing. It trails the controls, so a drag is one reload and not fifty.
+  const [playing, setPlaying] = useState(query)
+  const src = playing ? `/preview/${slug}?${playing}` : `/preview/${slug}`
 
   /** Click the shell's own link, the only honest way to start a real navigation. */
-  const replay = () => {
+  const replay = useCallback(() => {
     const doc = frame.current?.contentDocument
     const link = doc?.querySelector<HTMLAnchorElement>('a[href^="/preview/"]')
     if (link) link.click()
     else setReloads((n) => n + 1)
-  }
+  }, [])
+
+  const playNext = useRef(false)
+  const { playback, reset: rest } = usePlayback(frame, () => {
+    if (!playNext.current) return
+    playNext.current = false
+    // A beat for the page to be seen, and for tear to build its scene while idle.
+    window.setTimeout(replay, 400)
+  })
+
+  useEffect(() => {
+    if (query === playing) return
+    const settle = window.setTimeout(() => {
+      playNext.current = true
+      rest()
+      setPlaying(query)
+    }, 300)
+    return () => window.clearTimeout(settle)
+  }, [query, playing, rest])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -61,7 +78,7 @@ export function TransitionStage({
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [prev.slug, next.slug])
+  }, [prev.slug, next.slug, replay])
 
   return (
     <div className="fixed inset-0 flex overflow-hidden bg-background">
@@ -70,15 +87,23 @@ export function TransitionStage({
         inert={!showDocs}
         className={`stage-docs overflow-y-auto border-border bg-background ${showDocs ? 'stage-docs-open' : ''}`}
       >
-        <div className="w-full overflow-x-hidden px-6 pt-20 pb-28 sm:px-9">
+        <div className="w-full overflow-x-clip px-6 pt-12 pb-28 sm:px-9">
           <header className="docs-in" style={{ '--i': 0 } as React.CSSProperties}>
-            <Link href="/transitions" className="footer-link text-[13px] text-foreground/50">
+            <Link href="/transitions" className="footer-link text-[13px] text-foreground/60">
               All transitions
             </Link>
             <h1 className="mt-3 font-heading text-[clamp(2rem,1.6rem+1.4vw,2.75rem)] leading-[1.05] tracking-[-0.015em]">{name}</h1>
-            <p className="mt-3 text-[15px] leading-[1.6] text-foreground/70 text-pretty">{tagline}</p>
+            <p className="mt-3 text-[15px] leading-[1.6] text-foreground/80 text-pretty">{tagline}</p>
           </header>
-          {docs}
+          <TransitionDocs
+            t={t}
+            values={values}
+            onChange={setValues}
+            onReset={reset}
+            timeline={
+              <Timeline beats={t.beats} duration={t.duration} tuned={playing !== ''} playback={playback} onPlay={replay} />
+            }
+          />
         </div>
       </aside>
 
@@ -104,7 +129,7 @@ export function TransitionStage({
       </div>
 
       {/* Controls, in an island over the stage. */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] z-40 flex justify-center px-4">
+      <div className={`stage-island pointer-events-none bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] z-40 flex justify-center px-4 ${showDocs ? 'stage-island-aside' : ''}`}>
         <div className="pointer-events-auto relative flex items-center gap-1 rounded-[16px] border border-border bg-background/95 p-1.5 backdrop-blur-xl">
           <Tip content={showDocs ? 'Hide the words' : 'Read the docs'}>
             <button

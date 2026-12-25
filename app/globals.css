@@ -731,6 +731,7 @@
   translate: -100% 0;
   opacity: 0;
   scrollbar-width: none;
+  scroll-behavior: smooth;
   transition-property: translate, opacity;
   transition-duration: 380ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
@@ -757,6 +758,16 @@
   .stage-docs-open {
     width: min(54vw, 40rem);
   }
+}
+
+/* The island keeps to the stage while the docs are open, where there is room for it. */
+.stage-island {
+  position: fixed;
+  inset-inline: 0;
+  transition: left 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (min-width: 1024px) {
+  .stage-island-aside { left: min(54vw, 40rem); }
 }
 
 /* The sections arrive after the panel does, one behind the next. Each block
@@ -813,6 +824,133 @@
 .tok-punct { color: var(--tok-punct); }
 .tok-comment { color: var(--tok-comment); font-style: italic; }
 
+.code-line {
+  display: block;
+  padding-inline: 0.875rem;
+}
+/* A line the reader has written, by moving something. Flashes as it changes, then stays lifted. */
+.code-line-lit {
+  background: color-mix(in oklab, var(--foreground) 7%, transparent);
+  animation: code-line-lit 600ms ease-out;
+}
+@keyframes code-line-lit {
+  from { background: color-mix(in oklab, var(--foreground) 18%, transparent); }
+}
+
+/*
+ * A prop's slider is the rule under it. The tick is the default, and the
+ * stretch between the default and where it is now takes the accent, so a
+ * changed prop is visible from across the panel.
+ */
+.prop-track {
+  --at: calc(2px + var(--p) * (100% - 4px));
+  --home: calc(2px + var(--d) * (100% - 4px));
+  position: relative;
+  height: 2.5rem;
+}
+.prop-track::before {
+  content: '';
+  position: absolute;
+  left: var(--home);
+  top: 50%;
+  width: 2px;
+  height: 10px;
+  translate: -50% -50%;
+  background: color-mix(in oklab, var(--foreground) 45%, transparent);
+}
+.prop-range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  appearance: none;
+  background: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+  --rail: linear-gradient(
+    90deg,
+    var(--rail-off) min(var(--at), var(--home)),
+    var(--brand) min(var(--at), var(--home)) max(var(--at), var(--home)),
+    var(--rail-off) max(var(--at), var(--home))
+  );
+  --rail-off: color-mix(in oklab, var(--foreground) 16%, transparent);
+}
+.prop-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--rail);
+}
+.prop-range::-moz-range-track {
+  height: 2px;
+  background: var(--rail);
+}
+.prop-range::-webkit-slider-thumb {
+  appearance: none;
+  width: 4px;
+  height: 20px;
+  margin-top: -9px;
+  border-radius: 2px;
+  background: var(--foreground);
+  transition: scale 150ms ease-out;
+}
+.prop-range::-moz-range-thumb {
+  width: 4px;
+  height: 20px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--foreground);
+  transition: scale 150ms ease-out;
+}
+.prop-range:focus-visible { outline: none; }
+.prop-range:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--brand); outline-offset: 3px; }
+.prop-range:focus-visible::-moz-range-thumb { outline: 2px solid var(--brand); outline-offset: 3px; }
+.prop-range:hover::-webkit-slider-thumb { scale: 1.5 1.15; }
+.prop-range:hover::-moz-range-thumb { scale: 1.5 1.15; }
+.prop-range:active::-webkit-slider-thumb { scale: 1.5 0.9; }
+.prop-range:active::-moz-range-thumb { scale: 1.5 0.9; }
+
+/* One navigation, to scale. */
+.timeline-beat {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  fill: color-mix(in oklab, var(--foreground) 16%, transparent);
+  transition-property: fill, width, left;
+  transition-duration: 200ms, 300ms, 300ms;
+  transition-timing-function: ease-out;
+}
+.timeline:hover .timeline-beat { fill: color-mix(in oklab, var(--foreground) 24%, transparent); }
+.timeline[data-state='leaving'] .timeline-before,
+.timeline[data-state='entering'] .timeline-after {
+  fill: color-mix(in oklab, var(--foreground) 42%, transparent);
+}
+/* As wide as the bar with the line on its left edge, so it travels on translate alone. */
+.timeline-head {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  border-left: 2px solid var(--brand);
+  transition-property: translate, opacity;
+  transition-timing-function: linear, ease-out;
+}
+.timeline[data-state='leaving'] .timeline-head,
+.timeline[data-state='entering'] .timeline-head {
+  opacity: 1;
+}
+/* Fades out where it finished before going back to the start. */
+.timeline[data-state='idle'] .timeline-head {
+  transition-delay: 200ms, 0ms;
+}
+
+/* The drawer's section links. The one being read is at full strength. */
+.docs-link {
+  position: relative;
+  color: color-mix(in oklab, var(--foreground) 60%, transparent);
+  transition: color 150ms ease-out;
+}
+.docs-link:hover,
+.docs-link[aria-current] {
+  color: var(--foreground);
+}
+
 .no-scrollbar {
   scrollbar-width: none;
 }
@@ -835,7 +973,10 @@ input[type='range'] {
   display: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .stage-docs { transition: none; }
+  .stage-docs { transition: none; scroll-behavior: auto; }
+  .stage-island { transition: none; }
+  .code-line-lit { animation: none; }
+  .timeline-head { display: none; }
   .stage-props { animation: none; }
   .stage-docs-open .docs-in { animation: none; }
 }

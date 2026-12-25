@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Suspense, type ReactNode } from 'react'
 import { AutoAdvance } from '@/components/site/auto-advance'
+import { PreviewProbe } from '@/components/site/preview-probe'
 import { transitions } from '@/lib/transitions'
 
 export type Layout = 'left' | 'centre' | 'split' | 'bottom' | 'stats' | 'card'
@@ -146,6 +147,7 @@ export function PreviewShell({
       <Suspense>
         <AutoAdvance href={href} />
       </Suspense>
+      <PreviewProbe />
     </>
   )
 
