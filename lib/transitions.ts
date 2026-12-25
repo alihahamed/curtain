@@ -192,7 +192,7 @@ export default function RootLayout({ children }) {
       'Browser back and forward are not animated — history navigation snaps.',
     ],
     inspiredBy: { name: 'The Rechabite', url: 'https://therechabite.com.au/' },
-    ready: false,
+    ready: true,
   },
   {
     slug: 'burst',
