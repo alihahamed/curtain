@@ -139,6 +139,15 @@ Five picked by Ali on 25 December 2026 from live sites, built one at a time, eac
 - **Light**, after [prismscience.org](https://prismscience.org/). A soft diagonal edge takes the page into the dark, streams of light drift low on the screen, sink out of sight, and the same edge brings in the next page. Theirs runs the same straight edge across twice; ours turns the whole way, like a shadow going round a room in a day, sharper at the near end and softer at the far one, so the next page comes up from where the light went down. No logo in the middle, less time in the dark, and the next page comes in more slowly. A little grain in the light, none in the dark. One small shader, no three.js. Shipped.
 - **Folder**, after [theneue.academy](https://www.theneue.academy/). The page shrinks onto a desk and the next one is tossed over it as a tabbed folder. Theirs pushes the last page off the top and stops half way while the next one loads; ours files it in a row of folders with its own name on the tab, and never stops. The rise and the tilt keep the shape of their curves, fitted to about 1%, over 0.95s where theirs take 0.7. Shipped.
 
+Four quiet ones, liked by Ali the same evening. He asked for minimal and unique, with no loud colours, so none of these brings one. In the lab:
+
+- **Steps**, after [ohodesign.ch](https://ohodesign.ch/). Columns fall one after another, so the edge is a staircase. Theirs is a white sheet that covers, waits and leaves; ours is the edge of the next page, and can be an arch, a valley or keys.
+- **Swing**, after [exoape.com](https://www.exoape.com/). The next page rises while both lean and enlarge. Their edge stays near level; ours is on a hinge, so one end goes first.
+- **Corner**, after [thelinestudio.com](https://thelinestudio.com/). A whole page slides in off square and nudges the last one aside. Ours comes from the corner nearer to the link.
+- **Block**, after [kasperlaigaardstudio.com](https://www.kasperlaigaardstudio.com/). A flat block grows from a corner, stops short and closes. Theirs slides off sideways; ours opens at the opposite corner the way it came, in the colour of the page's own words.
+
+Looked at and passed over by Ali: Quarter Turn (nahelmoussi.com), Ripple (14islands.com), Lines (lagolago.nl), Room (stabondar.com), Negative (weagency.com).
+
 What a site lends is the idea. The rules for taking one:
 
 - Rebuilt from scratch by watching it, never from its code. Its colours, images, typefaces and name stay behind.

@@ -19,8 +19,8 @@ export type ViewTransitionConfig<O> = {
    * the navigation and would take its own defs with it.
    */
   defs: ReactNode | ((options: O) => ReactNode)
-  /** Runs once per navigation, before the snapshot is taken. `nav` says where from and where to. */
-  prepare?: (options: O, nav: { from: string; to: string }) => void
+  /** Runs once per navigation, before the snapshot is taken. `nav` says where from, where to, and by which link. */
+  prepare?: (options: O, nav: { from: string; to: string; link: HTMLAnchorElement }) => void
   /**
    * Runs between the two snapshots, with nothing on screen able to change. For
    * what only the second one should have: a name that is not the old page's, or
@@ -95,7 +95,7 @@ export function createViewTransition<O extends object>(config: ViewTransitionCon
         const seconds = config.duration(o)
 
         try {
-          config.prepare?.(o, { from: location.pathname, to: new URL(href, location.href).pathname })
+          config.prepare?.(o, { from: location.pathname, to: new URL(href, location.href).pathname, link: a })
           config.paint?.(0, o)
         } catch (error) {
           console.error('[transition] prepare failed, navigating plainly', error)

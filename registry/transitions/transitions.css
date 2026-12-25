@@ -657,3 +657,61 @@
 .light-ember  { --light-ground: #17100e; --light-cool: #ff7a3d; --light-deep: #d3264f; --light-pale: #ffe6bd; }
 .light-aurora { --light-ground: #0c1716; --light-cool: #2fd6a3; --light-deep: #2b7fff; --light-pale: #e9ffdf; }
 .light-dawn   { --light-ground: #eceaf0; --light-cool: #a9c3ff; --light-deep: #cdb6ff; --light-pale: #ffd9bf; }
+
+/* ---------- steps ---------- */
+
+/*
+ * The edge is worked out in steps.tsx. The next page has a name of its own so
+ * the cut can be made on its group, which stays put, while the page drifts.
+ */
+.vt-steps[data-steps-open] { view-transition-name: steps-page; }
+.vt-steps::view-transition { background: #000; }
+.vt-steps::view-transition-group(*) { animation: none; }
+.vt-steps::view-transition-group(steps-page) { z-index: 1; }
+.vt-steps::view-transition-old(root),
+.vt-steps::view-transition-new(steps-page) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ---------- swing ---------- */
+
+/* As steps: the edge is cut on the group, and the page leans inside it. */
+.vt-swing[data-swing-open] { view-transition-name: swing-page; }
+.vt-swing::view-transition { background: #000; }
+.vt-swing::view-transition-group(*) { animation: none; }
+.vt-swing::view-transition-group(swing-page) { z-index: 1; }
+.vt-swing::view-transition-old(root),
+.vt-swing::view-transition-new(swing-page) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* ---------- corner ---------- */
+
+:root { --corner-ground: #a9a7a2; }
+:root[data-corner='ash']   { --corner-ground: #a9a7a2; }
+:root[data-corner='paper'] { --corner-ground: #ece9e2; }
+:root[data-corner='ink']   { --corner-ground: #101010; }
+
+.vt-corner::view-transition { background: var(--corner-ground); }
+.vt-corner::view-transition-group(root) { animation: none; }
+.vt-corner::view-transition-image-pair(root) { isolation: auto; }
+.vt-corner::view-transition-old(root),
+.vt-corner::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.vt-corner::view-transition-new(root) { box-shadow: 0 0 60px rgb(0 0 0 / 0.28); }
+
+/* ---------- block ---------- */
+
+.block-sheet {
+  position: absolute;
+  inset: 0;
+  background: var(--block-fill, #111111);
+  /* Nothing of it until the first run says otherwise. */
+  clip-path: inset(100% 0 0 100%);
+}
+.block-ink   { --block-fill: #111111; }
+.block-paper { --block-fill: #f4f1ea; }

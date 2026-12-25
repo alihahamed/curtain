@@ -61,6 +61,237 @@ export type TransitionMeta = {
 
 export const transitions: TransitionMeta[] = [
   {
+    slug: 'block',
+    name: 'Block',
+    tagline: 'One flat block closes over the page, and opens at the other corner.',
+    description:
+      'One flat block grows out of the bottom corner, stops just short of the edges, and closes. The route swaps behind it. Then it opens at the opposite corner the same way: a rim of the next page, then all of it.\n\nEach side of the block keeps its own time, height ahead of width, and that is the whole of its character.\n\nThe block is the colour of the words on the page it is over, so nothing new is brought to the screen: black on a white page, white on a black one. If the next page is the other way round, it turns over while it is closed.',
+    engine: 'GSAP',
+    dependencies: ['gsap', 'next-transition-router'],
+    accent: ['#111111', '#f4f1ea', '#8a8a86'],
+    duration: 1900,
+    beats: { before: 'The block grows, stops short, and closes', after: 'It opens at the other corner', swapAt: 950 },
+    usage: `import { BlockTransition } from '@/components/block'
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <BlockTransition>{children}</BlockTransition>
+      </body>
+    </html>
+  )
+}`,
+    swatches: [
+      { name: 'words', from: '#f4f1ea', to: '#111111' },
+      { name: 'ink', from: '#111111', to: '#3a3a3a' },
+      { name: 'paper', from: '#f4f1ea', to: '#d8d3c6' },
+    ],
+    props: [
+      { name: 'children', type: 'ReactNode', def: '—', description: 'Your app. Wrap the contents of <body>. (Required)' },
+      { name: 'from', type: '"right" | "left"', def: '"right"', description: 'The bottom corner it grows from. It leaves by the top corner opposite.' },
+      { name: 'rim', type: 'number', def: '0.08', description: 'How much of the page is left showing when it stops short, as a share of the screen. 0 goes straight through.' },
+      { name: 'lag', type: 'number', def: '0.07', description: 'Seconds the width runs behind the height.' },
+      { name: 'duration', type: 'number', def: '0.95', description: 'Seconds it takes to cover the page.' },
+      { name: 'reveal', type: 'number', def: '0.95', description: 'Seconds it takes to uncover the next one.' },
+      { name: 'speed', type: 'number', def: '1', description: 'Multiplies the whole run. Above 1 is faster.' },
+      { name: 'palette', type: '"words" | "ink" | "paper" | "custom"', def: '"words"', description: '"words" is the colour of the text nearest the middle of the page. "custom" applies nothing, leaving --block-fill to you.' },
+    ],
+    controls: [
+      { kind: 'select', key: 'palette', label: 'Palette', options: ['words', 'ink', 'paper'], def: 'words' },
+      { kind: 'select', key: 'from', label: 'From', options: ['right', 'left'], def: 'right' },
+      { kind: 'range', key: 'rim', label: 'Rim', min: 0, max: 0.3, step: 0.01, def: 0.08 },
+      { kind: 'range', key: 'lag', label: 'Lag', min: 0, max: 0.3, step: 0.01, def: 0.07 },
+      { kind: 'range', key: 'duration', label: 'Duration', min: 0.4, max: 2, step: 0.05, def: 0.95 },
+      { kind: 'range', key: 'reveal', label: 'Reveal', min: 0.4, max: 2, step: 0.05, def: 0.95 },
+      { kind: 'range', key: 'speed', label: 'Speed', min: 0.4, max: 2.5, step: 0.05, def: 1 },
+    ],
+    looks: [
+      { name: 'Framed', values: { rim: 0.2, duration: 1.3, reveal: 1.3 } },
+      { name: 'Straight through', values: { rim: 0, lag: 0, duration: 0.7, reveal: 0.7 } },
+      { name: 'Letterbox', values: { from: 'left', lag: 0.28, duration: 1.2, reveal: 1.2 } },
+    ],
+    notes: [
+      'With “words” it reads the colour off the page itself, so it follows a theme switch without being told.',
+      'Browser back and forward are not animated — history navigation snaps.',
+    ],
+    inspiredBy: { name: 'Kasper Laigaard', url: 'https://www.kasperlaigaardstudio.com/' },
+    ready: false,
+  },
+  {
+    slug: 'corner',
+    name: 'Corner',
+    tagline: 'The next page slides in whole from the corner you clicked nearest.',
+    description:
+      'The next page slides in whole from a bottom corner, a few degrees off square, and straightens as it lands. The one it covers is nudged out of its way and goes dim.\n\nIt comes from whichever corner is nearer to the link that was clicked, so the page arrives from where you were looking.',
+    engine: 'Native',
+    dependencies: [],
+    accent: ['#a9a7a2', '#ece9e2', '#101010'],
+    duration: 1250,
+    beats: { after: 'The next page slides in from the corner and straightens', swapAt: 0 },
+    requires:
+      'The View Transitions API — Chrome 111+, Safari 18+, Firefox 132+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
+    usage: `import { CornerTransition } from '@/components/corner'
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <CornerTransition>{children}</CornerTransition>
+      </body>
+    </html>
+  )
+}`,
+    swatches: [
+      { name: 'ash', from: '#a9a7a2', to: '#a9a7a2' },
+      { name: 'paper', from: '#ece9e2', to: '#ece9e2' },
+      { name: 'ink', from: '#101010', to: '#101010' },
+    ],
+    props: [
+      { name: 'children', type: 'ReactNode', def: '—', description: 'Your app. Wrap the contents of <body>. (Required)' },
+      { name: 'from', type: '"near" | "left" | "right"', def: '"near"', description: 'The corner it comes from. "near" is the one closer to the link that was clicked.' },
+      { name: 'tilt', type: 'number', def: '5', description: 'Degrees the next page is off square as it sets out.' },
+      { name: 'nudge', type: 'number', def: '0.26', description: 'How far the last page is nudged, as a share of the screen’s width.' },
+      { name: 'dim', type: 'number', def: '0.45', description: 'How dark the last page gets, 0 to 1.' },
+      { name: 'duration', type: 'number', def: '1.25', description: 'Seconds it takes.' },
+      { name: 'speed', type: 'number', def: '1', description: 'Multiplies the whole run. Above 1 is faster.' },
+      { name: 'palette', type: '"ash" | "paper" | "ink" | "custom"', def: '"ash"', description: 'What shows where the last page was. "custom" applies no preset, leaving --corner-ground to you.' },
+    ],
+    controls: [
+      { kind: 'select', key: 'palette', label: 'Palette', options: ['ash', 'paper', 'ink'], def: 'ash' },
+      { kind: 'select', key: 'from', label: 'From', options: ['near', 'left', 'right'], def: 'near' },
+      { kind: 'range', key: 'tilt', label: 'Tilt', min: 0, max: 20, step: 0.5, def: 5 },
+      { kind: 'range', key: 'nudge', label: 'Nudge', min: 0, max: 0.6, step: 0.02, def: 0.26 },
+      { kind: 'range', key: 'dim', label: 'Dim', min: 0, max: 0.9, step: 0.05, def: 0.45 },
+      { kind: 'range', key: 'duration', label: 'Duration', min: 0.4, max: 2.4, step: 0.05, def: 1.25 },
+      { kind: 'range', key: 'speed', label: 'Speed', min: 0.4, max: 2.5, step: 0.05, def: 1 },
+    ],
+    looks: [
+      { name: 'Dealt', values: { tilt: 16, nudge: 0.1, duration: 1.3 } },
+      { name: 'Shoved', values: { palette: 'ink', from: 'right', tilt: 3, nudge: 0.56, dim: 0.2 } },
+      { name: 'Square', values: { palette: 'paper', tilt: 0, nudge: 0, dim: 0.6, duration: 0.9 } },
+    ],
+    notes: [
+      'It plays on links only. router.push() still changes the page, with no animation.',
+      'A link in the exact middle of the screen brings the page from the left.',
+      'Browser back and forward are not animated — history navigation snaps.',
+    ],
+    inspiredBy: { name: 'The Line', url: 'https://thelinestudio.com/' },
+    ready: false,
+  },
+  {
+    slug: 'swing',
+    name: 'Swing',
+    tagline: 'The next page swings up on a hinge, and both pages lean with it.',
+    description:
+      'The next page swings up over this one on a hinge at one side: its edge lifts at the free end first and comes level as it reaches the top. Both pages lean with it, one tipping out as the other tips in, and settle square.\n\nThere is nothing between the pages and no colour of its own. Everything you see is one page or the other.',
+    engine: 'Native',
+    dependencies: [],
+    accent: ['#101010', '#8f8f8f', '#e9e9e9'],
+    duration: 1250,
+    beats: { after: 'The edge lifts at one end, and the next page swings up behind it', swapAt: 0 },
+    requires:
+      'The View Transitions API — Chrome 111+, Safari 18+, Firefox 132+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
+    usage: `import { SwingTransition } from '@/components/swing'
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <SwingTransition>{children}</SwingTransition>
+      </body>
+    </html>
+  )
+}`,
+    props: [
+      { name: 'children', type: 'ReactNode', def: '—', description: 'Your app. Wrap the contents of <body>. (Required)' },
+      { name: 'hinge', type: '"right" | "left"', def: '"right"', description: 'Which side the hinge is on. The other end of the edge goes first.' },
+      { name: 'lead', type: 'number', def: '0.14', description: 'How far ahead the free end gets, 0 to 0.4 of the run. 0 lifts the edge level.' },
+      { name: 'tilt', type: 'number', def: '7', description: 'Degrees the pages lean.' },
+      { name: 'zoom', type: 'number', def: '1.3', description: 'How much larger the pages are at their furthest, from 1.15. It is what covers the corners as they lean.' },
+      { name: 'dim', type: 'number', def: '0.6', description: 'How dark the last page gets, 0 to 1.' },
+      { name: 'duration', type: 'number', def: '1.25', description: 'Seconds it takes.' },
+      { name: 'speed', type: 'number', def: '1', description: 'Multiplies the whole run. Above 1 is faster.' },
+    ],
+    controls: [
+      { kind: 'select', key: 'hinge', label: 'Hinge', options: ['right', 'left'], def: 'right' },
+      { kind: 'range', key: 'lead', label: 'Lead', min: 0, max: 0.4, step: 0.01, def: 0.14 },
+      { kind: 'range', key: 'tilt', label: 'Tilt', min: 0, max: 14, step: 0.5, def: 7 },
+      { kind: 'range', key: 'zoom', label: 'Zoom', min: 1.15, max: 1.8, step: 0.05, def: 1.3 },
+      { kind: 'range', key: 'dim', label: 'Dim', min: 0, max: 0.95, step: 0.05, def: 0.6 },
+      { kind: 'range', key: 'duration', label: 'Duration', min: 0.5, max: 2.6, step: 0.05, def: 1.25 },
+      { kind: 'range', key: 'speed', label: 'Speed', min: 0.4, max: 2.5, step: 0.05, def: 1 },
+    ],
+    looks: [
+      { name: 'Level', values: { lead: 0, tilt: 0, dim: 0.75 } },
+      { name: 'Barn door', values: { hinge: 'left', lead: 0.32, tilt: 10, zoom: 1.5, duration: 1.7 } },
+      { name: 'Brisk', values: { lead: 0.06, tilt: 3, zoom: 1.15, duration: 0.8 } },
+    ],
+    notes: [
+      'It plays on links only. router.push() still changes the page, with no animation.',
+      'Browser back and forward are not animated — history navigation snaps.',
+    ],
+    inspiredBy: { name: 'Exo Ape', url: 'https://www.exoape.com/' },
+    ready: false,
+  },
+  {
+    slug: 'steps',
+    name: 'Steps',
+    tagline: 'The next page comes down in columns, and its edge is a staircase.',
+    description:
+      'The next page comes down over this one in columns, each a moment behind its neighbour, so its edge is a staircase that forms, travels and flattens out.\n\nThere is nothing between the two pages: the staircase is the edge of the next one, and the last one gives way a little underneath it.',
+    engine: 'Native',
+    dependencies: [],
+    accent: ['#111111', '#9a9a96', '#f1efe9'],
+    duration: 1200,
+    beats: { after: 'The staircase comes down, and the next page is behind it', swapAt: 0 },
+    requires:
+      'The View Transitions API — Chrome 111+, Safari 18+, Firefox 132+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
+    usage: `import { StepsTransition } from '@/components/steps'
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <StepsTransition>{children}</StepsTransition>
+      </body>
+    </html>
+  )
+}`,
+    props: [
+      { name: 'children', type: 'ReactNode', def: '—', description: 'Your app. Wrap the contents of <body>. (Required)' },
+      { name: 'steps', type: 'number', def: '12', description: 'How many columns the edge is cut into, 2 to 40.' },
+      { name: 'shape', type: '"stairs" | "arch" | "valley" | "scatter"', def: '"stairs"', description: 'The order they fall in: one side first, the middle first, the sides first, or none at all.' },
+      { name: 'from', type: '"top" | "bottom" | "left" | "right"', def: '"top"', description: 'Which side the next page comes from.' },
+      { name: 'duration', type: 'number', def: '0.85', description: 'Seconds each column takes to cross.' },
+      { name: 'spread', type: 'number', def: '0.35', description: 'Seconds between the first column setting off and the last. More is a taller staircase.' },
+      { name: 'drift', type: 'number', def: '0.1', description: 'How far the two pages give way, as a share of the screen. 0 keeps them still.' },
+      { name: 'dim', type: 'number', def: '0.35', description: 'How dark the last page gets, 0 to 1.' },
+      { name: 'speed', type: 'number', def: '1', description: 'Multiplies the whole run. Above 1 is faster.' },
+    ],
+    controls: [
+      { kind: 'select', key: 'shape', label: 'Shape', options: ['stairs', 'arch', 'valley', 'scatter'], def: 'stairs' },
+      { kind: 'select', key: 'from', label: 'From', options: ['top', 'bottom', 'left', 'right'], def: 'top' },
+      { kind: 'range', key: 'steps', label: 'Steps', min: 2, max: 40, step: 1, def: 12 },
+      { kind: 'range', key: 'duration', label: 'Duration', min: 0.4, max: 2, step: 0.05, def: 0.85 },
+      { kind: 'range', key: 'spread', label: 'Spread', min: 0, max: 1, step: 0.05, def: 0.35 },
+      { kind: 'range', key: 'drift', label: 'Drift', min: 0, max: 0.3, step: 0.01, def: 0.1 },
+      { kind: 'range', key: 'dim', label: 'Dim', min: 0, max: 0.9, step: 0.05, def: 0.35 },
+      { kind: 'range', key: 'speed', label: 'Speed', min: 0.4, max: 2.5, step: 0.05, def: 1 },
+    ],
+    looks: [
+      { name: 'Arch', values: { shape: 'arch', from: 'bottom', steps: 24, spread: 0.45 } },
+      { name: 'Grand', values: { steps: 5, duration: 1.1, spread: 0.6 } },
+      { name: 'Keys', values: { shape: 'scatter', steps: 18, spread: 0.6, drift: 0.04 } },
+    ],
+    notes: [
+      'It plays on links only. router.push() still changes the page, with no animation.',
+      'Browser back and forward are not animated — history navigation snaps.',
+    ],
+    inspiredBy: { name: 'OHO Design', url: 'https://ohodesign.ch/' },
+    ready: false,
+  },
+  {
     slug: 'folder',
     name: 'Folder',
     tagline: 'The page is filed away under its own name, and the next one lands in front.',

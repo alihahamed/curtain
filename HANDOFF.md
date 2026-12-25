@@ -26,7 +26,10 @@ Each transition is a drop-in provider wrapped around `{children}` in
 
 **Shipped (11)** — in `registry.json`, built to `public/r/`, `ready: true`,
 listed at `/transitions`: crayon, riser, concertina, dither, spaces, tear,
-burst, cutout, bands, folder, light. Nothing is waiting in the lab.
+burst, cutout, bands, folder, light.
+
+**Lab only (4)** — `steps`, `swing`, `corner` and `block`, waiting on Ali at
+`/transitions/<slug>`. He asked for three and liked four.
 
 All five picks in `design.md`, "Next transitions", are out.
 
