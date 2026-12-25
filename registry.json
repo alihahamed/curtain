@@ -4,6 +4,29 @@
   "homepage": "https://github.com/alihahamed/curtain",
   "items": [
     {
+      "name": "bands",
+      "type": "registry:component",
+      "title": "Bands",
+      "description": "Stripes of colour drop over the page one behind the other, and the next page is the last of them. The edges sag like cloth. No dependencies.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/transitions/bands.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/transitions/view-transition-core.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/transitions/transitions.css",
+          "type": "registry:file",
+          "target": "@components/transitions.css"
+        }
+      ],
+      "docs": "Wrap your layout with the transition. This is the only step:\n\n  // app/layout.tsx\n  import { BandsTransition } from \"@/components/bands\"\n\n  export default function RootLayout({ children }) {\n    return (\n      <html lang=\"en\">\n        <body>\n          <BandsTransition>{children}</BandsTransition>\n        </body>\n      </html>\n    )\n  }\n\nYour existing <Link>s and <a>s are intercepted automatically. New tabs,\nmodified clicks, downloads, external links and same-page hashes are left alone.\n\nStripes of colour drop over the page one behind the other, and the next page is\nthe last of them: one sweep, with no empty screen in the middle.\n\nThe stripes: stripes is how many go ahead of the page (5, down to 1), from the\nside they come from (\"top\"; or \"bottom\", \"left\", \"right\"). sag is how far the\nedges hang (0.1 of the width; 0 is straight) and drape how much the sag follows\nthe speed (0.5; 0 keeps every edge the same shape).\n\nThe timing: stagger is seconds between one stripe and the next (0.09), duration\nhow long the first takes to cross (0.875), reveal how long the page takes, last\nof all (1.25). The stripes between are shared out from one to the other.\n\nColour: palette=\"orchard\" (default), \"pool\", \"embers\" or \"mono\". For anything\nelse pass palette=\"custom\" and set --bands-1 to --bands-5 yourself in\ncomponents/transitions.css.\n\nIt plays on links only: router.push() still changes the page, with no animation.\nNeeds the View Transitions API: Chrome 111+, Safari 18+, Firefox 132+. Older\nbrowsers navigate normally. Browser back/forward is not animated.\n\nInspired by the transition on sweet-tape.com."
+    },
+    {
       "name": "cutout",
       "type": "registry:component",
       "title": "Cutout",

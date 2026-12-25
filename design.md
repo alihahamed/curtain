@@ -134,7 +134,7 @@ Five picked by Ali on 25 December 2026 from live sites, built one at a time, eac
 
 - **Burst**, after [designbomb.it](https://www.designbomb.it/). A star of coloured rings flies in, hangs, and snaps shut on the page to a spark, then goes off on the next one. Theirs cuts to black first; ours shows the page through the star the whole way. Shipped.
 - **Cutout**, after [therechabite.com.au](https://therechabite.com.au/). The page itself is cut into a shape and thrown away, and the next one arrives as a different shape and opens. Theirs slides; ours tumbles end over end, unwinds as it opens, and will take a shape of your own. On View Transitions. Shipped.
-- **Bands**, after [sweet-tape.com](https://sweet-tape.com/). Thick curved stripes fall over the page. Theirs stop on a blank screen and rewind; ours are one sweep, with the next page as the last stripe, and the edges sag like cloth. In the lab.
+- **Bands**, after [sweet-tape.com](https://sweet-tape.com/). Thick curved stripes fall over the page. Theirs stop on a blank screen and rewind; ours are one sweep, with the next page as the last stripe, and the edges sag like cloth. Shipped.
 - **Light**, after [prismscience.org](https://prismscience.org/). Soft streaks of light wash across and clear on a diagonal. The hard one; it has to be found without three.js.
 - **Folder**, after [theneue.academy](https://www.theneue.academy/). The page shrinks onto a desk and the next one slides over it as a tabbed folder.
 
