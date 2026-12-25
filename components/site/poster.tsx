@@ -63,18 +63,19 @@ export function Poster({
 }
 
 /** How wide a word sets, in the poster's own units. */
-export const measure = (text: string, size: number) =>
-  [...text].reduce((w, c) => w + (c === ' ' ? 170 : letters[c][0]), 0) * (size / 1000)
+export const measure = (text: string, size: number, cut = letters) =>
+  [...text].reduce((w, c) => w + (c === ' ' ? 170 : cut[c][0]), 0) * (size / 1000)
 
 /**
  * A word in the poster's letters. `only` draws some of them, by position, so
- * artwork can pass in front of one letter and behind the next.
+ * artwork can pass in front of one letter and behind the next. `cut` is the
+ * set of letters, heavy unless it is told otherwise.
  */
-export function Word({ text, x, y, size, only }: { text: string; x: number; y: number; size: number; only?: number[] }) {
+export function Word({ text, x, y, size, only, cut = letters }: { text: string; x: number; y: number; size: number; only?: number[]; cut?: typeof letters }) {
   const k = size / 1000
   return [...text].map((c, i) => {
     if (c === ' ' || (only && !only.includes(i))) return null
-    return <path key={i} fill="currentColor" d={letters[c][1]} transform={`translate(${(x + measure(text.slice(0, i), size)).toFixed(1)} ${y}) scale(${k})`} />
+    return <path key={i} fill="currentColor" d={cut[c][1]} transform={`translate(${(x + measure(text.slice(0, i), size, cut)).toFixed(1)} ${y}) scale(${k})`} />
   })
 }
 

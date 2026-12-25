@@ -61,6 +61,70 @@ export type TransitionMeta = {
 
 export const transitions: TransitionMeta[] = [
   {
+    slug: 'light',
+    name: 'Light',
+    tagline: 'A soft edge takes the page into the dark, and brings the next one out of it.',
+    description:
+      'A soft edge crosses the page on the diagonal and leaves it in the dark, with two streams of light low on the screen. The route swaps while they drift. Then the same edge comes through again, with a little light along it, and the next page is what it leaves behind.\n\nIt is one small fragment shader on a canvas, with no library to run it. Nothing in it is sharp, so it is drawn at part of the screen’s resolution and stretched, which is most of why it is cheap.',
+    engine: 'GSAP',
+    dependencies: ['gsap', 'next-transition-router'],
+    accent: ['#12141d', '#4d80ff', '#ffeedb'],
+    duration: 1950,
+    beats: { before: 'The edge crosses, and it goes dark', after: 'The light brings in the next page', swapAt: 550 },
+    usage: `import { LightTransition } from '@/components/light'
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <LightTransition>{children}</LightTransition>
+      </body>
+    </html>
+  )
+}`,
+    swatches: [
+      { name: 'dusk', from: '#12141d', to: '#4d80ff' },
+      { name: 'ember', from: '#17100e', to: '#ff7a3d' },
+      { name: 'aurora', from: '#0c1716', to: '#2fd6a3' },
+      { name: 'dawn', from: '#eceaf0', to: '#ffd9bf' },
+    ],
+    props: [
+      { name: 'children', type: 'ReactNode', def: '—', description: 'Your app. Wrap the contents of <body>. (Required)' },
+      { name: 'angle', type: 'number', def: '57', description: 'Which way the edge travels, in degrees up from flat. 0 crosses left to right, 90 rises from the foot.' },
+      { name: 'softness', type: 'number', def: '0.17', description: 'How blurred the edge is, as a share of the screen’s height.' },
+      { name: 'streams', type: 'number', def: '1', description: 'How bright the streams are, 0 to 1.5. 0 leaves only the dark.' },
+      { name: 'glow', type: 'number', def: '0.5', description: 'How much light there is along the edge as the next page comes in, 0 to 1.' },
+      { name: 'duration', type: 'number', def: '0.55', description: 'Seconds the edge takes to cross the page being left.' },
+      { name: 'hold', type: 'number', def: '0.1', description: 'Seconds the streams are left to drift. The route swaps during this beat.' },
+      { name: 'reveal', type: 'number', def: '1.3', description: 'Seconds the edge takes to bring in the next page.' },
+      { name: 'speed', type: 'number', def: '1', description: 'Multiplies the whole timeline. Above 1 is faster.' },
+      { name: 'palette', type: '"dusk" | "ember" | "aurora" | "dawn" | "custom"', def: '"dusk"', description: 'The dark and the light. "custom" applies no preset, leaving --light-ground, --light-cool, --light-deep and --light-pale to you.' },
+    ],
+    controls: [
+      { kind: 'select', key: 'palette', label: 'Palette', options: ['dusk', 'ember', 'aurora', 'dawn'], def: 'dusk' },
+      { kind: 'range', key: 'angle', label: 'Angle', min: 0, max: 90, step: 1, def: 57 },
+      { kind: 'range', key: 'softness', label: 'Softness', min: 0.02, max: 0.5, step: 0.01, def: 0.17 },
+      { kind: 'range', key: 'streams', label: 'Streams', min: 0, max: 1.5, step: 0.05, def: 1 },
+      { kind: 'range', key: 'glow', label: 'Glow', min: 0, max: 1, step: 0.05, def: 0.5 },
+      { kind: 'range', key: 'duration', label: 'Duration', min: 0.3, max: 1.5, step: 0.05, def: 0.55 },
+      { kind: 'range', key: 'hold', label: 'Hold', min: 0, max: 1.2, step: 0.05, def: 0.1 },
+      { kind: 'range', key: 'reveal', label: 'Reveal', min: 0.4, max: 2.4, step: 0.05, def: 1.3 },
+      { kind: 'range', key: 'speed', label: 'Speed', min: 0.4, max: 2.5, step: 0.05, def: 1 },
+    ],
+    looks: [
+      { name: 'Slow dawn', values: { palette: 'dawn', angle: 90, softness: 0.34, duration: 0.8, reveal: 1.7 } },
+      { name: 'Northern', values: { palette: 'aurora', streams: 1.3, softness: 0.26, hold: 0.4, glow: 0.8 } },
+      { name: 'Lights out', values: { streams: 0, glow: 0, angle: 0, softness: 0.3 } },
+    ],
+    notes: [
+      'No three.js. It is a page of shader and a few lines of WebGL. Where there is no WebGL, the page simply changes.',
+      'It is kept to part of the screen’s resolution on purpose. Everything in it is a blur, and nobody can see the difference.',
+      'Browser back and forward are not animated — history navigation snaps.',
+    ],
+    inspiredBy: { name: 'Prism', url: 'https://prismscience.org/' },
+    ready: false,
+  },
+  {
     slug: 'bands',
     name: 'Bands',
     tagline: 'Stripes drop over the page, and the next page is the last of them.',

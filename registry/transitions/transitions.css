@@ -968,3 +968,30 @@
 }
 .vt-bands::view-transition-old(root) { clip-path: var(--bands-old); }
 .vt-bands::view-transition-new(root) { clip-path: var(--bands-new); }
+
+/* ---------- light ---------- */
+
+:root {
+  --light-ground: #12141d;
+  --light-cool: #4d80ff;
+  --light-deep: #6b45f2;
+  --light-pale: #ffeedb;
+}
+
+.light {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+/* Scoped to its own canvas — see the note on `.crayon svg`. */
+.light canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.light-dusk   { --light-ground: #12141d; --light-cool: #4d80ff; --light-deep: #6b45f2; --light-pale: #ffeedb; }
+.light-ember  { --light-ground: #17100e; --light-cool: #ff7a3d; --light-deep: #d3264f; --light-pale: #ffe6bd; }
+.light-aurora { --light-ground: #0c1716; --light-cool: #2fd6a3; --light-deep: #2b7fff; --light-pale: #e9ffdf; }
+.light-dawn   { --light-ground: #eceaf0; --light-cool: #a9c3ff; --light-deep: #cdb6ff; --light-pale: #ffd9bf; }

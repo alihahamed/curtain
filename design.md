@@ -124,6 +124,7 @@ The page a transition plays over is half of how the transition looks. On an empt
 - Filled to the edges, one huge thing, two or three flat colours. The two pages of a pair share no colour, so the change is never in doubt, and neither background is a colour the transition uses.
 - The drawing does something to the title. A cat sleeps on it, a fuse runs through it, the wind takes the end off it, an egg slides down it, a fish has most of it. A title on the left with an object on the right is a template, however good the object; if the drawing could be lifted out and the title would not notice, start again.
 - Few things, each with room around it. One idea to a poster.
+- Loud is not the only voice. A soft transition gets a quiet pair: the light cut of the letters, one ink, most of the page left alone. First Light and Understudy are the pattern, and the drawing still acts on the title.
 - Drawn in code, from flat shapes. The title is outlines, not a font, so letters can pass in front of the drawing and behind it, and nothing loads in the middle of a transition.
 - Three drawings to a poster: 2 to 1, which is a desktop browser once its own bars are off, 16 to 10, and tall. Each fills the width. The last 120 units at the foot stay clear, since the stage's island sits there. Check it at 450px too, which is a card on the home page.
 - The rules above about type and case are for our own site. A poster can break them, except that it is still never set in capitals.
@@ -135,7 +136,7 @@ Five picked by Ali on 25 December 2026 from live sites, built one at a time, eac
 - **Burst**, after [designbomb.it](https://www.designbomb.it/). A star of coloured rings flies in, hangs, and snaps shut on the page to a spark, then goes off on the next one. Theirs cuts to black first; ours shows the page through the star the whole way. Shipped.
 - **Cutout**, after [therechabite.com.au](https://therechabite.com.au/). The page itself is cut into a shape and thrown away, and the next one arrives as a different shape and opens. Theirs slides; ours tumbles end over end, unwinds as it opens, and will take a shape of your own. On View Transitions. Shipped.
 - **Bands**, after [sweet-tape.com](https://sweet-tape.com/). Thick curved stripes fall over the page. Theirs stop on a blank screen and rewind; ours are one sweep, with the next page as the last stripe, and the edges sag like cloth. Shipped.
-- **Light**, after [prismscience.org](https://prismscience.org/). Soft streaks of light wash across and clear on a diagonal. The hard one; it has to be found without three.js.
+- **Light**, after [prismscience.org](https://prismscience.org/). A soft diagonal edge takes the page into the dark, streams of light drift low on the screen, and the same edge brings in the next page. Kept close to the original on Ali's word; ours has no logo in the middle, spends a good deal less time in the dark, and has light along the edge as the page arrives. One small shader, no three.js. In the lab.
 - **Folder**, after [theneue.academy](https://www.theneue.academy/). The page shrinks onto a desk and the next one slides over it as a tabbed folder.
 
 What a site lends is the idea. The rules for taking one:
