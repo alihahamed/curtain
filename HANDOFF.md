@@ -47,10 +47,10 @@ staggered 4-up grid, a fixed filter island, view-transition filtering),
 panel), `/docs` (one page, built from `content/docs-draft.md`), `/lab/<slug>`
 (harness), `/brand` (logo judging).
 
-**Preview pages** — all eleven now use `PreviewShell`, a small demo site also
-called Curtain, in six layouts. Origin passes `fromLink`, which moves the href
-onto the two buttons, because it opens the next page out of the element you
-clicked.
+**Preview pages** — all use `DemoPage`, the front of a made-up lamp shop in one
+of three layouts and six moving lights (`design.md`, "Demo pages"). A new
+transition needs a line in its `demos` table. For Origin the link is on the
+buttons, because it opens the next page out of the element you clicked.
 
 **Assets** — logo in `logos/export/` (svg, pngs 16–2048), `app/icon.svg`
 theme-aware, favicon, apple icon, and `public/og.png` rendered from
@@ -73,7 +73,7 @@ TTF passed with `--use-font-file`; resvg finds no system font for it.
   API table, Customize, `/lab`, and `ready`. `installCommand()` lives here.
 - `app/preview/<slug>/{layout,page,b/page}.tsx` — bare two-page frame. The
   layout reads `usePreviewOptions()` (query string → props, held in state so
-  it survives the in-frame navigation). `PreviewShell` takes `bg` and `fg`.
+  it survives the in-frame navigation). The pages are one line each: `<DemoPage slug>`.
 - `app/(site)/lab/[slug]` — `Harness`: iframe of the preview, "Play a
   navigation" (clicks the link inside the frame), live controls, "open full
   size". The listing at `/transitions` filters on `ready`.
