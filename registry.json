@@ -76,29 +76,6 @@
       "docs": "Wrap your layout with the transition. This is the only step:\n\n  // app/layout.tsx\n  import { BurstTransition } from \"@/components/burst\"\n\n  export default function RootLayout({ children }) {\n    return (\n      <html lang=\"en\">\n        <body>\n          <BurstTransition>{children}</BurstTransition>\n        </body>\n      </html>\n    )\n  }\n\nYour existing <Link>s are intercepted automatically.\n\nThe page is seen through a star that flies in, hangs for a moment filling the\nscreen, then snaps shut to a spark, turning the whole time. The route swaps\nbehind it. Then the spark goes off, and the next page is what is behind it.\n\nThe star: points sets how many (8), depth how deep the notches cut (0.62),\nwild how uneven the points are (0; 1 is a comic-book bang), size how big it is\nwhere it hangs (0.64 of the shorter side), bands how thick the rings are.\nspin turns the whole star, twist turns each ring from the one inside it.\n\nThe timing: duration is seconds to close (0.85), hold the beat on the spark\n(0.12), reveal how long the next page takes to arrive (1). from=\"click\" closes\nthe star on whatever was clicked instead of the middle of the screen.\n\nColour: palette=\"fiesta\" (default), \"sherbet\", \"lagoon\" or \"mono\". For\nanything else pass palette=\"custom\" and set --burst-ring-1 to --burst-ring-4\nand --burst-ground yourself in components/transitions.css.\n\nTo change page from code, use useTransitionRouter from next-transition-router;\nthe ordinary router.push() goes there with no animation. Browser back/forward\nis not animated, and the route does not start loading until the star has shut\n(~0.85s).\n\nInspired by the transition on designbomb.it."
     },
     {
-      "name": "origin",
-      "type": "registry:component",
-      "title": "Origin",
-      "description": "The next page opens out of the thing you clicked — a window the size, shape and colour of the link grows into the page. No dependencies.",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/transitions/origin.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/transitions/view-transition-core.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/transitions/transitions.css",
-          "type": "registry:file",
-          "target": "@components/transitions.css"
-        }
-      ],
-      "docs": "Wrap your layout with the transition. This is the only step:\n\n  // app/layout.tsx\n  import { OriginTransition } from \"@/components/origin\"\n\n  export default function RootLayout({ children }) {\n    return (\n      <html lang=\"en\">\n        <body>\n          <OriginTransition>{children}</OriginTransition>\n        </body>\n      </html>\n    )\n  }\n\nYour existing <Link>s and <a>s are intercepted automatically. New tabs,\nmodified clicks, downloads, external links and same-page hashes are left alone.\n\nThe next page opens out of the thing you clicked. A window the size, shape\nand colour of the link grows to fill the screen while the page inside it\ngrows to full size; its sides bow outward as it grows and flatten as they\nmeet the edges. The rectangle, corner radius and colour are read from the\nlink at click time — a transparent link takes the nearest painted surface\nbehind it — so nothing is configured and a theme change costs nothing.\n\nduration is seconds for the whole opening (0.8), dim how far the outgoing\npage darkens (0.25), bulge how far the sides bow as a fraction of their\nlength (0.12; 0 keeps them straight), minScale the smallest the incoming page\nis drawn at the start (0.35). fill forces one colour for every opening;\ndata-origin-fill on a single link overrides just that one.\n\nNeeds the View Transitions API: Chrome 111+, Safari 18+, Firefox 132+. Older\nbrowsers navigate normally with no animation. Browser back/forward is not\nanimated."
-    },
-    {
       "name": "tear",
       "type": "registry:component",
       "title": "Tear",
@@ -150,32 +127,6 @@
         }
       ],
       "docs": "Wrap your layout with the transition. This is the only step:\n\n  // app/layout.tsx\n  import { SpacesTransition } from \"@/components/spaces\"\n\n  export default function RootLayout({ children }) {\n    return (\n      <html lang=\"en\">\n        <body>\n          <SpacesTransition routes={[\"/\", \"/work\", \"/about\"]}>{children}</SpacesTransition>\n        </body>\n      </html>\n    )\n  }\n\nYour existing <Link>s and <a>s are intercepted automatically.\n\nThe two pages travel as one strip with a thin gap between them, on a real\ndamped spring: fast out of the gate, a long soft landing. As they move they\nlift off the surface, take on rounded corners and lean into the direction of\ntravel, and settle back flat and square as they land. The incoming page trails\nby a frame so the gap breathes.\n\nroutes is your pages in order, left to right. A navigation to a page further\nalong slides left; further back slides right. Anything not listed uses\ndirection. gap, lift, radius, bank, lag and bounce each tune one part of the\nmotion and can be zeroed.\n\nColour: backdrop=\"dark\" (default) or \"light\" sets what shows in the gap. For\nanything else pass backdrop=\"custom\" and set --spaces-backdrop and\n--spaces-glow yourself in components/transitions.css.\n\nRequires the View Transitions API (Chrome 111+, Safari 18+, Firefox 132+).\nOlder browsers navigate normally with no animation. Browser back/forward is\nnot animated."
-    },
-    {
-      "name": "slate",
-      "type": "registry:component",
-      "title": "Slate",
-      "description": "A clapperboard rises over the page, claps, and is pulled away from the next one. The stick opens first and the new page shows in the gap. GSAP.",
-      "dependencies": [
-        "gsap",
-        "next-transition-router"
-      ],
-      "files": [
-        {
-          "path": "registry/transitions/slate.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/transitions/transition-core.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/transitions/transitions.css",
-          "type": "registry:file",
-          "target": "@components/transitions.css"
-        }
-      ],
-      "docs": "Wrap your layout with the transition. This is the only step:\n\n  // app/layout.tsx\n  import { SlateTransition } from \"@/components/slate\"\n\n  export default function RootLayout({ children }) {\n    return (\n      <html lang=\"en\">\n        <body>\n          <SlateTransition>{children}</SlateTransition>\n        </body>\n      </html>\n    )\n  }\n\nYour existing <Link>s are intercepted automatically.\n\nA clapperboard rises into frame from the bottom with its stick open and\ncovers the page. The stick claps shut — that is the moment the route swaps\nbehind it. The slate settles, the stick lifts and the new page shows in the\ngap above the board, then the whole slate is pulled down out of frame.\nNothing fades. angle sets how far the stick opens, stick its height in vh,\nhinge which end it pivots on, settle how far the slate drops after the clap,\ndrift the sideways arc of the hand, and shake the jolt at the impact.\n\nColour: two palettes ship as classes — palette=\"ink\" (default, black board\nwith white stripes) and \"chalk\" (the reverse). For anything else pass\npalette=\"custom\" and set --slate-board and --slate-stripe yourself in\ncomponents/transitions.css.\n\nNote: browser back/forward is not animated, and the route does not start\nloading until the leave phase finishes (~0.9s)."
     },
     {
       "name": "dither",
@@ -251,63 +202,6 @@
         }
       ],
       "docs": "Wrap your layout with the transition. This is the only step:\n\n  // app/layout.tsx\n  import { RiserTransition } from \"@/components/riser\"\n\n  export default function RootLayout({ children }) {\n    return (\n      <html lang=\"en\">\n        <body>\n          <RiserTransition direction=\"up\">{children}</RiserTransition>\n        </body>\n      </html>\n    )\n  }\n\nYour existing <Link>s and <a>s are intercepted automatically. New tabs,\nmodified clicks, downloads, external links and same-page hashes are left alone.\n\ndirection takes up, down, left or right — the incoming page is unmasked from\nthat edge and the outgoing page recedes the opposite way.\n\nNeeds the View Transitions API: Chrome 111+, Safari 18+, Firefox 132+. Older\nbrowsers navigate normally with no animation."
-    },
-    {
-      "name": "film-burn",
-      "type": "registry:component",
-      "title": "Film Burn",
-      "description": "The page catches alight and the fire burns straight through it to the page underneath. One continuous burn, no dependencies — it rides the browser's View Transitions API.",
-      "dependencies": [],
-      "files": [
-        {
-          "path": "registry/transitions/film-burn.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/transitions/view-transition-core.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/transitions/transitions.css",
-          "type": "registry:file",
-          "target": "@components/transitions.css"
-        }
-      ],
-      "docs": "Wrap your layout with the transition. This is the only step:\n\n  // app/layout.tsx\n  import { FilmBurnTransition } from \"@/components/film-burn\"\n\n  export default function RootLayout({ children }) {\n    return (\n      <html lang=\"en\">\n        <body>\n          <FilmBurnTransition>{children}</FilmBurnTransition>\n        </body>\n      </html>\n    )\n  }\n\nYour existing <Link>s and <a>s are intercepted automatically. New tabs,\nmodified clicks, downloads, external links and same-page hashes are left alone.\n\nThe fire starts from a random corner each navigation. Pass origin=\"top-left\"\n(or top-right, bottom-left, bottom-right, center) to fix it.\n\nColour: four presets ship as classes — palette=\"ember\" (default), \"magnesium\",\n\"cold\" or \"toxic\". For anything else pass palette=\"custom\" and set\n--burn-core, --burn-hot, --burn-mid and --burn-edge yourself.\n\nNeeds the View Transitions API: Chrome 111+, Safari 18+, Firefox 132+. Older\nbrowsers navigate normally with no animation — nothing breaks, but there is no\nfallback effect."
-    },
-    {
-      "name": "zipper",
-      "type": "registry:component",
-      "title": "Zipper",
-      "description": "A zip runs down the screen, catching twice before it runs, seals the page behind it, then the two halves fall open sideways. GSAP.",
-      "dependencies": [
-        "gsap",
-        "next-transition-router"
-      ],
-      "files": [
-        {
-          "path": "registry/transitions/zipper.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/transitions/zipper-rig.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/transitions/zipper-art.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/transitions/transition-core.tsx",
-          "type": "registry:component"
-        },
-        {
-          "path": "registry/transitions/transitions.css",
-          "type": "registry:file",
-          "target": "@components/transitions.css"
-        }
-      ],
-      "docs": "Wrap your layout with the transition. This is the only step:\n\n  // app/layout.tsx\n  import { ZipperTransition } from \"@/components/zipper\"\n\n  export default function RootLayout({ children }) {\n    return (\n      <html lang=\"en\">\n        <body>\n          <ZipperTransition>{children}</ZipperTransition>\n        </body>\n      </html>\n    )\n  }\n\nYour existing <Link>s are intercepted automatically.\n\nColour: five presets ship as classes — put zip-steel, zip-brass, zip-gunmetal\nor zip-copper on any ancestor of the transition. For anything else, set\n--zip-metal-hi/-metal/-mid/-lo/-edge and --zip-tape/-lo yourself in\ncomponents/transitions.css.\n\nNote: browser back/forward is not animated, and the route does not start\nloading until the leave phase finishes (~1.5s)."
     },
     {
       "name": "crayon",

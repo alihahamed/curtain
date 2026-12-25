@@ -38,7 +38,7 @@ export default function Docs() {
           it runs on, and the shared stylesheet. Nothing else is pulled in.
         </p>
         <div className="mt-5">
-          <CodeBlock code="npx shadcn@latest add https://curtain-transitions.vercel.app/r/zipper.json" />
+          <CodeBlock code="npx shadcn@latest add https://curtain-transitions.vercel.app/r/crayon.json" />
         </div>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
           Files land in <code className="font-mono text-[12px]">components/</code>, including{' '}
@@ -53,13 +53,13 @@ export default function Docs() {
         <div className="mt-5">
           <CodeBlock
             label="app/layout.tsx"
-            code={`import { ZipperTransition } from '@/components/zipper'
+            code={`import { CrayonTransition } from '@/components/crayon'
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
       <body>
-        <ZipperTransition>{children}</ZipperTransition>
+        <CrayonTransition>{children}</CrayonTransition>
       </body>
     </html>
   )

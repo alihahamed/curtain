@@ -14,17 +14,12 @@ const demos: Record<string, { layout: Layout; light: Light; evening: string; mor
   bands: { layout: 'centre', light: 'teal', evening: 'Evenings, lit properly', morning: 'Mornings, left alone' },
   cutout: { layout: 'split', light: 'amber', evening: 'One lamp per corner', morning: 'Some corners can wait' },
   burst: { layout: 'frame', light: 'blue', evening: 'Stay up a little later', morning: 'Get up a little slower' },
-  origin: { layout: 'centre', light: 'iris', evening: 'Start with one lamp', morning: 'Then do the room' },
   tear: { layout: 'split', light: 'violet', evening: 'Shades made of paper', morning: 'Or linen, for daylight' },
   spaces: { layout: 'frame', light: 'copper', evening: 'The room next door', morning: 'And the one after' },
-  slate: { layout: 'centre', light: 'amber', evening: 'Take the long way home', morning: 'Leave the hall light on' },
   dither: { layout: 'split', light: 'teal', evening: 'Dim is a setting', morning: 'So is off' },
   concertina: { layout: 'frame', light: 'violet', evening: 'Folds flat, ships small', morning: 'Opens up, stays put' },
   riser: { layout: 'centre', light: 'blue', evening: 'Low lamps, high ceilings', morning: 'High shelves, low sun' },
-  'film-burn': { layout: 'split', light: 'iris', evening: 'Warm, never hot', morning: 'Bright, never harsh' },
-  zipper: { layout: 'frame', light: 'copper', evening: 'Close the day slowly', morning: 'Open the blinds' },
   crayon: { layout: 'centre', light: 'iris', evening: 'Drawn by hand first', morning: 'Then made forty times' },
-  push: { layout: 'split', light: 'blue', evening: 'Read one more chapter', morning: 'Put the book down' },
 }
 
 const said = {
@@ -41,8 +36,7 @@ const pages = ['Lamps', 'Rooms', 'Journal']
  * moment one becomes the other. Sizes are in shares of the frame, so it reads
  * the same in a card and across a whole screen (globals.css, .demo).
  *
- * The whole page is one link, so a click anywhere turns it. Origin grows the
- * next page out of the thing that was clicked, so there it is the buttons.
+ * The whole page is one link, so a click anywhere turns it.
  */
 export function DemoPage({ slug, second = false }: { slug: string; second?: boolean }) {
   const { layout, light, ...titles } = demos[slug]
@@ -58,15 +52,7 @@ export function DemoPage({ slug, second = false }: { slug: string; second?: bool
   const next = image(second)
   preload(next.src, { as: 'image', imageSrcSet: next.srcSet, imageSizes: '100vw' })
 
-  const own = slug === 'origin'
-  const action = (words: string) =>
-    own ? (
-      <Link href={href} className="demo-button">
-        {words}
-      </Link>
-    ) : (
-      <span className="demo-button">{words}</span>
-    )
+  const action = (words: string) => <span className="demo-button">{words}</span>
   const picture = (
     <div className="demo-light">
       {/* eslint-disable-next-line @next/next/no-img-element -- already small, and it must be decoded in the frame the page appears */}
@@ -141,13 +127,9 @@ export function DemoPage({ slug, second = false }: { slug: string; second?: bool
   const cls = `demo demo-${layout} ${second ? 'demo-paper' : ''}`
   return (
     <>
-      {own ? (
-        <div className={cls}>{body[layout]}</div>
-      ) : (
-        <Link href={href} className={cls} aria-label={titles[time]}>
-          {body[layout]}
-        </Link>
-      )}
+      <Link href={href} className={cls} aria-label={titles[time]}>
+        {body[layout]}
+      </Link>
       <Suspense>
         <AutoAdvance href={href} />
       </Suspense>

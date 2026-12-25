@@ -17,31 +17,31 @@ the cover, uncover — so they all fit `createTransition` with no new machinery.
 
 ## Shipped
 
-Ten, in the order they were built. `lib/transitions.ts` is the source of
+Eleven, in the order they were built. `lib/transitions.ts` is the source of
 truth for props and defaults; this table is the shape of the library.
 
 | | family | engine | notes |
 | --- | --- | --- | --- |
 | **Crayon** | object | GSAP | Three hand-drawn strokes draw across, fatten to cover, retract. |
-| **Zipper** | object | GSAP | Chain meshes behind a slider that catches twice, seals, then the panels fall open sideways. |
-| **Film Burn** | material | View Transitions | The page catches alight and the fire burns straight through it. |
 | **Riser** | choreography | View Transitions | The page behind drops back while the next one rises over it. |
 | **Concertina** | object | GSAP | The screen folds into a strip of slats, slides to the page's slot, and opens back out. |
 | **Dither** | graphic | GSAP, canvas | The page dissolves through an ordered dither — dots, checker, weave, solid. |
-| **Slate** | object | GSAP | A clapperboard rises over the page, claps, and is pulled away from the next one. |
 | **Spaces** | choreography | View Transitions | The pages slide across as one strip, the way macOS switches desktops. |
 | **Tear** | object | GSAP, three.js | A sheet of paper comes down over the page and is torn in two. The one three.js transition, chosen with the weight known. |
-| **Origin** | choreography | View Transitions | The next page opens out of the thing you clicked, in that element's shape and colour. |
+| **Burst** | graphic | GSAP | A star of coloured rings flies in, hangs, snaps shut to a spark, and goes off on the next page. |
+| **Cutout** | graphic | View Transitions | The page is cut to a shape and tossed; the next one tumbles in as another and opens. |
+| **Bands** | graphic | View Transitions | Curved stripes drop over the page, and the next page is the last of them. |
+| **Light** | material | GSAP, WebGL | A shadow turns across the page into the dark, and the next page comes up from where the light went down. |
+| **Folder** | object | View Transitions | The page is filed under its own name, and the next one is tossed up in front. |
 
-**Lab only** — **Push** (choreography, View Transitions): the page you are
-leaving is overtaken rather than shoved off. Built and verified, `ready: false`,
-not in the registry, waiting on sign-off at `/lab/push`.
+Zipper, Film Burn, Slate, Origin and Push were built and later removed. They are
+in the history at `5d6eb27`, and "zipper's" below means what is there.
 
 ---
 
 ## Objects & mechanisms
 
-Character comes from the thing itself. This is the lane crayon and zipper
+Character comes from the thing itself. This is the lane crayon
 established, and the most distinctive part of the library.
 
 | | what happens | cost | reuses |

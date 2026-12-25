@@ -61,7 +61,7 @@ const isPlainInternalLink = (a: HTMLAnchorElement, e: MouseEvent) => {
  * Turns a View Transitions config into a drop-in provider.
  *
  *   // app/layout.tsx
- *   <FilmBurnTransition>{children}</FilmBurnTransition>
+ *   <CutoutTransition>{children}</CutoutTransition>
  *
  * Unlike an overlay transition, this one has the outgoing page and the incoming
  * page on screen at the same time — the browser snapshots the old one — so the

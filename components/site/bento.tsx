@@ -14,7 +14,7 @@ import { transitions } from '@/lib/transitions'
  * Not scaled: a scaled frame puts whole-pixel edges on half pixels, and
  * concertina's window shows hairlines again.
  */
-const slugs = ['tear', 'spaces', 'zipper', 'slate', 'concertina', 'crayon']
+const slugs = ['tear', 'spaces', 'folder', 'light', 'concertina', 'crayon']
 
 export function Card({ slug }: { slug: string }) {
   const t = transitions.find((x) => x.slug === slug)!

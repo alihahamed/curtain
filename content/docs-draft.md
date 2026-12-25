@@ -173,7 +173,7 @@ export const MyTransition = createTransition({
 })
 ```
 
-(Then a short walk through one real transition, Zipper being the simplest,
+(Then a short walk through one real transition, Crayon being the simplest,
 showing its setup, leave and enter, plus a paragraph on the native core and its
 `prepare` step.)
 

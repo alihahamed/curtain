@@ -24,16 +24,17 @@ Each transition is a drop-in provider wrapped around `{children}` in
 
 ## Where it stands
 
-**Shipped (15)** — in `registry.json`, built to `public/r/`, `ready: true`,
-listed at `/transitions`: crayon, zipper, film-burn, riser, concertina,
-dither, slate, spaces, tear, origin, burst,
-cutout, bands, folder, light.
+**Shipped (11)** — in `registry.json`, built to `public/r/`, `ready: true`,
+listed at `/transitions`: crayon, riser, concertina, dither, spaces, tear,
+burst, cutout, bands, folder, light. Nothing is waiting in the lab.
 
 All five picks in `design.md`, "Next transitions", are out.
 
-**Lab only (1)** — `push` (choreography, View Transitions, parallax 0.28,
-420ms, `power3`). Built and verified, `ready: false`, not in the registry.
-Ali never signed off; it is at `/lab/push`.
+**Removed on 25 December 2026** — zipper, film-burn, slate, origin and push, on
+Ali's word, to keep the ones that earn their place. Everything about them is at
+`5d6eb27`: `git checkout 5d6eb27 -- registry/transitions/zipper.tsx` and so on.
+Anyone who installed one keeps it, since the files are theirs; the install links
+are gone.
 
 **Removed** — `fold-away`. Built, reworked, reverted (`8379929`). Lessons are
 in `TRANSITIONS.md` under "Deliberately not doing".
@@ -48,8 +49,7 @@ panel), `/docs` (one page, built from `content/docs-draft.md`), `/lab/<slug>`
 
 **Preview pages** — all use `DemoPage`, the front of a made-up lamp shop in one
 of three layouts and six moving lights (`design.md`, "Demo pages"). A new
-transition needs a line in its `demos` table. For Origin the link is on the
-buttons, because it opens the next page out of the element you clicked.
+transition needs a line in its `demos` table.
 
 **Assets** — logo in `logos/export/` (svg, pngs 16–2048), `app/icon.svg`
 theme-aware, favicon, apple icon, and `public/og.png` rendered from
@@ -126,17 +126,8 @@ with rows from the aspect ratio so cells are square; `duration 0.5`,
 leave. Verified the 16 tile positions light in matrix order 0→15 and clear
 15→0. A module-level `rig` holds the canvas state.
 
-**push** — `::view-transition-new(root)` travels in, old travels the same
-way at `parallax` × distance; `brightness()` for the dim (opacity would
-cross-dissolve with the page already rendered behind). `parallax 0.28`,
-`420ms`, `cubic-bezier(0.2, 0, 0, 1)`.
-
-**zipper** — closes upward now (`19fc0a6`): travel, `parting()`, slider art
-(wide mouth up) and the slider's exit all flipped together; the pull tab
-still hangs down. `sliderYFor()` is the single source for slider position.
-
-**film-burn** — the scoping bug: `.vt-film-burn ::view-transition-old(root)`
-(with a space) matches nothing. Fixed in `cff76c5`.
+**View transition selectors** — `.vt-name ::view-transition-old(root)`, with a
+space, matches nothing. Fixed in `cff76c5`.
 
 **riser** — 700ms, `tilt 18`, `perspective 800`, CSS-driven, no `paint`.
 
@@ -201,12 +192,11 @@ a3c69db Rebuild the transitions listing as a live grid
    page: whether the shadcn MCP server installs from custom registries, and
    whether Next.js still announces the route to screen readers with each
    engine. The live `/docs` page is the older, shorter version.
-2. **Domain.** Settled for now on the Vercel address. If a domain is bought, the
-   address is written in nine files: `git grep curtain-transitions.vercel.app`.
-3. **push** — still waiting on Ali's sign-off at `/lab/push`; then promote with
-   the two-commit pattern.
-4. **`TRANSITIONS.md` "Shipped" table** lists two; it is ten.
-5. Clean-install tests for the six added since dither.
+2. **Deploying.** The live site does not follow pushes to `main`: on 25 December
+   `/r/burst.json` and the four after it were still 404 there. It needs
+   deploying by hand, or the repo connecting in Vercel.
+3. **Domain.** Settled for now on the Vercel address. If a domain is bought, the
+   address is written in several files: `git grep curtain-transitions.vercel.app`.
 
 ## How to drive it
 

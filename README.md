@@ -72,7 +72,17 @@ Every transition gets these for free:
 
 | item | dependencies |
 | --- | --- |
+| `bands` | none |
+| `cutout` | none |
+| `burst` | `gsap`, `next-transition-router` |
+| `tear` | `gsap`, `next-transition-router`, `three` |
+| `spaces` | none |
+| `dither` | `gsap`, `next-transition-router` |
+| `concertina` | `gsap`, `next-transition-router` |
+| `riser` | none |
 | `crayon` | `gsap`, `next-transition-router` |
+| `folder` | none |
+| `light` | `gsap`, `next-transition-router` |
 
 ## Known limits
 

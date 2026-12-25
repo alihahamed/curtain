@@ -108,7 +108,7 @@ export function inkOn(hex: string) {
  *
  * So: the most chromatic accent wins, because that is the colour a person
  * would name if you asked them what the transition looks like. Palettes that
- * are genuinely all greys — slate, dither, riser, zipper — have no such colour,
+ * are genuinely all greys — dither, riser — have no such colour,
  * and there the darkest accent is used, since a mid grey on paper reads as a
  * smudge rather than a band.
  */
