@@ -14,9 +14,9 @@ import './transitions.css'
  * Its edge turns the whole time, the way one goes round a room in a day, and it
  * is sharper near what it turns about and softer further out, as a real one is.
  *
- * One small fragment shader on a canvas, and no library to run it. Nothing in
- * it is sharp, so it is drawn at part of the screen's resolution and stretched,
- * which is most of why it is cheap.
+ * One small fragment shader on a canvas, and no library to run it. It is drawn
+ * a pixel to a pixel, so the grain is crisp, up to a limit: past that it is
+ * drawn smaller and stretched, and a big screen costs no more than a laptop's.
  *
  * Inspired by the transition on prismscience.org.
  *
@@ -32,6 +32,8 @@ export type LightOptions = {
   softness: number
   /** How bright the streams are, 0 to 1.5. 0 leaves only the dark. */
   streams: number
+  /** How grainy the light is, 0 to 1. The dark stays clean. */
+  grain: number
   /** How much light there is along the edge as the next page comes in, 0 to 1. 0 leaves it clean. */
   glow: number
   /** Seconds the edge takes to cross the page being left. */
@@ -51,6 +53,7 @@ const DEFAULTS: LightOptions = {
   turn: 55,
   softness: 0.17,
   streams: 1,
+  grain: 0.35,
   glow: 0,
   duration: 0.55,
   hold: 0.15,
@@ -69,8 +72,8 @@ const glide = (p: number) => 0.5 * p + 0.5 * Math.sin((p * Math.PI) / 2)
 /** Seconds the streams take to sink out of sight, so the next page comes in behind a clean edge. */
 const SINK = 0.5
 
-/** Share of the screen's resolution it is drawn at. */
-const SCALE = 0.6
+/** Pixels drawn at most, whatever the screen. */
+const MOST = 1_700_000
 
 const VERTEX = `attribute vec2 p; void main() { gl_Position = vec4(p, 0.0, 1.0); }`
 
@@ -86,6 +89,7 @@ uniform float drift;    // seconds the streams have been moving
 uniform float set;      // 0 the streams are up, 1 they have gone below the screen
 uniform float streams;
 uniform float glow;
+uniform float grain;
 uniform vec3 ground, cool, deep, pale;
 
 float hash(vec2 v) { return fract(sin(dot(v, vec2(12.9898, 78.233))) * 43758.5453); }
@@ -127,9 +131,13 @@ void main() {
   float rim = open * glow * exp(-pow((s - edge - blur * 0.35) / (blur * 1.1), 2.0));
   col = mix(col, mix(cool, pale, smoothstep(0.1, 0.9, x)), rim * 0.8);
 
-  // A grain too fine to see, or the dark would show its steps.
+  // Grain, in the light and not in the dark, new 24 times a second like film.
+  float lit = clamp((a + b + c) * streams + rim, 0.0, 1.0);
+  vec2 speck = gl_FragCoord.xy + 17.0 * mod(floor(drift * 24.0), 61.0);
+  col += (hash(speck) + hash(speck + 91.7) - 1.0) * grain * 0.42 * lit;
+  // And one too fine to see everywhere, or the dark would show its steps.
   col += (hash(gl_FragCoord.xy + drift) - 0.5) / 128.0;
-  gl_FragColor = vec4(col * cover, cover);
+  gl_FragColor = vec4(clamp(col, 0.0, 1.0) * cover, cover);
 }`
 
 type Colour = [number, number, number]
@@ -207,8 +215,9 @@ function prepare(overlay: HTMLDivElement, o: LightOptions): Shot | null {
   const { gl, set } = rig
   const w = Math.max(1, overlay.clientWidth)
   const h = Math.max(1, overlay.clientHeight)
-  canvas.width = Math.round(w * SCALE)
-  canvas.height = Math.round(h * SCALE)
+  const scale = Math.min(1, Math.sqrt(MOST / (w * h)))
+  canvas.width = Math.round(w * scale)
+  canvas.height = Math.round(h * scale)
   gl.viewport(0, 0, canvas.width, canvas.height)
 
   const host = overlay.firstElementChild as Element
@@ -217,6 +226,7 @@ function prepare(overlay: HTMLDivElement, o: LightOptions): Shot | null {
   set('spread', o.turn ? SPREAD * Math.sign(o.turn) : 0)
   set('streams', o.streams)
   set('glow', o.glow)
+  set('grain', o.grain)
   for (const name of ['ground', 'cool', 'deep', 'pale']) set(name, ...colour(host, `--light-${name}`))
 
   const blur = o.softness * (o.turn ? 1 + SPREAD : 1)

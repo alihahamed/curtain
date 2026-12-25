@@ -128,7 +128,7 @@ export default function RootLayout({ children }) {
     name: 'Light',
     tagline: 'A shadow swings across the page, and swings on to bring in the next one.',
     description:
-      'A shadow swings across the page and leaves it in the dark, with two streams of light low on the screen. The route swaps while they drift. Then they sink out of sight, and the next page comes up from where they went, as the shadow swings on the same way round.\n\nThe edge turns the whole time, the way one goes round a room in a day. It is sharper near what it turns about and softer further out, as a real one is.\n\nIt is one small fragment shader on a canvas, with no library to run it. Nothing in it needs to be sharp, so it is drawn at part of the screen’s resolution and stretched, which is most of why it is cheap.',
+      'A shadow swings across the page and leaves it in the dark, with two streams of light low on the screen. The route swaps while they drift. Then they sink out of sight, and the next page comes up from where they went, as the shadow swings on the same way round.\n\nThe edge turns the whole time, the way one goes round a room in a day. It is sharper near what it turns about and softer further out, as a real one is.\n\nIt is one small fragment shader on a canvas, with no library to run it. There is a little grain in the light, crisp and moving like film, and none in the dark.',
     engine: 'GSAP',
     dependencies: ['gsap', 'next-transition-router'],
     accent: ['#12141d', '#4d80ff', '#ffeedb'],
@@ -157,6 +157,7 @@ export default function RootLayout({ children }) {
       { name: 'turn', type: 'number', def: '55', description: 'Degrees the edge turns on the way out, and as many again on the way in. Below 0 turns it the other way round; 0 keeps it straight.' },
       { name: 'softness', type: 'number', def: '0.17', description: 'How blurred the edge is at its middle, as a share of the screen’s height.' },
       { name: 'streams', type: 'number', def: '1', description: 'How bright the streams are, 0 to 1.5. 0 leaves only the dark.' },
+      { name: 'grain', type: 'number', def: '0.35', description: 'How grainy the light is, 0 to 1. The dark stays clean.' },
       { name: 'glow', type: 'number', def: '0', description: 'How much light there is along the edge as the next page comes in, 0 to 1. 0 leaves the edge clean.' },
       { name: 'duration', type: 'number', def: '0.55', description: 'Seconds the edge takes to cross the page being left.' },
       { name: 'hold', type: 'number', def: '0.15', description: 'Seconds in the dark before the next page starts to show. The route swaps during this beat.' },
@@ -170,6 +171,7 @@ export default function RootLayout({ children }) {
       { kind: 'range', key: 'turn', label: 'Turn', min: -90, max: 90, step: 1, def: 55 },
       { kind: 'range', key: 'softness', label: 'Softness', min: 0.02, max: 0.5, step: 0.01, def: 0.17 },
       { kind: 'range', key: 'streams', label: 'Streams', min: 0, max: 1.5, step: 0.05, def: 1 },
+      { kind: 'range', key: 'grain', label: 'Grain', min: 0, max: 1, step: 0.05, def: 0.35 },
       { kind: 'range', key: 'glow', label: 'Glow', min: 0, max: 1, step: 0.05, def: 0 },
       { kind: 'range', key: 'duration', label: 'Duration', min: 0.3, max: 1.5, step: 0.05, def: 0.55 },
       { kind: 'range', key: 'hold', label: 'Hold', min: 0, max: 1.2, step: 0.05, def: 0.15 },
@@ -183,7 +185,7 @@ export default function RootLayout({ children }) {
     ],
     notes: [
       'No three.js. It is a page of shader and a few lines of WebGL. Where there is no WebGL, the page simply changes.',
-      'It is kept to part of the screen’s resolution on purpose. Everything in it is a blur, and nobody can see the difference.',
+      'It draws at most 1.7 million pixels, whatever the screen, so a 4K monitor costs no more than a laptop.',
       'Browser back and forward are not animated — history navigation snaps.',
     ],
     inspiredBy: { name: 'Prism', url: 'https://prismscience.org/' },
