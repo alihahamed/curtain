@@ -118,7 +118,7 @@ Before a UI change lands, walk this once: nested corners are concentric, icons s
 
 Five picked by Ali on 25 December 2026 from live sites, built one at a time, each in the lab until it is signed off. In order:
 
-- **Burst**, after [designbomb.it](https://www.designbomb.it/). A star of coloured rings closes on the page to a spark, then goes off on the next one. Theirs cuts to black first; ours shows the page through the star the whole way. In the lab.
+- **Burst**, after [designbomb.it](https://www.designbomb.it/). A star of coloured rings flies in, hangs, and snaps shut on the page to a spark, then goes off on the next one. Theirs cuts to black first; ours shows the page through the star the whole way. In the lab.
 - **Shape**, after [therechabite.com.au](https://therechabite.com.au/). The page itself is cut into a shape and spins away, and the next one grows out of a different shape. Both pages have to be on screen, so this one is on View Transitions.
 - **Bands**, after [sweet-tape.com](https://sweet-tape.com/). Thick curved stripes sweep down over the page and off it. Crayon's sibling.
 - **Light**, after [prismscience.org](https://prismscience.org/). Soft streaks of light wash across and clear on a diagonal. The hard one; it has to be found without three.js.
@@ -129,7 +129,8 @@ What a site lends is the idea. The rules for taking one:
 - Rebuilt from scratch by watching it, never from its code. Its colours, images, typefaces and name stay behind.
 - Something about ours has to be better than what it came from, and it can be said in one sentence.
 - Three looks that move differently, not one look in three colours.
-- Covered and clear in under two seconds at the defaults, and nothing on the way that feels like waiting.
+- Its timing is measured, not judged by eye: record the original, track what moves frame by frame, and lay our curve over theirs before calling it a match. Burst went by eye first and missed the pause that made it.
+- Covered and clear in about two seconds at the defaults, and nothing on the way that feels like waiting.
 - Credited wherever the work goes: in the docs under Worth knowing, and in the comment at the top of the file, which is what lands in someone else's project. "Inspired by", with a link, and no suggestion that they had a hand in it.
 
 ## Footer

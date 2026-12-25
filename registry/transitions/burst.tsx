@@ -7,9 +7,10 @@ import './transitions.css'
 /**
  * Burst.
  *
- * The page is seen through a star that closes on it, ring inside ring, until
- * nothing is left but a spark. The route swaps behind it. The spark draws
- * itself in, then goes off, and the next page is what is behind it.
+ * The page is seen through a star that flies in, hangs for a moment filling the
+ * screen, then snaps shut to a spark, turning the whole time. The route swaps
+ * behind it. Then the same thing the other way round, and the next page is
+ * what is behind it.
  *
  * Every ring is the whole screen with a star cut out of it, painted smallest
  * hole first, so there are no seams between them to line up. All of it is
@@ -27,15 +28,17 @@ export type BurstOptions = {
   depth: number
   /** How uneven the points are, 0 to 1. 0 is a drawn star, 1 is a comic-book bang. */
   wild: number
+  /** How big the star is where it hangs, as a share of the screen's shorter side. */
+  size: number
+  /** Thickness of each band of colour, as a share of the star's own size. */
+  bands: number
   /** Degrees the star turns while it closes, and again while it opens. */
   spin: number
   /** Degrees each ring is turned from the one inside it. */
   twist: number
-  /** How far apart the rings travel, 0 to 0.6. Bigger is thicker bands of colour. */
-  spread: number
   /** Where it closes to: the middle of the screen, or wherever was clicked. */
   from: 'center' | 'click'
-  /** Seconds the star takes to close, and to open. */
+  /** Seconds the star takes to close. Opening takes two fifths longer. */
   duration: number
   /** Seconds the spark sits before it goes off. The route swaps during this beat. */
   hold: number
@@ -46,24 +49,26 @@ export type BurstOptions = {
 }
 
 const DEFAULTS: BurstOptions = {
-  points: 9,
-  depth: 0.45,
+  points: 8,
+  depth: 0.62,
   wild: 0,
-  spin: 50,
+  size: 0.64,
+  bands: 0.84,
+  spin: 180,
   twist: 0,
-  spread: 0.3,
   from: 'center',
-  duration: 0.8,
-  hold: 0.16,
+  duration: 0.85,
+  hold: 0.12,
   speed: 1,
   palette: 'fiesta',
 }
 
 /** Four rings and the ground. The first is the hole the page shows through. */
 const LAYERS = [1, 2, 3, 4, 5]
-/** Radius each layer rests at while the screen is covered, in px. Together, the spark. */
-const SPARK = [0, 5, 10, 15, 20]
-const LAST = LAYERS.length - 1
+/** Radius of the outermost ring while the screen is covered, in px. */
+const SPARK = 9
+/** Opening is slower than closing: a thing arriving wants longer than a thing leaving. */
+const OPENING = 1.4
 
 type Rig = {
   paths: SVGPathElement[]
@@ -71,8 +76,10 @@ type Rig = {
   h: number
   cx: number
   cy: number
-  /** Radius at which even the notches are past the farthest corner. */
+  /** Radius of the hole at which even its notches are past the farthest corner. */
   full: number
+  /** Radius of the hole where the star hangs. */
+  hang: number
   o: BurstOptions
   /** Length of each point, as a share of the radius. */
   reach: number[]
@@ -97,7 +104,6 @@ function prepare(overlay: HTMLDivElement, options: BurstOptions): Rig | null {
     ...options,
     points: Math.max(4, Math.round(options.points)),
     depth: Math.min(0.8, Math.max(0, options.depth)),
-    spread: Math.min(0.6, Math.max(0, options.spread)),
   }
   const at = o.from === 'click' ? pointer : { x: 0.5, y: 0.5 }
   const cx = at.x * w
@@ -111,12 +117,11 @@ function prepare(overlay: HTMLDivElement, options: BurstOptions): Rig | null {
     cy,
     // The 1.12 covers the flat between two points when the notches are shallow.
     full: (corner * 1.12) / (1 - o.depth),
+    hang: (o.size * Math.min(w, h)) / 2,
     o,
     reach: Array.from({ length: o.points }, () => 1 + o.wild * (Math.random() * 1.1 - 0.35)),
   }
 }
-
-const clamp = (n: number) => Math.min(1, Math.max(0, n))
 
 function star(r: Rig, radius: number, turn: number) {
   const { cx, cy, o, reach } = r
@@ -133,29 +138,18 @@ function star(r: Rig, radius: number, turn: number) {
 }
 
 /**
- * Bends the zoom so it hurries through the small sizes. A star a few pixels
- * across is a dot on an empty screen, and left alone the zoom spends a third
- * of its time there.
+ * Draws the star with its hole at a radius. The rings are a fixed multiple of
+ * it, so the whole thing scales as one solid piece.
  */
-const HURRY = 0.6
-
-/**
- * `open` is 0 with the screen covered and 1 with it clear. The radius grows by
- * multiplying rather than adding, which is what makes it read as a zoom at one
- * steady rate instead of a shape that crawls and then vanishes.
- */
-function paint(r: Rig, open: number, turn: number, spark = 1) {
+function paint(r: Rig, hole: number, turn: number) {
   const { w, h, o } = r
-  const room = 1 - o.spread
+  const spark = SPARK / (1 + LAYERS.length * o.bands)
+  const covered = hole <= spark
+  const size = Math.max(spark, hole)
   r.paths.forEach((path, i) => {
-    // The hole is always the smallest, so it is first to close and last to
-    // open, and the rings show on the way through in both directions.
-    const lag = (o.spread * (LAST - i)) / LAST
-    const p = clamp((open - lag) / room)
-    const rest = Math.max(0.5, SPARK[i] * spark)
-    const radius = open <= 0 ? SPARK[i] * spark : rest * Math.pow(r.full / rest, Math.pow(p, HURRY))
+    const shut = covered && i === 0
     const angle = ((turn + i * o.twist) * Math.PI) / 180
-    path.setAttribute('d', `M0 0H${w}V${h}H0Z${radius > 0.6 ? star(r, radius, angle) : ''}`)
+    path.setAttribute('d', `M0 0H${w}V${h}H0Z${shut ? '' : star(r, size * (1 + i * o.bands), angle)}`)
   })
 }
 
@@ -190,14 +184,17 @@ export const BurstTransition = createTransition<BurstOptions>({
       return
     }
     const r = rig
-    const v = { open: 1 }
-    const tl = gsap.timeline({ onComplete: done })
-    tl.to(v, {
-      open: 0,
-      duration: r.o.duration,
-      ease: 'sine.in',
-      onUpdate: () => paint(r, v.open, (1 - v.open) * r.o.spin),
+    const v = { hole: r.full, turn: 0 }
+    const tl = gsap.timeline({
+      onUpdate: () => paint(r, v.hole, v.turn),
+      onComplete: done,
     })
+    // Two halves that meet at a standstill: thrown in and slowing until it
+    // hangs, then dropped and gathering speed until it is shut. The turn rides
+    // the same curve, so size and spin come to rest together.
+    const half = r.o.duration / 2
+    tl.to(v, { hole: r.hang, turn: r.o.spin / 2, duration: half, ease: 'power1.out' })
+    tl.to(v, { hole: 0, turn: r.o.spin, duration: half, ease: 'power1.in' })
     tl.timeScale(r.o.speed)
     return () => tl.kill()
   },
@@ -210,20 +207,18 @@ export const BurstTransition = createTransition<BurstOptions>({
     }
     const r = rig
     const { spin } = r.o
-    const v = { open: 0, spark: 1 }
-    const draw = () => paint(r, v.open, spin + v.open * spin, v.spark)
-    draw()
+    const v = { hole: 0, turn: spin }
+    paint(r, 0, spin)
     const tl = gsap.timeline({
-      onUpdate: draw,
+      onUpdate: () => paint(r, v.hole, v.turn),
       onComplete: () => {
         r.paths.forEach((p) => p.removeAttribute('d'))
         done()
       },
     })
-    // The spark draws itself in before it goes off.
-    tl.to(v, { spark: 0.45, duration: r.o.hold, ease: 'power2.in' })
-    tl.to(v, { open: 1, duration: r.o.duration, ease: 'sine.out' })
-    tl.to(v, { spark: 1, duration: 0.01 }, '<')
+    const half = (r.o.duration * OPENING) / 2
+    tl.to(v, { hole: r.hang, turn: spin * 1.5, duration: half, ease: 'power1.out' }, r.o.hold)
+    tl.to(v, { hole: r.full, turn: spin * 2, duration: half, ease: 'power1.in' })
     tl.timeScale(r.o.speed)
     return () => tl.kill()
   },
