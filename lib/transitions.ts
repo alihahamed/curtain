@@ -17,12 +17,14 @@ export type PropDoc = {
 export type Control =
   | { kind: 'select'; key: string; label: string; options: string[]; def: string }
   | { kind: 'range'; key: string; label: string; min: number; max: number; step: number; def: number }
-  | { kind: 'color'; key: string; label: string; def: string }
+  /** Not a prop: it sets a CSS variable in transitions.css. */
+  | { kind: 'color'; key: string; label: string; def: string; cssVar: string }
 
 export type TransitionMeta = {
   slug: string
   name: string
   tagline: string
+  /** Paragraphs, separated by a blank line. */
   description: string
   engine: string
   dependencies: string[]
@@ -30,6 +32,12 @@ export type TransitionMeta = {
   accent: string[]
   /** Roughly how long a navigation takes, in ms. */
   duration: number
+  /**
+   * What happens either side of the page swapping, for the timeline. `swapAt`
+   * is ms at the default settings. The View Transitions ones have no `before`:
+   * the browser swaps first and both pages are on screen from the start.
+   */
+  beats: { before?: string; after: string; swapAt: number }
   usage: string
   notes: string[]
   /** Palette presets, if the transition ships any. */
@@ -52,11 +60,12 @@ export const transitions: TransitionMeta[] = [
     name: 'Origin',
     tagline: 'The next page opens out of the thing you clicked.',
     description:
-      'A window the size and shape of the link, in the link’s own colour, grows to fill the screen while the page inside it grows to full size. As it grows its sides bow outward and flatten again as they meet the edges of the viewport, so it reads as the page swelling out of the button rather than a hole being cut. The rectangle, corner radius and colour are read from the link at click time — a dark button opens dark, a card opens from its whole surface, a text link opens in the page’s own colour — so nothing is configured and a theme change costs nothing. The page you are leaving only dims.',
+      'A window the size and shape of the link, in the link’s own colour, grows to fill the screen while the page inside it grows to full size.\n\nAs it grows its sides bow outward and flatten again as they meet the edges of the viewport, so it reads as the page swelling out of the button rather than a hole being cut.\n\nThe rectangle, corner radius and colour are read from the link at click time — a dark button opens dark, a card opens from its whole surface, a text link opens in the page’s own colour — so nothing is configured and a theme change costs nothing. The page you are leaving only dims.',
     engine: 'Native',
     dependencies: [],
     accent: ['#f4f1ea', '#d9552b', '#1c1b1a'],
     duration: 800,
+    beats: { after: 'The page grows out of the link', swapAt: 0 },
     requires:
       'The View Transitions API — Chrome 111+, Safari 18+, Firefox 132+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
     usage: `import { OriginTransition } from '@/components/origin'
@@ -97,11 +106,12 @@ export default function RootLayout({ children }) {
     name: 'Tear',
     tagline: 'A sheet of paper comes down over the page and is torn in two.',
     description:
-      'A sheet of paper is lowered over the page, the route swaps behind it, and the sheet is torn in two: a jagged seam races down from the top while the halves are pulled apart, then they come free and fall out of frame. The paper is a real cloth simulation \u2014 a grid of particles joined by constraints, stepped at a fixed 120Hz, with gravity, a little air lift so it billows as it drops, and the page as a wall it cannot pass behind. The tear is a row of links between two cloths cut one by one; the fluttering edge, the wedge opening at the top and the halves curling as they fall all come out of the simulation rather than being drawn. Rendered with three.js as a lit, smooth-shaded mesh: warm textured art paper, its tooth in a generated normal map, catching a raking light, with a soft shadow cast onto the page. The one transition in the library that carries a real dependency for its drawing.',
+      'A sheet of paper is lowered over the page, the route swaps behind it, and the sheet is torn in two: a jagged seam races down from the top while the halves are pulled apart, then they come free and fall out of frame.\n\nThe paper is a real cloth simulation \u2014 a grid of particles joined by constraints, stepped at a fixed 120Hz, with gravity, a little air lift so it billows as it drops, and the page as a wall it cannot pass behind.\n\nThe tear is a row of links between two cloths cut one by one; the fluttering edge, the wedge opening at the top and the halves curling as they fall all come out of the simulation rather than being drawn.\n\nRendered with three.js as a lit, smooth-shaded mesh: warm textured art paper, its tooth in a generated normal map, catching a raking light, with a soft shadow cast onto the page. The one transition in the library that carries a real dependency for its drawing.',
     engine: 'GSAP + three',
     dependencies: ['gsap', 'next-transition-router', 'three'],
     accent: ['#f1ede4', '#c9a26b', '#2a2723'],
-    duration: 2200,
+    duration: 2650,
+    beats: { before: 'The sheet comes down', after: 'It tears and falls away', swapAt: 800 },
     usage: `import { TearTransition } from '@/components/tear'
 
 export default function RootLayout({ children }) {
@@ -157,11 +167,12 @@ export default function RootLayout({ children }) {
     name: 'Spaces',
     tagline: 'The pages slide across as one strip, the way macOS switches desktops.',
     description:
-      'The two pages are one rigid strip with a thin gap between them, and the strip slides across on a spring: fast out of the gate, a long soft landing, no overshoot unless you ask for one. As it starts to move both pages lift off the surface a little and cast a shadow onto the backdrop, and they settle back down as they land. Direction comes from where you are going \u2014 give it the order of your routes and a page further along slides in from the right, a page further back from the left, as though they really were laid out in a row. Zero dependencies: the browser runs it off the stylesheet, and the spring is written as a CSS linear() easing before the snapshot is taken.',
+      'The two pages are one rigid strip with a thin gap between them, and the strip slides across on a spring: fast out of the gate, a long soft landing, no overshoot unless you ask for one.\n\nAs it starts to move both pages lift off the surface a little and cast a shadow onto the backdrop, and they settle back down as they land.\n\nDirection comes from where you are going \u2014 give it the order of your routes and a page further along slides in from the right, a page further back from the left, as though they really were laid out in a row.\n\nZero dependencies: the browser runs it off the stylesheet, and the spring is written as a CSS linear() easing before the snapshot is taken.',
     engine: 'Native',
     dependencies: [],
     accent: ['#0d0d10', '#e4dccb', '#c6d5de'],
     duration: 550,
+    beats: { after: 'The strip slides across and lands', swapAt: 0 },
     requires:
       'The View Transitions API \u2014 Chrome 111+, Safari 18+, Firefox 132+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
     usage: `import { SpacesTransition } from '@/components/spaces'
@@ -220,11 +231,12 @@ export default function RootLayout({ children }) {
     name: 'Slate',
     tagline: 'A clapperboard rises over the page, claps, and is pulled away from the next one.',
     description:
-      'A clapperboard rises into frame from the bottom with its stick open and covers the page. The stick claps shut \u2014 that is the moment the screen is fully covered, and the route swaps behind it. The stick lifts again and the new page shows in the gap it leaves above the board, then the whole slate is pulled down out of frame. Nothing fades; every reveal is a piece of board moving. The motion is written as a hand would do it: the rise overshoots a hair and settles, the stick falls under gravity and rebounds once, the slate dips on the impact, and the pull-out starts slow and accelerates away.',
+      'A clapperboard rises into frame from the bottom with its stick open and covers the page. The stick claps shut \u2014 that is the moment the screen is fully covered, and the route swaps behind it.\n\nThe stick lifts again and the new page shows in the gap it leaves above the board, then the whole slate is pulled down out of frame.\n\nNothing fades; every reveal is a piece of board moving. The motion is written as a hand would do it: the rise overshoots a hair and settles, the stick falls under gravity and rebounds once, the slate dips on the impact, and the pull-out starts slow and accelerates away.',
     engine: 'GSAP',
     dependencies: ['gsap', 'next-transition-router'],
     accent: ['#141414', '#f2efe8', '#6b6b6b'],
-    duration: 1500,
+    duration: 1900,
+    beats: { before: 'The board rises and claps shut', after: 'The stick lifts, the board drops out', swapAt: 1000 },
     usage: `import { SlateTransition } from '@/components/slate'
 
 export default function RootLayout({ children }) {
@@ -277,11 +289,12 @@ export default function RootLayout({ children }) {
     name: 'Dither',
     tagline: 'The page dissolves through an ordered dither \u2014 dots, checker, weave, solid.',
     description:
-      'A grid of square cells fills the screen in Bayer order: a sparse lattice first, then the checkerboard between, then the weave that closes it, then solid \u2014 the fade-to-black of an 8-bit console, or a halftone print building up tone. Each cell pops rather than fades. The route swaps behind the solid screen and the same sequence runs backwards to reveal it. It is drawn on a canvas from a single fill level, so a 32-column grid costs a few hundred fillRects a frame and nothing at rest, and the cells stay square on any viewport.',
+      'A grid of square cells fills the screen in Bayer order: a sparse lattice first, then the checkerboard between, then the weave that closes it, then solid \u2014 the fade-to-black of an 8-bit console, or a halftone print building up tone. Each cell pops rather than fades.\n\nThe route swaps behind the solid screen and the same sequence runs backwards to reveal it.\n\nIt is drawn on a canvas from a single fill level, so a 32-column grid costs a few hundred fillRects a frame and nothing at rest, and the cells stay square on any viewport.',
     engine: 'GSAP',
     dependencies: ['gsap', 'next-transition-router'],
     accent: ['#0a0a0a', '#6b6b6b', '#f2efe8'],
     duration: 1200,
+    beats: { before: 'Cells fill the screen', after: 'The same cells clear', swapAt: 500 },
     usage: `import { DitherTransition } from '@/components/dither'
 
 export default function RootLayout({ children }) {
@@ -329,11 +342,12 @@ export default function RootLayout({ children }) {
     name: 'Concertina',
     tagline: 'The screen folds into a strip of slats, slides to the page\u2019s slot, and opens back out.',
     description:
-      'The page shrinks into one slot of a row of slats, the row slides along to the slot belonging to the page you are going to, and the new page opens back out of it. The page really is the middle slat \u2014 it is clipped down to that slot rather than being covered by anything, so the row stays a band with ground above and below it. The slot is derived from the path, so a given page always lands on the same slat and the site keeps the feel of a strip you slide along. The bow along the top and bottom is painted rather than computed: two arcs in the ground colour lie over a row of perfectly flat slats and bite into it, which is what makes the outer slats read as taller than the middle ones.',
+      'The page shrinks into one slot of a row of slats, the row slides along to the slot belonging to the page you are going to, and the new page opens back out of it.\n\nThe page really is the middle slat \u2014 it is clipped down to that slot rather than being covered by anything, so the row stays a band with ground above and below it.\n\nThe slot is derived from the path, so a given page always lands on the same slat and the site keeps the feel of a strip you slide along.\n\nThe bow along the top and bottom is painted rather than computed: two arcs in the ground colour lie over a row of perfectly flat slats and bite into it, which is what makes the outer slats read as taller than the middle ones.',
     engine: 'GSAP',
     dependencies: ['gsap', 'next-transition-router'],
     accent: ['#0d0d0f', '#f6f4ef', '#7fd0b4'],
     duration: 2800,
+    beats: { before: 'The page folds into its slat', after: 'The row slides, the new page opens', swapAt: 1000 },
     usage: `import { ConcertinaTransition } from '@/components/concertina'
 
 export default function RootLayout({ children }) {
@@ -355,7 +369,7 @@ export default function RootLayout({ children }) {
       { name: 'children', type: 'ReactNode', def: '\u2014', description: 'Your app. Wrap the contents of <body>. (Required)' },
       { name: 'slats', type: 'number', def: '41', description: 'How many slats the row is made of. It has to stay wider than the screen once shuffled.' },
       { name: 'bow', type: 'number', def: '17', description: 'Depth of the arc that bites into the top and bottom of the row. 0 leaves the row flat.' },
-      { name: 'shuffle', type: 'number', def: '4', description: 'How far the strip slides per slot, in viewport widths.' },
+      { name: 'span', type: 'number', def: '60', description: 'Width of the window the row sits in, in viewport widths.' },
       { name: 'spread', type: 'number', def: '6', description: 'How many slots either side of centre a page can land on.' },
       { name: 'duration', type: 'number', def: '1', description: 'Seconds the page takes to shrink into the slot, and to open back out. The shrink runs on power4.inOut and the expansion on the gentler power3.inOut, matching the reference.' },
       { name: 'speed', type: 'number', def: '1', description: 'Multiplies the whole timeline. Above 1 is faster.' },
@@ -383,11 +397,12 @@ export default function RootLayout({ children }) {
     name: 'Push',
     tagline: 'The page you are leaving is overtaken rather than shoved off.',
     description:
-      'Both pages travel the same direction, the outgoing one at a fraction of the speed, so it falls behind and is covered. That difference in rate is the whole effect — two things moving the same way at different speeds read as depth without anything being scaled, tilted or faded. The incoming page carries a shadow on its leading edge so the seam between them stays legible while they overlap.',
+      'Both pages travel the same direction, the outgoing one at a fraction of the speed, so it falls behind and is covered.\n\nThat difference in rate is the whole effect — two things moving the same way at different speeds read as depth without anything being scaled, tilted or faded.\n\nThe incoming page carries a shadow on its leading edge so the seam between them stays legible while they overlap.',
     engine: 'Native',
     dependencies: [],
     accent: ['#20242c', '#8d97a8', '#2c2721'],
     duration: 420,
+    beats: { after: 'The new page pushes across', swapAt: 0 },
     requires:
       'The View Transitions API — Chrome 111+, Safari 18+, Firefox 132+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
     usage: `import { PushTransition } from '@/components/push'
@@ -426,11 +441,12 @@ export default function RootLayout({ children }) {
     name: 'Riser',
     tagline: 'The page behind drops back while the next one rises over it.',
     description:
-      'The outgoing page leans away and drops back while the incoming page slides in over it as a card, casting a shadow across it. It recedes into the edge the new page arrives at rather than sliding off, so it stays visible behind the whole way. Perspective distance does as much work as the angle here — a shallow lean through a long perspective barely registers, so both are exposed. Nothing but transforms, which is why the stylesheet can drive it with no JavaScript touching a frame.',
+      'The outgoing page leans away and drops back while the incoming page slides in over it as a card, casting a shadow across it.\n\nIt recedes into the edge the new page arrives at rather than sliding off, so it stays visible behind the whole way.\n\nPerspective distance does as much work as the angle here — a shallow lean through a long perspective barely registers, so both are exposed. Nothing but transforms, which is why the stylesheet can drive it with no JavaScript touching a frame.',
     engine: 'Native',
     dependencies: [],
     accent: ['#f4f2ee', '#7a7a80', '#141416'],
     duration: 700,
+    beats: { after: 'The new page slides in over the old one', swapAt: 0 },
     requires:
       'The View Transitions API — Chrome 111+, Safari 18+, Firefox 132+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
     usage: `import { RiserTransition } from '@/components/riser'
@@ -476,11 +492,12 @@ export default function RootLayout({ children }) {
     name: 'Film Burn',
     tagline: 'The page catches alight and the fire burns straight through it.',
     description:
-      "A ragged front spreads from the ignition point, its edge chewed up by a displacement map so the boundary moves the way fire does. The outgoing page is masked away inside the front and the incoming page is masked to show only inside a slightly smaller one, which leaves a burning annulus between them — the fire is its own colour rather than a tint of whichever pages happen to be on screen. One continuous burn, no char and no covered beat, because the browser holds a snapshot of the page you are leaving while the page you are arriving at is already rendered underneath it.",
+      "A ragged front spreads from the ignition point, its edge chewed up by a displacement map so the boundary moves the way fire does.\n\nThe outgoing page is masked away inside the front and the incoming page is masked to show only inside a slightly smaller one, which leaves a burning annulus between them — the fire is its own colour rather than a tint of whichever pages happen to be on screen.\n\nOne continuous burn, no char and no covered beat, because the browser holds a snapshot of the page you are leaving while the page you are arriving at is already rendered underneath it.",
     engine: 'Native',
     dependencies: [],
     accent: ['#fff4dc', '#ffb32e', '#6b1806'],
     duration: 1500,
+    beats: { after: 'The fire crosses the page', swapAt: 0 },
     requires:
       'The View Transitions API — Chrome 111+, Safari 18+, Firefox 132+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
     usage: `import { FilmBurnTransition } from '@/components/film-burn'
@@ -524,11 +541,12 @@ export default function RootLayout({ children }) {
     name: 'Zipper',
     tagline: 'A zip runs up the screen, seals the page, then falls open sideways.',
     description:
-      'The panels travel in and meet, then a slider runs up the seam from the bottom — catching twice before it runs, the way a real zip does. It closes upward and opens downward because that is the way a jacket works, so the chain is meshed below the slider and still parted above it. The route swaps behind the sealed screen. Coming back, it unzips in one smooth pull and the two halves fall outward with a tilt.',
+      'The panels travel in and meet, then a slider runs up the seam from the bottom — catching twice before it runs, the way a real zip does.\n\nIt closes upward and opens downward because that is the way a jacket works, so the chain is meshed below the slider and still parted above it. The route swaps behind the sealed screen.\n\nComing back, it unzips in one smooth pull and the two halves fall outward with a tilt.',
     engine: 'GSAP',
     dependencies: ['gsap', 'next-transition-router'],
     accent: ['#d7d2c8', '#8f887c', '#3d3d46'],
-    duration: 4840,
+    duration: 5450,
+    beats: { before: 'The panels meet and zip shut', after: 'It unzips and falls open', swapAt: 1750 },
     usage: `import { ZipperTransition } from '@/components/zipper'
 
 export default function RootLayout({ children }) {
@@ -583,11 +601,12 @@ export default function RootLayout({ children }) {
     name: 'Crayon',
     tagline: 'Three strokes draw across the screen and take the page with them.',
     description:
-      'Each stroke draws itself on while its stroke-width fattens from 200 to 700 — that is what turns three lines into a full-screen fill without a separate mask. The route swaps behind the ink, then the strokes retract off the far end and thin back down.',
+      'Each stroke draws itself on while its stroke-width fattens from 200 to 700 — that is what turns three lines into a full-screen fill without a separate mask.\n\nThe route swaps behind the ink, then the strokes retract off the far end and thin back down.',
     engine: 'GSAP',
     dependencies: ['gsap', 'next-transition-router'],
     accent: ['#ff2d87', '#aaff00', '#0066ff'],
-    duration: 1750,
+    duration: 2850,
+    beats: { before: 'Three strokes fill the screen', after: 'The strokes pull away', swapAt: 1650 },
     usage: `import { CrayonTransition } from '@/components/crayon'
 
 export default function RootLayout({ children }) {
@@ -609,9 +628,9 @@ export default function RootLayout({ children }) {
       { kind: 'range', key: 'speed', label: 'Speed', min: 0.4, max: 2.5, step: 0.05, def: 1 },
       { kind: 'range', key: 'thickness', label: 'Thickness', min: 300, max: 1100, step: 20, def: 700 },
       { kind: 'range', key: 'stagger', label: 'Stagger', min: 0, max: 0.8, step: 0.02, def: 0.3 },
-      { kind: 'color', key: 'crayon1', label: 'Stroke 1', def: '#ff2d87' },
-      { kind: 'color', key: 'crayon2', label: 'Stroke 2', def: '#aaff00' },
-      { kind: 'color', key: 'crayon3', label: 'Stroke 3', def: '#0066ff' },
+      { kind: 'color', key: 'crayon1', label: 'Stroke 1', def: '#ff2d87', cssVar: '--crayon-1' },
+      { kind: 'color', key: 'crayon2', label: 'Stroke 2', def: '#aaff00', cssVar: '--crayon-2' },
+      { kind: 'color', key: 'crayon3', label: 'Stroke 3', def: '#0066ff', cssVar: '--crayon-3' },
     ],
     notes: [
       'Recolour with --crayon-1, --crayon-2 and --crayon-3 in transitions.css.',
