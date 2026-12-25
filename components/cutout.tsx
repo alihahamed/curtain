@@ -8,8 +8,8 @@ import './transitions.css'
  *
  * The page is cut down to a shape, turning as it goes, and the piece is tossed
  * off the top like a card, end over end. The next page tumbles up from the
- * bottom as a different shape, lands with a wobble, and opens until there is no
- * shape left.
+ * bottom as a different shape and does the same thing backwards: unwinding as
+ * it opens, and gliding into the edges until there is no shape left.
  *
  * The cut closes and turns over a page that stays where it is, at the size it
  * was, so what is on it can be read until it is thrown.
@@ -32,14 +32,16 @@ export type CutoutOptions = {
   into: CutoutShape
   /** How big the piece is once it has been cut, as a share of the screen's shorter side. */
   size: number
-  /** Degrees the leaving piece has turned by the time it is gone. The next one turns half as far. */
+  /** Degrees the leaving piece has turned by the time it is gone. The next one unwinds as far. */
   spin: number
   /** Degrees each piece tumbles, end over end, on its way off and on. 0 keeps them flat. */
   flip: number
   /** Which way the piece is thrown. The next page comes from the opposite side. */
   drift: 'up' | 'down' | 'left' | 'right'
-  /** Seconds the whole thing takes. */
+  /** Seconds the page takes to be cut and thrown. */
   duration: number
+  /** Seconds the next page takes to arrive and open. It starts while the last piece is still leaving. */
+  reveal: number
   /** Divides the duration. Above 1 is faster. */
   speed: number
   /** The colour behind the pieces. "custom" applies no preset, leaving --cutout-ground to you. */
@@ -53,7 +55,8 @@ const DEFAULTS: CutoutOptions = {
   spin: 90,
   flip: 180,
   drift: 'up',
-  duration: 1.8,
+  duration: 0.65,
+  reveal: 1.45,
   speed: 1,
   palette: 'lilac',
 }
@@ -118,13 +121,29 @@ function cover(points: readonly CutoutPoint[], w: number, h: number) {
 const clamp = (n: number) => Math.min(1, Math.max(0, n))
 /** How far through a stretch of the run, 0 to 1. */
 const during = (t: number, from: number, to: number) => clamp((t - from) / (to - from))
-const STEPS = 64
+const STEPS = 80
+/** How much of the throw has gone by when the next page sets off, so the two pass each other. */
+const PASS = 0.8
+
+/**
+ * Opening: a soft start, a swell, and a glide into the edges. Two parabolas
+ * that meet at the same height and the same speed. The cut slows into its size,
+ * and this is what makes the opening its other half rather than its opposite.
+ */
+const swell = (p: number) => (p < 0.45 ? (p * p) / 0.45 : 1 - (1 - p) ** 2 / 0.55)
+/**
+ * The run ends part way down the glide, with the screen just covered. Waiting
+ * for it to stop would be a third of a second of nothing, and nothing can be
+ * clicked until the transition is over.
+ */
+const GLIDE = 0.8
+const OVER = 1.1
 
 export const CutoutTransition = createViewTransition<CutoutOptions>({
   name: 'cutout',
   defaults: DEFAULTS,
   defs: null,
-  duration: (o) => o.duration / o.speed,
+  duration: (o) => (o.duration * PASS + o.reveal) / o.speed,
 
   prepare: (o) => {
     const root = document.documentElement
@@ -141,7 +160,7 @@ export const CutoutTransition = createViewTransition<CutoutOptions>({
 
     const cut = (o.size * short) / 2
     const outFull = cover(leaving.points, w, h)
-    const inFull = cover(coming.points, w, h)
+    const inFull = cover(coming.points, w, h) * OVER
     const [dx, dy] = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[o.drift]
     // Off the screen from the middle, whatever the shape and whichever way up it is.
     const away = (points: readonly CutoutPoint[]) => (dx ? w : h) / 2 + cut * Math.max(...points.map(([x, y]) => Math.hypot(x, y))) + 8
@@ -160,25 +179,29 @@ export const CutoutTransition = createViewTransition<CutoutOptions>({
 
     const old: Keyframe[] = []
     const next: Keyframe[] = []
+    const whole = o.duration * PASS + o.reveal
     for (let i = 0; i <= STEPS; i++) {
-      const t = i / STEPS
+      const offset = i / STEPS
+      // Each page runs on a clock of its own, 0 to 1.
+      const t = (offset * whole) / o.duration
+      const u = Math.max(0, (offset * whole - o.duration * PASS) / o.reveal)
+
       // The cut closes fast and eases into its size while the turn gathers, so
       // it is still spinning up when it is thrown.
-      const close = during(t, 0, 0.32)
-      const thrown = during(t, 0.145, 0.36)
+      const close = during(t, 0, 0.89)
+      const thrown = during(t, 0.4, 1)
       old.push({
-        offset: t,
-        ...frame(leaving.points, outFull + (cut - outFull) * (1 - (1 - close) ** 2.4), o.spin * during(t, 0, 0.36) ** 2, away(leaving.points) * thrown ** 3, o.flip * thrown ** 1.7),
+        offset,
+        ...frame(leaving.points, outFull + (cut - outFull) * (1 - (1 - close) ** 2.4), o.spin * clamp(t) ** 2, away(leaving.points) * thrown ** 3, o.flip * thrown ** 1.7),
       })
-      // Up from the far side slowing all the way, then open, gently at first.
-      const rise = 1 - (1 - during(t, 0.29, 0.5)) ** 3
-      // Past upright by a tenth and back, twice: a thing that has just landed.
-      const land = during(t, 0.29, 0.74)
-      const steady = 1 - (1 - land) ** 3 * Math.cos(land * Math.PI * 2.2)
-      const open = during(t, 0.42, 1) ** 1.9
+
+      // The same, the other way about: up and slowing, already unwinding, and
+      // the turn runs out as the page does.
+      const rise = 1 - (1 - during(u, 0, 0.31)) ** 3
+      const unwound = (1 - u) ** 2
       next.push({
-        offset: t,
-        ...frame(coming.points, cut + (inFull - cut) * open, (-o.spin / 2) * (1 - steady), -away(coming.points) * (1 - rise), -o.flip * (1 - rise)),
+        offset,
+        ...frame(coming.points, cut + (inFull - cut) * swell(during(u, 0.2, 1) * GLIDE), -o.spin * unwound, -away(coming.points) * (1 - rise), -o.flip * (1 - rise)),
       })
     }
     const timing = { duration: seconds * 1000, fill: 'both', easing: 'linear' } as const

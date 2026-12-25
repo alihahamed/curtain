@@ -132,7 +132,7 @@ The page a transition plays over is half of how the transition looks. On an empt
 Five picked by Ali on 25 December 2026 from live sites, built one at a time, each in the lab until it is signed off. In order:
 
 - **Burst**, after [designbomb.it](https://www.designbomb.it/). A star of coloured rings flies in, hangs, and snaps shut on the page to a spark, then goes off on the next one. Theirs cuts to black first; ours shows the page through the star the whole way. Shipped.
-- **Cutout**, after [therechabite.com.au](https://therechabite.com.au/). The page itself is cut into a shape and thrown away, and the next one arrives as a different shape and opens. Theirs slides; ours tumbles end over end and lands with a wobble, and will take a shape of your own. On View Transitions. In the lab.
+- **Cutout**, after [therechabite.com.au](https://therechabite.com.au/). The page itself is cut into a shape and thrown away, and the next one arrives as a different shape and opens. Theirs slides; ours tumbles end over end, unwinds as it opens, and will take a shape of your own. On View Transitions. In the lab.
 - **Bands**, after [sweet-tape.com](https://sweet-tape.com/). Thick curved stripes sweep down over the page and off it. Crayon's sibling.
 - **Light**, after [prismscience.org](https://prismscience.org/). Soft streaks of light wash across and clear on a diagonal. The hard one; it has to be found without three.js.
 - **Folder**, after [theneue.academy](https://www.theneue.academy/). The page shrinks onto a desk and the next one slides over it as a tabbed folder.
@@ -141,6 +141,7 @@ What a site lends is the idea. The rules for taking one:
 
 - Rebuilt from scratch by watching it, never from its code. Its colours, images, typefaces and name stay behind.
 - Match the timing first, then add a twist you can see. Something about ours has to be different from what it came from, and better, and it can be said in one sentence.
+- The two halves belong to each other. If the way out settles, so does the way in; a reveal that gathers speed into the edges feels flung, however long it is.
 - Three looks that move differently, not one look in three colours.
 - Its timing is measured, not judged by eye: record the original, track what moves frame by frame, and lay our curve over theirs before calling it a match. Burst went by eye first and missed the pause that made it.
 - Covered and clear in about two seconds at the defaults, and nothing on the way that feels like waiting.
