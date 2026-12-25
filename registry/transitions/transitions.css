@@ -969,6 +969,111 @@
 .vt-bands::view-transition-old(root) { clip-path: var(--bands-old); }
 .vt-bands::view-transition-new(root) { clip-path: var(--bands-new); }
 
+/* ---------- folder ---------- */
+
+/*
+ * The cards are real elements, so a tab is set in your own type, but they only
+ * exist while a folder is open: folder.tsx sets data-folder-open between the two
+ * snapshots, which also gives the next page a name apart from the last one's.
+ * Painted from the back: desk, folders behind, the page being filed on its card,
+ * the next page on its own.
+ */
+:root { --folder-desk: #3b2f2a; --folder-last: #e6bd6e; --folder-next: #f3d793; --folder-1: #d99a4e; --folder-2: #c9714a; --folder-3: #8f4a3c; --folder-ink: #2a1d12; }
+:root[data-folder='manila']     { --folder-desk: #3b2f2a; --folder-last: #e6bd6e; --folder-next: #f3d793; --folder-1: #d99a4e; --folder-2: #c9714a; --folder-3: #8f4a3c; --folder-ink: #2a1d12; }
+:root[data-folder='stationery'] { --folder-desk: #f0dfe0; --folder-last: #ffb3c7; --folder-next: #ffd84d; --folder-1: #7ccfb4; --folder-2: #8fb4ff; --folder-3: #ff7a59; --folder-ink: #25151b; }
+:root[data-folder='blueprint']  { --folder-desk: #0f2350; --folder-last: #7fb0ff; --folder-next: #cfe1ff; --folder-1: #4d86f0; --folder-2: #2b5fc9; --folder-3: #1f479c; --folder-ink: #0a1a3d; }
+:root[data-folder='graphite']   { --folder-desk: #1b1b1b; --folder-last: #b5b5b5; --folder-next: #e9e9e9; --folder-1: #8a8a8a; --folder-2: #636363; --folder-3: #454545; --folder-ink: #111111; }
+
+.folder-pieces { display: none; }
+.vt-folder[data-folder-open] .folder-pieces { display: block; }
+
+.folder-card {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: calc(100vw + 28px);
+  height: calc(100vh + 68px);
+  pointer-events: none;
+  filter: drop-shadow(0 -4px 22px rgb(0 0 0 / 0.3));
+}
+.folder-card::before {
+  content: '';
+  position: absolute;
+  inset: 40px 0 0;
+  border-radius: 0 18px 18px 18px;
+  background: var(--card);
+}
+.folder-tab {
+  position: absolute;
+  isolation: isolate;
+  top: 0;
+  left: var(--at, 0);
+  display: flex;
+  align-items: center;
+  min-width: clamp(104px, 20vw, 250px);
+  max-width: 60vw;
+  height: 41px;
+  border-radius: 12px 12px 0 0;
+  padding: 4px 6px 0 20px;
+  background: var(--card);
+  color: var(--folder-ink);
+  font-size: 19px;
+  line-height: 1.3;
+}
+.folder-tab b {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+/* Tilted the other way, the high corner is the right one, and the tab goes with it. */
+.folder-leftward .folder-tab { left: auto; right: 32px; }
+.folder-leftward::before { border-radius: 18px; }
+/* The slanted end of the tab. */
+.folder-tab::after {
+  content: '';
+  position: absolute;
+  inset: 0 -14px 0 auto;
+  width: 40px;
+  border-radius: 0 12px 0 0;
+  background: inherit;
+  transform: skewX(18deg);
+  transform-origin: 0 100%;
+  z-index: -1;
+}
+
+.folder-next     { --card: var(--folder-next); view-transition-name: folder-next; }
+.folder-last     { --card: var(--folder-last); --at: 34vw; view-transition-name: folder-last; }
+.folder-behind-1 { --card: var(--folder-1); --at: 64vw; view-transition-name: folder-behind-1; }
+.folder-behind-2 { --card: var(--folder-2); --at: 8vw; view-transition-name: folder-behind-2; }
+.folder-behind-3 { --card: var(--folder-3); --at: 44vw; view-transition-name: folder-behind-3; }
+
+.vt-folder[data-folder-open] { view-transition-name: folder-page; }
+.vt-folder::view-transition { background: var(--folder-desk); }
+.vt-folder::view-transition-group(*) {
+  animation: none;
+  transform-origin: 0 0;
+}
+.vt-folder::view-transition-old(root),
+.vt-folder::view-transition-new(folder-page),
+.vt-folder::view-transition-new(folder-next),
+.vt-folder::view-transition-new(folder-last),
+.vt-folder::view-transition-new(folder-behind-1),
+.vt-folder::view-transition-new(folder-behind-2),
+.vt-folder::view-transition-new(folder-behind-3) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.vt-folder::view-transition-old(root),
+.vt-folder::view-transition-new(folder-page) { overflow: clip; }
+.vt-folder::view-transition-group(folder-behind-3) { z-index: 1; }
+.vt-folder::view-transition-group(folder-behind-2) { z-index: 2; }
+.vt-folder::view-transition-group(folder-behind-1) { z-index: 3; }
+.vt-folder::view-transition-group(folder-last)     { z-index: 4; }
+.vt-folder::view-transition-group(root)            { z-index: 5; }
+.vt-folder::view-transition-group(folder-next)     { z-index: 6; }
+.vt-folder::view-transition-group(folder-page)     { z-index: 7; }
+
 /* ---------- light ---------- */
 
 :root {

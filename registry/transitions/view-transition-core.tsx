@@ -22,6 +22,12 @@ export type ViewTransitionConfig<O> = {
   /** Runs once per navigation, before the snapshot is taken. `nav` says where from and where to. */
   prepare?: (options: O, nav: { from: string; to: string }) => void
   /**
+   * Runs between the two snapshots, with nothing on screen able to change. For
+   * what only the second one should have: a name that is not the old page's, or
+   * a piece of `defs` that belongs to the transition and never to the page.
+   */
+  swap?: (options: O) => void
+  /**
    * Drives one frame. progress runs 0 to 1. Omit it when the stylesheet does
    * the animating — the core still holds the snapshot open for the duration.
    */
@@ -102,6 +108,7 @@ export function createViewTransition<O extends object>(config: ViewTransitionCon
         root.style.setProperty('--vt-duration', `${seconds}s`)
 
         const transition = document.startViewTransition(() => {
+          config.swap?.(o)
           router.push(href)
         })
 

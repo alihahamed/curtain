@@ -9,6 +9,7 @@ import type { Light } from '@/lib/demo-shader'
 type Layout = 'centre' | 'frame' | 'split'
 /** Which layout and light each transition is shown on, and the two headlines. Neighbours in the gallery share neither. */
 const demos: Record<string, { layout: Layout; light: Light; evening: string; morning: string }> = {
+  folder: { layout: 'frame', light: 'violet', evening: 'Everything in its place', morning: 'Easy to find again' },
   light: { layout: 'centre', light: 'copper', evening: 'Good light for bad weather', morning: 'Mornings need less of it' },
   bands: { layout: 'centre', light: 'teal', evening: 'Evenings, lit properly', morning: 'Mornings, left alone' },
   cutout: { layout: 'split', light: 'amber', evening: 'One lamp per corner', morning: 'Some corners can wait' },

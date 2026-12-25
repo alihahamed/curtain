@@ -61,6 +61,69 @@ export type TransitionMeta = {
 
 export const transitions: TransitionMeta[] = [
   {
+    slug: 'folder',
+    name: 'Folder',
+    tagline: 'The page is filed away under its own name, and the next one lands in front.',
+    description:
+      'The page turns out to be the top sheet of a folder. It shrinks into a row of them with its name on the tab, and the next page is tossed up from below as another folder, tilted, straightening as it lands in front.\n\nThe last page is never thrown away. It stands in the row with its name showing until the next one covers it.\n\nBoth pages and every folder are on screen at once, so nothing waits for anything else: the next page sets off while the last one is still shrinking.',
+    engine: 'Native',
+    dependencies: [],
+    accent: ['#3b2f2a', '#e6bd6e', '#f3d793'],
+    duration: 1280,
+    beats: { after: 'The page is filed, and the next one lands in front', swapAt: 0 },
+    requires:
+      'The View Transitions API — Chrome 111+, Safari 18+, Firefox 132+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
+    usage: `import { FolderTransition } from '@/components/folder'
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <FolderTransition>{children}</FolderTransition>
+      </body>
+    </html>
+  )
+}`,
+    swatches: [
+      { name: 'manila', from: '#3b2f2a', to: '#f3d793' },
+      { name: 'stationery', from: '#f0dfe0', to: '#ffd84d' },
+      { name: 'blueprint', from: '#0f2350', to: '#7fb0ff' },
+      { name: 'graphite', from: '#1b1b1b', to: '#e9e9e9' },
+    ],
+    props: [
+      { name: 'children', type: 'ReactNode', def: '—', description: 'Your app. Wrap the contents of <body>. (Required)' },
+      { name: 'label', type: '(path: string) => string', def: 'the last part of the path', description: 'What a page’s tab says. /our-work becomes “Our work”, and the front page is “Home”. Has to be passed from a client component.' },
+      { name: 'tilt', type: 'number', def: '14', description: 'Degrees the next page is tilted as it comes up. Below 0 leans it the other way.' },
+      { name: 'size', type: 'number', def: '0.8', description: 'How small the page gets when it is filed, as a share of the screen.' },
+      { name: 'files', type: 'number', def: '2', description: 'Folders already standing behind it, 0 to 3.' },
+      { name: 'duration', type: 'number', def: '0.6', description: 'Seconds the page takes to be filed.' },
+      { name: 'reveal', type: 'number', def: '0.95', description: 'Seconds the next page takes to come up and settle. It sets off while the last one is still shrinking.' },
+      { name: 'speed', type: 'number', def: '1', description: 'Multiplies the whole run. Above 1 is faster.' },
+      { name: 'palette', type: '"manila" | "stationery" | "blueprint" | "graphite" | "custom"', def: '"manila"', description: 'The desk and the card. "custom" applies no preset, leaving --folder-desk, --folder-last, --folder-next, --folder-1 to 3 and --folder-ink to you.' },
+    ],
+    controls: [
+      { kind: 'select', key: 'palette', label: 'Palette', options: ['manila', 'stationery', 'blueprint', 'graphite'], def: 'manila' },
+      { kind: 'range', key: 'tilt', label: 'Tilt', min: -30, max: 30, step: 1, def: 14 },
+      { kind: 'range', key: 'size', label: 'Size', min: 0.6, max: 0.92, step: 0.01, def: 0.8 },
+      { kind: 'range', key: 'files', label: 'Files', min: 0, max: 3, step: 1, def: 2 },
+      { kind: 'range', key: 'duration', label: 'Duration', min: 0.3, max: 1.4, step: 0.05, def: 0.6 },
+      { kind: 'range', key: 'reveal', label: 'Reveal', min: 0.4, max: 2, step: 0.05, def: 0.95 },
+      { kind: 'range', key: 'speed', label: 'Speed', min: 0.4, max: 2.5, step: 0.05, def: 1 },
+    ],
+    looks: [
+      { name: 'Neat', values: { tilt: 0, files: 3, size: 0.74 } },
+      { name: 'Tossed', values: { palette: 'stationery', tilt: -26, reveal: 1.3 } },
+      { name: 'Quick', values: { palette: 'graphite', tilt: 6, files: 0, size: 0.9, duration: 0.4, reveal: 0.65 } },
+    ],
+    notes: [
+      'A tab is a real element, so its name is set in your own typeface.',
+      'It plays on links only. router.push() still changes the page, with no animation.',
+      'Browser back and forward are not animated — history navigation snaps.',
+    ],
+    inspiredBy: { name: 'Neue Academy', url: 'https://www.theneue.academy/' },
+    ready: false,
+  },
+  {
     slug: 'light',
     name: 'Light',
     tagline: 'A soft edge takes the page into the dark, and brings the next one out of it.',
