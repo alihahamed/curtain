@@ -315,6 +315,15 @@ export function TransitionDocs({
             </Fold>
           )}
         </div>
+        {t.inspiredBy && (
+          <p className="mt-10 text-[14px] text-foreground/55">
+            Inspired by the transition on{' '}
+            <a href={t.inspiredBy.url} target="_blank" rel="noreferrer" className="footer-link text-foreground/85">
+              {t.inspiredBy.name}
+            </a>
+            , rebuilt from scratch.
+          </p>
+        )}
       </Section>
     </div>
   )

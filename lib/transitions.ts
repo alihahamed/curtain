@@ -53,11 +53,81 @@ export type TransitionMeta = {
   scrub?: { key: string; label: string }[]
   /** Shown as a notice on the detail page when a transition needs something. */
   requires?: string
+  /** The site whose transition this one started from. Rebuilt from scratch, and credited. */
+  inspiredBy?: { name: string; url: string }
   /** false while a transition is still being built. */
   ready: boolean
 }
 
 export const transitions: TransitionMeta[] = [
+  {
+    slug: 'burst',
+    name: 'Burst',
+    tagline: 'A star closes on the page, then goes off on the next one.',
+    description:
+      'The page is seen through a star that closes on it, ring inside ring, until all that is left is a spark. The route swaps behind it. The spark draws itself in for a moment, then goes off, and the next page is what is behind it.\n\nEvery ring is the whole screen with a star cut out of it, painted smallest hole first, so there are no seams between the bands to line up. The radius grows by multiplying rather than adding, which is what makes it read as one steady zoom rather than a shape that crawls and then vanishes.',
+    engine: 'GSAP',
+    dependencies: ['gsap', 'next-transition-router'],
+    accent: ['#ffb400', '#ff3d81', '#6a4cff'],
+    duration: 1760,
+    beats: { before: 'The star closes to a spark', after: 'The spark goes off', swapAt: 800 },
+    usage: `import { BurstTransition } from '@/components/burst'
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <BurstTransition>{children}</BurstTransition>
+      </body>
+    </html>
+  )
+}`,
+    swatches: [
+      { name: 'fiesta', from: '#ffb400', to: '#ff3d81' },
+      { name: 'sherbet', from: '#ff9ec4', to: '#8be0c8' },
+      { name: 'lagoon', from: '#5ee0c1', to: '#0b4f6c' },
+      { name: 'mono', from: '#ffffff', to: '#3a3a3a' },
+    ],
+    props: [
+      { name: 'children', type: 'ReactNode', def: '—', description: 'Your app. Wrap the contents of <body>. (Required)' },
+      { name: 'points', type: 'number', def: '9', description: 'How many points the star has. 4 at the least.' },
+      { name: 'depth', type: 'number', def: '0.45', description: 'How deep the notches between the points cut, 0 to 0.8. 0 is nearly a circle.' },
+      { name: 'wild', type: 'number', def: '0', description: 'How uneven the points are, 0 to 1. 0 is a drawn star, 1 is a comic-book bang, drawn fresh every time.' },
+      { name: 'spin', type: 'number', def: '50', description: 'Degrees the star turns while it closes, and again while it opens.' },
+      { name: 'twist', type: 'number', def: '0', description: 'Degrees each ring is turned from the one inside it.' },
+      { name: 'spread', type: 'number', def: '0.3', description: 'How far apart the rings travel, 0 to 0.6. Bigger is thicker bands of colour.' },
+      { name: 'from', type: '"center" | "click"', def: '"center"', description: 'Where the star closes to: the middle of the screen, or wherever was clicked.' },
+      { name: 'duration', type: 'number', def: '0.8', description: 'Seconds the star takes to close, and to open.' },
+      { name: 'hold', type: 'number', def: '0.16', description: 'Seconds the spark sits before it goes off. The route swaps during this beat.' },
+      { name: 'speed', type: 'number', def: '1', description: 'Multiplies the whole timeline. Above 1 is faster.' },
+      { name: 'palette', type: '"fiesta" | "sherbet" | "lagoon" | "mono" | "custom"', def: '"fiesta"', description: 'Ring and ground colours. "custom" applies no preset, leaving --burst-ring-1 to 4 and --burst-ground to you.' },
+    ],
+    controls: [
+      { kind: 'select', key: 'palette', label: 'Palette', options: ['fiesta', 'sherbet', 'lagoon', 'mono'], def: 'fiesta' },
+      { kind: 'range', key: 'points', label: 'Points', min: 4, max: 24, step: 1, def: 9 },
+      { kind: 'range', key: 'depth', label: 'Depth', min: 0, max: 0.8, step: 0.05, def: 0.45 },
+      { kind: 'range', key: 'wild', label: 'Wild', min: 0, max: 1, step: 0.05, def: 0 },
+      { kind: 'range', key: 'spin', label: 'Spin', min: -180, max: 180, step: 10, def: 50 },
+      { kind: 'range', key: 'twist', label: 'Twist', min: -30, max: 30, step: 1, def: 0 },
+      { kind: 'range', key: 'spread', label: 'Spread', min: 0, max: 0.6, step: 0.05, def: 0.3 },
+      { kind: 'select', key: 'from', label: 'Closes to', options: ['center', 'click'], def: 'center' },
+      { kind: 'range', key: 'duration', label: 'Duration', min: 0.3, max: 1.8, step: 0.05, def: 0.8 },
+      { kind: 'range', key: 'hold', label: 'Hold', min: 0, max: 0.6, step: 0.02, def: 0.16 },
+      { kind: 'range', key: 'speed', label: 'Speed', min: 0.4, max: 2.5, step: 0.05, def: 1 },
+    ],
+    looks: [
+      { name: 'Bang', values: { points: 14, depth: 0.55, wild: 0.8, spin: 10, duration: 0.6 } },
+      { name: 'Kaleidoscope', values: { palette: 'lagoon', points: 6, depth: 0.35, spin: 90, twist: 12, spread: 0.5, duration: 1.1 } },
+      { name: 'Four points', values: { palette: 'mono', points: 4, depth: 0.7, spin: 90, spread: 0.2 } },
+    ],
+    notes: [
+      'You see the page the whole way down. Nothing goes dark first: the star closes over the page itself, and opens on the next one.',
+      'It can close to wherever was clicked. Set from to "click" and the star ends on the link, then goes off from the same place.',
+      'Browser back and forward are not animated — history navigation snaps.',
+    ],
+    inspiredBy: { name: 'Design Bomb', url: 'https://www.designbomb.it/' },
+    ready: false,
+  },
   {
     slug: 'origin',
     name: 'Origin',

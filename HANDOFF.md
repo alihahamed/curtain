@@ -29,7 +29,9 @@ Each transition is a drop-in provider wrapped around `{children}` in
 listed at `/transitions`: crayon, zipper, film-burn, riser, concertina,
 dither, slate, spaces, tear, origin.
 
-**Lab only (1)** — `push` (choreography, View Transitions, parallax 0.28,
+**Lab only (2)** — `burst` (GSAP, SVG; the first of the five in `design.md`,
+"Next transitions", waiting on Ali's sign-off at `/transitions/burst`) and
+`push` (choreography, View Transitions, parallax 0.28,
 420ms, `power3`). Built and verified, `ready: false`, not in the registry.
 Ali never signed off; it is at `/lab/push`.
 
