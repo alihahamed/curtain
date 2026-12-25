@@ -123,7 +123,7 @@ The page a transition plays over is half of how the transition looks. It also ha
 - The site is a lamp shop called Halden, which does not exist. The first page is evening and black, the second morning and paper, so there is no missing the moment one becomes the other.
 - Drawn posters were tried twice and dropped: first loud, then quiet but elaborate. Each was good alone, and in the gallery they were heavy to draw and somebody else's site. Do not go back to them.
 - The light is from openshaders.com, where the site's own fields come from. Six colours on purpose, so the gallery is not all red.
-- It moves, under four rules. A still arrives with the page, and the moving one starts from that same instant. It holds still while a transition plays. It runs only on screen, and gives its WebGL context back when it leaves, since a browser allows about sixteen and a phone fewer. With reduced motion it stays a still.
+- It moves, under four rules. A still arrives with the page, and the moving one starts from that same instant. It keeps moving through a transition, and the next page picks it up where the last one had it. It runs only on screen, and gives its WebGL context back when it leaves, since a browser allows about sixteen and a phone fewer. With reduced motion it stays a still.
 - Sizes grow with the frame and stop at the sizes the site itself uses. A page that only scales looks zoomed in on a big screen.
 - Two places stay clear for the stage: the top left, for its title, and the middle of the foot, for its island.
 - After changing a number in `lib/demo-shader.ts`, take the stills in `public/demo` again, or the light will jump as it starts.
