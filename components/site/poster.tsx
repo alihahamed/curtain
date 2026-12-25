@@ -78,6 +78,13 @@ export function Word({ text, x, y, size, only }: { text: string; x: number; y: n
   })
 }
 
+/** One letter on its own, turned about the middle of its foot. For titles that things happen to. */
+export function Letter({ c, x, y, size, turn = 0, fill = 'currentColor' }: { c: string; x: number; y: number; size: number; turn?: number; fill?: string }) {
+  const k = size / 1000
+  const mid = (letters[c][0] * k) / 2
+  return <path fill={fill} d={letters[c][1]} transform={`translate(${(x + mid).toFixed(1)} ${y}) rotate(${turn}) translate(${(-mid).toFixed(1)} 0) scale(${k})`} />
+}
+
 /** Small print, set in lines so it breaks where the poster wants it to. */
 export function Small({ lines, x, y, size = 20 }: { lines: string[]; x: number; y: number; size?: number }) {
   return (

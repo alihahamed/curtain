@@ -1,77 +1,118 @@
-import { Poster, Small, Word } from '@/components/site/poster'
+import type { ReactNode } from 'react'
+import { Letter, Poster, Small, measure } from '@/components/site/poster'
 
-const HEART = 'M0 92 C-30 58 -104 18 -104 -36 C-104 -76 -74 -96 -48 -96 C-24 -96 -8 -82 0 -62 C8 -82 24 -96 48 -96 C74 -96 104 -76 104 -36 C104 18 30 58 0 92Z'
-const KEYHOLE = 'M-28 18 A62 62 0 1 1 28 18 L50 100 H-50Z'
-const TICKET = 'M-130 -78 H130 V-28 A28 28 0 0 0 130 28 V78 H-130 V28 A28 28 0 0 0 -130 -28Z'
+const BG = '#0d5a45'
+const INK = '#fff3d2'
+
+const HEART = 'M0 100 C-34 62 -118 18 -118 -42 C-118 -88 -84 -110 -54 -110 C-28 -110 -10 -94 0 -72 C10 -94 28 -110 54 -110 C84 -110 118 -88 118 -42 C118 18 34 62 0 100Z'
 const FLOWER =
   Array.from({ length: 90 }, (_, i) => {
-    const a = (i / 90) * 2 * Math.PI
-    const r = 80 + 24 * Math.cos(5 * a)
+    const a = (i / 90) * 2 * Math.PI - Math.PI / 2
+    const r = 80 + 24 * Math.cos(5 * (a + Math.PI / 2))
     return `${i ? 'L' : 'M'}${(r * Math.cos(a)).toFixed(0)} ${(r * Math.sin(a)).toFixed(0)}`
   }).join('') + 'Z'
 
-/** One lost thing, on a hook. The string is as long as it needs to be to hang the thing level with the others. */
-function Hung({ d, x, y, k, turn, fill, drop }: { d: string; x: number; y: number; k: number; turn: number; fill: string; drop: number }) {
+/** Something on a hook, swinging a little. Drawn hanging from 0,0, and turned about it. */
+function Hook({ x, y, drop, swing, children }: { x: number; y: number; drop: number; swing: number; children: ReactNode }) {
   return (
-    <>
-      <path d={`M${x - 11} -8 v10 a11 11 0 1 0 22 0`} fill="none" stroke="#fff3d2" strokeWidth={6} strokeLinecap="round" />
-      <path d={`M${x} 14 V${y - drop}`} stroke="#fff3d2" strokeWidth={5} />
-      <path d={d} fill={fill} transform={`translate(${x} ${y}) rotate(${turn}) scale(${k})`} />
-    </>
-  )
-}
-
-/** The rail in the cloakroom, running off the page. Three things on it, evenly spaced, and one ticket. */
-function Rail({ x, y, k, gap }: { x: number; y: number; k: number; gap: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) scale(${k})`}>
-      <path d={`M-${gap * 0.42} -8 H4000`} stroke="#fff3d2" strokeWidth={12} strokeLinecap="round" />
-      <Hung d={FLOWER} x={0} y={168} k={1.06} turn={-18} drop={84} fill="#ff9ec4" />
-      <circle cx={0} cy={168} r={29} fill="#ffb400" />
-      <Hung d={HEART} x={gap} y={172} k={1.02} turn={0} drop={60} fill="#ff4a1c" />
-      <g transform={`translate(${gap} 178) rotate(-7)`}>
-        <path d={TICKET} fill="#ffb400" transform="scale(0.76 0.5)" />
-        <text textAnchor="middle" y={7} fontSize={21} fill="#0d5a45">
-          slightly used
-        </text>
-      </g>
-      <Hung d={KEYHOLE} x={gap * 2} y={166} k={1} turn={0} drop={98} fill="#7fc4ff" />
+    <g transform={`translate(${x} ${y}) rotate(${swing})`}>
+      <path d="M0 -20 a13 13 0 1 1 13 13 q-13 4 -13 18" fill="none" stroke={INK} strokeWidth={7} strokeLinecap="round" />
+      <path d={`M0 8 V${drop}`} stroke={INK} strokeWidth={5} />
+      <g transform={`translate(0 ${drop})`}>{children}</g>
     </g>
   )
 }
 
+/** A letter hung by its top. */
+const Hung = ({ c, size }: { c: string; size: number }) => <Letter c={c} x={-measure(c, size) / 2} y={size * 0.67} size={size} />
+
+/** The ticket on the only thing here that is not a letter. */
+function Ticket() {
+  return (
+    <g transform="translate(62 96) rotate(11)">
+      <path d="M-4 -40 C-20 -62 -40 -72 -60 -80" fill="none" stroke={INK} strokeWidth={4} />
+      <path d="M-20 -26 L0 -40 H168 V40 H0 L-20 26Z" fill="#ffb400" />
+      <circle cx={-3} cy={0} r={7} fill={BG} />
+      <text x={18} y={8} fontSize={24} fill={BG}>
+        slightly used
+      </text>
+    </g>
+  )
+}
+
+/** "Lost", hung up letter by letter, with a heart handed in for the o. */
+function Lost({ at, y, size, k = 1 }: { at: [number, number, number, number]; y: number; size: number; k?: number }) {
+  return (
+    <>
+      <path d={`M-2000 ${y} H4000`} stroke={INK} strokeWidth={13} />
+      <Hook x={at[0]} y={y} drop={30} swing={4}>
+        <Hung c="L" size={size} />
+      </Hook>
+      <Hook x={at[1]} y={y} drop={54} swing={-3}>
+        <g transform={`translate(0 ${size * 0.33}) scale(${(size / 330) * k})`}>
+          <path d={HEART} fill="#ff4a1c" />
+          <Ticket />
+        </g>
+      </Hook>
+      <Hook x={at[2]} y={y} drop={20} swing={5}>
+        <g transform={`translate(0 ${-size * 0.13})`}>
+          <Hung c="s" size={size} />
+        </g>
+      </Hook>
+      <Hook x={at[3]} y={y} drop={42} swing={-7}>
+        <Hung c="t" size={size} />
+      </Hook>
+    </>
+  )
+}
+
+/** "property", on the floor under the rail, with a flower dropped where its o was. */
+function Property({ x, y, size }: { x: number; y: number; size: number }) {
+  const o = x + measure('pr', size)
+  const r = size * 0.25
+  return [...'property'].map((c, i) => {
+    if (i === 2)
+      return (
+        <g key={i} transform={`translate(${o + size * 0.215} ${y - r * 0.98}) rotate(12) scale(${r / 100})`}>
+          <path d={FLOWER} fill="#ff9ec4" />
+          <circle r={27} fill="#ffb400" />
+        </g>
+      )
+    // Room for the petals, which stick out further than an o does.
+    const shift = i < 2 ? -size * 0.04 : size * 0.07
+    return <Letter key={i} c={c} x={x + measure('property'.slice(0, i), size) + shift} y={y} size={size} />
+  })
+}
+
 const about = ['A cloakroom, a bad winter, and', 'everything anyone ever left behind.', '3 to 28 May, main stage']
 
-/** Cutout's first page: the shapes it is about to be cut into, waiting to be claimed. */
+/** Cutout's first page: a title with pieces missing, and other shapes in their place. */
 export function LostProperty({ href }: { href: string }) {
   return (
     <Poster
       href={href}
       title="Lost Property"
-      bg="#0d5a45"
-      ink="#fff3d2"
+      bg={BG}
+      ink={INK}
       wide={
         <>
-          <Word text="Lost" x={46} y={376} size={380} />
-          <Rail x={890} y={124} k={1} gap={330} />
-          <Word text="property" x={46} y={742} size={540} />
-          <Small lines={about} x={272} y={796} />
+          <Lost at={[300, 610, 1010, 1330]} y={116} size={370} />
+          <Property x={70} y={762} size={518} />
+          <Small lines={about} x={290} y={806} />
         </>
       }
       mid={
         <>
-          <Word text="Lost" x={42} y={376} size={380} />
-          <Rail x={760} y={126} k={0.92} gap={278} />
-          <Word text="property" x={42} y={748} size={440} />
-          <Small lines={about} x={232} y={800} />
+          <Lost at={[190, 450, 760, 1040]} y={116} size={360} />
+          <Property x={56} y={752} size={432} />
+          <Small lines={about} x={236} y={804} />
         </>
       }
       tall={
         <>
-          <Word text="Lost" x={40} y={400} size={420} />
-          <Rail x={160} y={500} k={0.98} gap={296} />
-          <Word text="property" x={40} y={1010} size={268} />
-          <Small lines={about} x={46} y={1110} size={28} />
+          <Lost at={[140, 340, 580, 780]} y={250} size={330} k={0.8} />
+          <Property x={46} y={860} size={264} />
+          <Small lines={about} x={46} y={1010} size={28} />
         </>
       }
     />

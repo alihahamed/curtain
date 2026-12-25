@@ -1,34 +1,42 @@
-import { Poster, Small, Word } from '@/components/site/poster'
+import { Letter, Poster, Small, measure } from '@/components/site/poster'
 
 const INK = '#14213d'
-const RED = '#e5383b'
 
 /** Blown inside out. The middle of the canopy is at 0,0, with the stick below it. */
 function Umbrella({ x, y, k = 1, turn = 0 }: { x: number; y: number; k?: number; turn?: number }) {
   return (
     <g transform={`translate(${x} ${y}) rotate(${turn}) scale(${k})`} fill="none" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M0 -10 V196 a34 34 0 0 1 -68 0 v-10" stroke={INK} strokeWidth={17} />
-      <path d="M0 0 C-96 -4 -196 -72 -224 -168 Q-176 -140 -134 -186 Q-72 -144 0 -196 Q72 -144 134 -186 Q176 -140 224 -168 C196 -72 96 -4 0 0Z" fill={RED} />
+      <path d="M0 -10 V196 a34 34 0 0 1 -68 0 v-14" stroke="#fff" strokeWidth={19} />
+      <path d="M0 0 C-96 -4 -196 -72 -224 -168 Q-176 -140 -134 -186 Q-72 -144 0 -196 Q72 -144 134 -186 Q176 -140 224 -168 C196 -72 96 -4 0 0Z" fill="#e5383b" />
       <path d="M0 0 C-54 -20 -112 -96 -134 -186 Q-72 -144 0 -196Z M0 0 C54 -20 112 -96 134 -186 Q176 -140 224 -168 C196 -72 96 -4 0 0Z" fill="#c02430" />
-      {/* The ribs, sticking out past the cloth where it tore loose. */}
       <path d="M0 -196 v-22 M-134 -186 l-7 -20 M134 -186 l7 -20 M-224 -168 l-14 -14 M224 -168 l14 -14" stroke={INK} strokeWidth={9} />
     </g>
   )
 }
 
-/** Rain in ranks, every other one set back. */
-function Rain({ x, y, k = 1, columns, rows }: { x: number; y: number; k?: number; columns: number; rows: number }) {
-  const d = Array.from({ length: columns * rows }, (_, i) => {
-    const row = Math.floor(i / columns)
-    return `M${(i % columns) * 78 + (row % 2) * 39} ${row * 82}l-20 52`
+/** Rain driven across the whole page. It stays off one patch, left to right and top to bottom, where the small print is. */
+function Rain({ width, height, dry: [l, r, t, b] }: { width: number; height: number; dry: [number, number, number, number] }) {
+  const d = Array.from({ length: 34 }, (_, i) => {
+    const x = ((i * 397) % (width + 300)) - 150
+    const y = ((i * 211) % (height + 200)) - 100
+    if (x + 150 > l && x < r && y > t && y - 56 < b) return ''
+    return `M${x} ${y}l${90 + (i % 3) * 30} ${-(34 + (i % 3) * 11)}`
   }).join('')
-  return <path d={d} transform={`translate(${x} ${y}) scale(${k})`} fill="none" stroke="#fff" strokeWidth={13} strokeLinecap="round" />
+  return <path d={d} fill="none" stroke="#fff" strokeOpacity={0.75} strokeWidth={6} strokeLinecap="round" />
 }
 
-const about = ['A pier, a brass band,', 'and a forecast nobody', 'would listen to.']
-const when = '8 to 31 August, main stage'
+/**
+ * A word in a wind that is stronger the further along it gets: every letter is
+ * lifted, leant and carried a little more than the one before.
+ */
+function Gust({ text, x, y, size, drift, lift, lean, power = 2.2 }: { text: string; x: number; y: number; size: number; drift: number; lift: number; lean: number; power?: number }) {
+  return [...text].map((c, i) => {
+    const t = (i / (text.length - 1)) ** power
+    return <Letter key={i} c={c} x={x + measure(text.slice(0, i), size) + drift * t} y={y - lift * t} size={size} turn={lean * t} />
+  })
+}
 
-/** Bands' first page: the weather, a moment before it changes. */
+/** Bands' first page: the weather, taking the title with it. */
 export function BadWeather({ href }: { href: string }) {
   return (
     <Poster
@@ -38,29 +46,29 @@ export function BadWeather({ href }: { href: string }) {
       ink={INK}
       wide={
         <>
-          <Word text="Bad" x={46} y={376} size={380} />
-          <Rain x={650} y={136} columns={5} rows={3} />
-          <Umbrella x={1340} y={272} k={0.74} turn={22} />
-          <Word text="weather" x={46} y={752} size={500} />
-          <Small lines={[...about, '', '8 to 31 August']} x={1500} y={560} />
+          <Rain width={1800} height={900} dry={[1380, 1800, 600, 820]} />
+          <Gust text="Bad" x={46} y={372} size={390} drift={26} lift={14} lean={7} power={1.6} />
+          <Gust text="weather" x={46} y={770} size={450} drift={290} lift={214} lean={24} />
+          <Umbrella x={1622} y={268} k={0.56} turn={24} />
+          <Small lines={['A pier, a brass band,', 'and a forecast nobody', 'would listen to.', '', '8 to 31 August']} x={1420} y={646} />
         </>
       }
       mid={
         <>
-          <Word text="Bad" x={42} y={376} size={380} />
-          <Rain x={610} y={146} k={0.92} columns={4} rows={3} />
-          <Umbrella x={1140} y={276} k={0.74} turn={22} />
-          <Word text="weather" x={42} y={752} size={470} />
-          <Small lines={[about.join(' '), when]} x={46} y={806} />
+          <Rain width={1440} height={900} dry={[640, 940, 130, 310]} />
+          <Gust text="Bad" x={42} y={366} size={380} drift={26} lift={14} lean={7} power={1.6} />
+          <Gust text="weather" x={42} y={770} size={390} drift={170} lift={230} lean={24} />
+          <Umbrella x={1262} y={274} k={0.55} turn={24} />
+          <Small lines={['A pier, a brass band,', 'and a forecast nobody', 'would listen to.', '', '8 to 31 August']} x={660} y={170} />
         </>
       }
       tall={
         <>
-          <Word text="Bad" x={40} y={400} size={420} />
-          <Rain x={76} y={500} k={0.92} columns={5} rows={3} />
-          <Umbrella x={676} y={640} k={0.78} turn={20} />
-          <Word text="weather" x={40} y={1050} size={290} />
-          <Small lines={[about.join(' ').slice(0, 43), about.join(' ').slice(44), when]} x={46} y={1110} size={28} />
+          <Rain width={900} height={1250} dry={[0, 700, 1040, 1140]} />
+          <Gust text="Bad" x={40} y={420} size={420} drift={30} lift={16} lean={8} power={1.6} />
+          <Gust text="weather" x={36} y={960} size={262} drift={70} lift={220} lean={26} />
+          <Umbrella x={756} y={470} k={0.62} turn={20} />
+          <Small lines={['A pier, a brass band, and a forecast', 'nobody would listen to. 8 to 31 August.']} x={44} y={1080} size={28} />
         </>
       }
     />

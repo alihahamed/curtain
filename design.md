@@ -122,7 +122,8 @@ The page a transition plays over is half of how the transition looks. On an empt
 - The demo site is a theatre that does not exist, called Curtain like the library, and each page is the poster for one of its shows. One site, one menu, and every page free to look like nothing else, the way real posters do.
 - A show is written for its transition: The Long Fuse has a lit fuse, and Burst goes off; Quiet Please is what follows. The titles, the stories and the drawings are ours. Another site can teach us to fill the screen; it does not lend us its cans.
 - Filled to the edges, one huge thing, two or three flat colours. The two pages of a pair share no colour, so the change is never in doubt, and neither background is a colour the transition uses.
-- Few things, each with room around it. Nothing lies over the title by accident: a drawing either stays clear of the letters or plainly plays with them, like a cat asleep on a word.
+- The drawing does something to the title. A cat sleeps on it, a fuse runs through it, the wind takes the end off it, an egg slides down it, a fish has most of it. A title on the left with an object on the right is a template, however good the object; if the drawing could be lifted out and the title would not notice, start again.
+- Few things, each with room around it. One idea to a poster.
 - Drawn in code, from flat shapes. The title is outlines, not a font, so letters can pass in front of the drawing and behind it, and nothing loads in the middle of a transition.
 - Three drawings to a poster: 2 to 1, which is a desktop browser once its own bars are off, 16 to 10, and tall. Each fills the width. The last 120 units at the foot stay clear, since the stage's island sits there. Check it at 450px too, which is a card on the home page.
 - The rules above about type and case are for our own site. A poster can break them, except that it is still never set in capitals.
