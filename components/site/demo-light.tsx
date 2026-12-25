@@ -1,6 +1,7 @@
 'use client'
 
 import { useLayoutEffect, useRef } from 'react'
+import { pageScrolling } from '@/components/site/auto-advance'
 import { createRig, looks, type Light, type Rig } from '@/lib/demo-shader'
 
 /**
@@ -46,6 +47,11 @@ export function DemoLight({ light, dark }: { light: Light; dark: boolean }) {
     }
     const start = () => {
       if (!rig || built !== light) {
+        // Building it takes a few frames' worth of work. The still covers until the scroll is over.
+        if (pageScrolling()) {
+          wait = window.setTimeout(start, 200)
+          return
+        }
         rig = createRig(light)
         built = light
         seconds = looks[light].at

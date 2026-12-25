@@ -4,6 +4,9 @@ import { useSearchParams } from 'next/navigation'
 import { useTransitionState } from 'next-transition-router'
 import { useEffect } from 'react'
 
+/** Whether the page holding this frame is being scrolled. Lenis keeps the class on it. */
+export const pageScrolling = () => window.parent.document.documentElement.classList.contains('lenis-scrolling')
+
 /**
  * Inside a preview frame opened with ?loop, the pages take turns on their own
  * so a card can show the transition without a click. It clicks the shell's
@@ -22,12 +25,13 @@ export function AutoAdvance({ href, delay = 2000 }: { href: string; delay?: numb
     const root = document.documentElement
     if (flagged) root.classList.add('loop')
     if (!root.classList.contains('loop') || stage !== 'none') return
-    // While the frame is paused (its card is off screen) or the tab is hidden, keep
+    // While the frame is paused (its card is off screen), the tab is hidden or the page is
+    // being scrolled (turning a page is the heavy moment, and it shows as a hitch), keep
     // checking back rather than turning the page, so it resumes as soon as it is seen.
     let t = 0
     const tick = () => {
-      if (document.visibilityState !== 'visible' || root.hasAttribute('data-paused')) {
-        t = window.setTimeout(tick, 400)
+      if (document.visibilityState !== 'visible' || root.hasAttribute('data-paused') || pageScrolling()) {
+        t = window.setTimeout(tick, 200 + Math.random() * 600)
         return
       }
       document.querySelector<HTMLAnchorElement>(`a[href="${href}"]`)?.click()
