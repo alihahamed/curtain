@@ -115,6 +115,17 @@ Before a UI change lands, walk this once: nested corners are concentric, icons s
 - Nothing under the pointer moves. The snippet above the controls grows as props are added, and the panel scrolls by the same amount in the same frame. Buttons that come and go keep their space.
 - The title sits on its own panel, since the demo page behind it brings its own colours.
 
+## Demo pages
+
+The page a transition plays over is half of how the transition looks. On an empty page there is nothing to see being cut.
+
+- The demo site is a theatre that does not exist, called Curtain like the library, and each page is the poster for one of its shows. One site, one menu, and every page free to look like nothing else, the way real posters do.
+- A show is written for its transition: The Long Fuse has a lit fuse, and Burst goes off. The titles, the stories and the drawings are ours. Another site can teach us to fill the screen; it does not lend us its cans.
+- Filled to the edges, one huge thing, two or three flat colours. The two pages of a pair share no colour, so the change is never in doubt, and neither background is a colour the transition uses.
+- Drawn in code, from flat shapes. The title is outlines, not a font, so letters can pass in front of the drawing and behind it, and nothing loads in the middle of a transition.
+- Three drawings to a poster: 2 to 1, which is a desktop browser once its own bars are off, 16 to 10, and tall. Each fills the width. The last 120 units at the foot stay clear, since the stage's island sits there. Check it at 450px too, which is a card on the home page.
+- The rules above about type and case are for our own site. A poster can break them, except that it is still never set in capitals.
+
 ## Next transitions
 
 Five picked by Ali on 25 December 2026 from live sites, built one at a time, each in the lab until it is signed off. In order:

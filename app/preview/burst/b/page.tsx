@@ -1,9 +1,5 @@
-import { PreviewShell } from '@/components/site/preview-shell'
+import { NobodyHome } from '@/components/site/posters/nobody-home'
 
 export default function B() {
-  return (
-    <PreviewShell step="two" href="/preview/burst" accent="#ffb400" bg="#2a1f5c" fg="#f5efff" layout="centre" sub="Same star, other side.">
-      And off it goes.
-    </PreviewShell>
-  )
+  return <NobodyHome href="/preview/burst" />
 }
