@@ -19,7 +19,7 @@ type Neighbour = { slug: string; name: string }
  * island at the bottom: replay, the props panel, the install command, the two
  * neighbours and the docs. Opening the docs splits the screen and the
  * transition keeps playing beside them. The docs and the props panel turn the
- * same values: change one and the frame reloads with it and plays once. Arrow
+ * same values: change one and the running page takes it and plays once. Arrow
  * keys move between transitions, R replays, D opens the docs.
  */
 export function TransitionStage({
@@ -36,36 +36,60 @@ export function TransitionStage({
   const { values, setValues, reset, query } = useCustomize(controls)
   const [showDocs, setShowDocs] = useState(false)
   const [showProps, setShowProps] = useState(false)
-  const [reloads, setReloads] = useState(0)
-  // What the frame is playing. It trails the controls, so a drag is one reload and not fifty.
-  const [playing, setPlaying] = useState(query)
-  const src = playing ? `/preview/${slug}?${playing}` : `/preview/${slug}`
+  // What the frame was last told. It trails the controls: a drag is one play, not fifty.
+  const [applied, setApplied] = useState('')
+  // A new number is a new frame. Only needed for the few options read once at mount.
+  const [load, setLoad] = useState({ n: 0, query: '' })
+  const [covered, setCovered] = useState(false)
+  const src = load.query ? `/preview/${slug}?${load.query}` : `/preview/${slug}`
 
   /** Click the shell's own link, the only honest way to start a real navigation. */
   const replay = useCallback(() => {
     const doc = frame.current?.contentDocument
     const link = doc?.querySelector<HTMLAnchorElement>('a[href^="/preview/"]')
     if (link) link.click()
-    else setReloads((n) => n + 1)
-  }, [])
+    else setLoad((l) => ({ n: l.n + 1, query: applied }))
+  }, [applied])
 
   const playNext = useRef(false)
-  const { playback, reset: rest } = usePlayback(frame, () => {
+  const playback = usePlayback(frame, () => {
     if (!playNext.current) return
     playNext.current = false
+    setCovered(false)
     // A beat for the page to be seen, and for tear to build its scene while idle.
-    window.setTimeout(replay, 400)
+    window.setTimeout(replay, 450)
   })
 
+  const mountOnly = controls.flatMap((c) => (c.kind === 'select' && c.fresh ? [values[c.key]] : [])).join()
+  const mounted = useRef(mountOnly)
+
+  // Hand a change to the running page and play it. Never mid-run: whatever is
+  // playing finishes first, then the latest values go in, so nothing is cut off.
   useEffect(() => {
-    if (query === playing) return
-    const settle = window.setTimeout(() => {
-      playNext.current = true
-      rest()
-      setPlaying(query)
-    }, 300)
-    return () => window.clearTimeout(settle)
-  }, [query, playing, rest])
+    if (query === applied || !playback.ready || playback.state !== 'idle') return
+    let timer = 0
+    const settle = () => {
+      if (document.querySelector('input[type=range]:active')) {
+        timer = window.setTimeout(settle, 80)
+        return
+      }
+      setApplied(query)
+      if (mounted.current !== mountOnly) {
+        mounted.current = mountOnly
+        setCovered(true)
+        window.setTimeout(() => {
+          playNext.current = true
+          setLoad((l) => ({ n: l.n + 1, query }))
+        }, 200)
+        return
+      }
+      frame.current?.contentWindow?.postMessage({ curtainOptions: query }, location.origin)
+      // Long enough for the frame to have rendered with them.
+      window.setTimeout(replay, 100)
+    }
+    timer = window.setTimeout(settle, 220)
+    return () => window.clearTimeout(timer)
+  }, [query, applied, playback.ready, playback.state, mountOnly, replay])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -101,7 +125,7 @@ export function TransitionStage({
             onChange={setValues}
             onReset={reset}
             timeline={
-              <Timeline beats={t.beats} duration={t.duration} tuned={playing !== ''} playback={playback} onPlay={replay} />
+              <Timeline beats={t.beats} duration={t.duration} tuned={applied !== ''} playback={playback} onPlay={replay} />
             }
           />
         </div>
@@ -109,11 +133,11 @@ export function TransitionStage({
 
       <div className="relative min-w-0 flex-1">
         <iframe
-          key={`${src}#${reloads}`}
+          key={load.n}
           ref={frame}
           src={src}
           title={`${name} playing`}
-          className="absolute inset-0 size-full border-0 bg-background"
+          className={`absolute inset-0 size-full border-0 bg-background transition-opacity duration-200 ${covered ? 'opacity-0' : ''}`}
         />
 
         {/* The name sits over the stage until the docs take it. On its own panel, because

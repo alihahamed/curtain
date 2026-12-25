@@ -15,7 +15,8 @@ export type PropDoc = {
  * specific.
  */
 export type Control =
-  | { kind: 'select'; key: string; label: string; options: string[]; def: string }
+  /** `fresh` when the transition reads it once, as it mounts, so a change needs a new frame. */
+  | { kind: 'select'; key: string; label: string; options: string[]; def: string; fresh?: true }
   | { kind: 'range'; key: string; label: string; min: number; max: number; step: number; def: number }
   /** Not a prop: it sets a CSS variable in transitions.css. */
   | { kind: 'color'; key: string; label: string; def: string; cssVar: string }
@@ -143,7 +144,7 @@ export default function RootLayout({ children }) {
     ],
     controls: [
       { kind: 'select', key: 'paper', label: 'Paper', options: ['chalk', 'kraft', 'newsprint', 'ink', 'page'], def: 'chalk' },
-      { kind: 'select', key: 'quality', label: 'Quality', options: ['auto', 'high', 'low'], def: 'auto' },
+      { kind: 'select', key: 'quality', label: 'Quality', options: ['auto', 'high', 'low'], def: 'auto', fresh: true },
       { kind: 'range', key: 'cols', label: 'Particles across', min: 12, max: 48, step: 2, def: 32 },
       { kind: 'range', key: 'stiffness', label: 'Stiffness', min: 0.2, max: 1, step: 0.05, def: 0.8 },
       { kind: 'range', key: 'gravity', label: 'Gravity', min: 0.8, max: 6, step: 0.2, def: 2.4 },

@@ -27,7 +27,15 @@ export function PreviewProbe() {
     report()
     const watch = new MutationObserver(report)
     watch.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] })
-    return () => watch.disconnect()
+    // The holding page may start listening after this first reports, so it asks.
+    const onAsk = (e: MessageEvent) => {
+      if (e.source === window.parent && e.data?.curtainAsk) report()
+    }
+    window.addEventListener('message', onAsk)
+    return () => {
+      watch.disconnect()
+      window.removeEventListener('message', onAsk)
+    }
   }, [stage])
 
   return null

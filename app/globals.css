@@ -732,6 +732,8 @@
   opacity: 0;
   scrollbar-width: none;
   scroll-behavior: smooth;
+  /* The docs hold their own place as the snippet grows (useSteady); two hands on it would fight. */
+  overflow-anchor: none;
   transition-property: translate, opacity;
   transition-duration: 380ms;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);

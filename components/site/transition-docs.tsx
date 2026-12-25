@@ -1,7 +1,7 @@
 'use client'
 
 import { Plus } from 'lucide-react'
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode, type RefObject } from 'react'
 import { CodeBlock, CopyButton } from '@/components/site/code-block'
 import type { Values } from '@/components/site/customize'
 import { InstallCommand } from '@/components/site/install-command'
@@ -57,6 +57,36 @@ function useReading() {
     return () => seen.disconnect()
   }, [])
   return { root, reading }
+}
+
+/**
+ * The snippet grows as props are added, and it sits above the controls that
+ * add them. Scrolls by the same amount in the same frame, so whatever is under
+ * the pointer stays under it.
+ */
+function useSteady(root: RefObject<HTMLDivElement | null>, code: string) {
+  const height = useRef(0)
+  // Kept current through anything else that resizes it, opening the panel included.
+  // It reports after layout, so the effect below still sees the height from before.
+  useEffect(() => {
+    const above = root.current?.querySelector<HTMLElement>('#use')
+    if (!above) return
+    const watch = new ResizeObserver(() => {
+      height.current = above.offsetHeight
+    })
+    watch.observe(above)
+    return () => watch.disconnect()
+  }, [root])
+  useLayoutEffect(() => {
+    const above = root.current?.querySelector<HTMLElement>('#use')
+    const panel = root.current?.closest('aside')
+    if (!above || !panel) return
+    const grew = above.offsetHeight - height.current
+    // Only when the controls are what is being looked at, not the snippet itself.
+    if (height.current === 0 || !grew || above.getBoundingClientRect().bottom - grew > panel.clientHeight * 0.75) return
+    height.current = above.offsetHeight
+    panel.scrollBy({ top: grew, behavior: 'instant' })
+  }, [root, code])
 }
 
 /** A label and the few things it covers, for facts that do not need a sentence. */
@@ -115,6 +145,7 @@ export function TransitionDocs({
   const { root, reading } = useReading()
   const { code, lit, own, css } = liveUsage(t, values)
   const tuned = lit.length > 0 || css !== null
+  useSteady(root, `${code}${css}`)
   const version = [lit.length > 0 || !css ? code : '', css ? `/* transitions.css */\n${css}` : ''].filter(Boolean).join('\n\n')
 
   const set = (key: string) => (v: string | number) => onChange({ ...values, [key]: v })
@@ -147,11 +178,13 @@ export function TransitionDocs({
             </a>
           ))}
         </div>
-        {tuned && (
-          <CopyButton text={version} label="Copy your version" className="flex h-8 items-center gap-2 rounded-[8px] bg-foreground/[0.08] px-3 text-[13px] whitespace-nowrap">
-            Copy yours
-          </CopyButton>
-        )}
+        <CopyButton
+          text={version}
+          label="Copy your version"
+          className={`flex h-8 items-center gap-2 rounded-[8px] bg-foreground/[0.08] px-3 text-[13px] whitespace-nowrap ${tuned ? '' : 'invisible'}`}
+        >
+          Copy yours
+        </CopyButton>
       </nav>
 
       <Section id="add">
@@ -176,11 +209,9 @@ export function TransitionDocs({
       <Section
         id="tune"
         aside={
-          tuned && (
-            <button type="button" onClick={onReset} className="footer-link relative text-[14px] text-foreground/65 before:absolute before:-inset-2.5 before:content-['']">
-              Reset all
-            </button>
-          )
+          <button type="button" onClick={onReset} className={`footer-link relative text-[14px] leading-none text-foreground/65 before:absolute before:-inset-2.5 before:content-[''] ${tuned ? '' : 'invisible'}`}>
+            Reset all
+          </button>
         }
       >
         <ul className="-my-5">

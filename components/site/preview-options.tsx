@@ -5,8 +5,17 @@ import { useEffect, useState } from 'react'
 
 const NUMERIC = /^-?\d+(\.\d+)?$/
 
+const parse = (params: URLSearchParams): Record<string, string | number> =>
+  Object.fromEntries(
+    [...params.entries()]
+      .filter(([k]) => k !== 'loop') // the tiles' auto-advance flag, not an option
+      .map(([k, v]) => [k, NUMERIC.test(v) ? Number(v) : v]),
+  )
+
 /**
- * Options for a preview frame, read from the query string.
+ * Options for a preview frame. They start from the query string, and the page
+ * holding the frame can send new ones while it runs, which is how the stage
+ * turns a knob without reloading what you are looking at.
  *
  * Held in state rather than read straight off the URL: the links between the
  * two preview routes carry no query, so reading directly would reset every
@@ -15,20 +24,16 @@ const NUMERIC = /^-?\d+(\.\d+)?$/
  */
 export function usePreviewOptions(): Record<string, string | number> {
   const params = useSearchParams()
-  const parse = () =>
-    Object.fromEntries(
-      [...params.entries()]
-        .filter(([k]) => k !== 'loop') // the tiles' auto-advance flag, not an option
-        .map(([k, v]) => [k, NUMERIC.test(v) ? Number(v) : v]),
-    )
-
-  const [options, setOptions] = useState(parse)
+  const [options, setOptions] = useState(() => parse(new URLSearchParams(params)))
 
   useEffect(() => {
-    const next = parse()
-    if (Object.keys(next).length) setOptions(next)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [params])
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin !== location.origin || e.source !== window.parent) return
+      if (typeof e.data?.curtainOptions === 'string') setOptions(parse(new URLSearchParams(e.data.curtainOptions)))
+    }
+    window.addEventListener('message', onMessage)
+    return () => window.removeEventListener('message', onMessage)
+  }, [])
 
   return options
 }

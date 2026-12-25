@@ -136,16 +136,17 @@ export function PropRow({
           {type && <span className="font-sans text-[13px] font-medium text-foreground/45">{type}</span>}
         </h3>
         <div className="flex items-center gap-4">
-          {changed && (
+          {/* Always there, so its coming and going moves nothing. */}
+          {control && (
             <button
               type="button"
               onClick={() => onChange(control.def)}
-              className="footer-link relative text-[13px] text-foreground/55 before:absolute before:-inset-x-2 before:-inset-y-2.5 before:content-['']"
+              className={`footer-link relative text-[13px] text-foreground/55 before:absolute before:-inset-x-2 before:-inset-y-2.5 before:content-[''] ${changed ? '' : 'invisible'}`}
             >
               put it back
             </button>
           )}
-          {control?.kind === 'range' && <output className="font-heading text-[22px] leading-none tabular-nums text-foreground">{value}</output>}
+          {control?.kind === 'range' && <output className="min-w-[3.2ch] text-right font-heading text-[22px] leading-none tabular-nums text-foreground">{value}</output>}
           {control?.kind === 'color' && (
             <label className="relative flex cursor-pointer items-center gap-3 text-[15px] before:absolute before:-inset-2 before:content-['']">
               {value}

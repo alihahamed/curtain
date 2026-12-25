@@ -62,14 +62,15 @@ function tokenise(code: string, rules: Rules) {
 
 /**
  * Coloured a line at a time, so a line can be lit when the reader has changed
- * it. A lit line is keyed by its text: change it again and it lights afresh.
+ * it. A lit line is keyed by the prop, so it flashes when it arrives and then
+ * holds still while its value moves.
  */
 function Highlighted({ code, lit, own }: { code: string; lit?: number[]; own?: number[] }): ReactNode {
   const rules = /^\s*(?:npx|npm|pnpm|bunx|bun|yarn)\b/.test(code) ? BASH : TSX
   return code.split('\n').map((line, i) => {
     const on = lit?.includes(i)
     return (
-      <span key={on ? `${i}${line}` : i} className={`code-line ${on ? 'code-line-lit' : ''} ${own && !own.includes(i) ? 'code-line-theirs' : ''}`}>
+      <span key={on ? line.split('=')[0] : i} className={`code-line ${on ? 'code-line-lit' : ''} ${own && !own.includes(i) ? 'code-line-theirs' : ''}`}>
         {line
           ? tokenise(line, rules).map((t, n) => (
               <Fragment key={n}>

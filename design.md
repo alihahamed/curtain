@@ -109,7 +109,8 @@ Before a UI change lands, walk this once: nested corners are concentric, icons s
 - With the docs open on a wide screen the island centres on the stage, so it never sits on the words.
 - The sections arrive after the panel does, each one behind the last, a block every 55ms. The panel is what moves; the words only catch up.
 - The props panel is a plain list, one control per row, with no scrollbar in sight.
-- Changing a prop reloads the frame with it in the query, so what plays is what the props say.
+- Changing a prop hands it to the page already running, which plays once from where it is. The frame is never reloaded in view; the rare option a transition reads only as it mounts fades out and back. A change made mid-run waits for the run to finish.
+- Nothing under the pointer moves. The snippet above the controls grows as props are added, and the panel scrolls by the same amount in the same frame. Buttons that come and go keep their space.
 - The title sits on its own panel, since the demo page behind it brings its own colours.
 
 ## Footer
