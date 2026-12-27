@@ -180,7 +180,7 @@ export default function RootLayout({ children }) {
       'Browser back and forward are not animated — history navigation snaps.',
     ],
     inspiredBy: { name: 'The Line', url: 'https://thelinestudio.com/' },
-    ready: false,
+    ready: true,
   },
   {
     slug: 'swing',
@@ -235,7 +235,7 @@ export default function RootLayout({ children }) {
       'Browser back and forward are not animated — history navigation snaps.',
     ],
     inspiredBy: { name: 'Exo Ape', url: 'https://www.exoape.com/' },
-    ready: false,
+    ready: true,
   },
   {
     slug: 'steps',
@@ -292,7 +292,7 @@ export default function RootLayout({ children }) {
       'Browser back and forward are not animated — history navigation snaps.',
     ],
     inspiredBy: { name: 'OHO Design', url: 'https://ohodesign.ch/' },
-    ready: false,
+    ready: true,
   },
   {
     slug: 'folder',
