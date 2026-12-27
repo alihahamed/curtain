@@ -277,6 +277,75 @@
         }
       ],
       "docs": "Wrap your layout with the transition. This is the only step:\n\n  // app/layout.tsx\n  import { LightTransition } from \"@/components/light\"\n\n  export default function RootLayout({ children }) {\n    return (\n      <html lang=\"en\">\n        <body>\n          <LightTransition>{children}</LightTransition>\n        </body>\n      </html>\n    )\n  }\n\nYour existing <Link>s and <a>s are intercepted automatically. Links to other\nsites and modified clicks are left alone.\n\nA shadow swings across the page and leaves it in the dark, with two streams of\nlight low on the screen. The route swaps while they drift. They sink out of\nsight, and the next page comes up from where they went.\n\nThe edge: angle is which way the shadow comes across (45 degrees up from flat),\nturn how far its edge turns on the way out, and as far again on the way in (55;\nbelow 0 turns it the other way round, 0 keeps it straight), softness how blurred\nit is (0.17).\n\nThe light: streams is how bright it is (1; 0 leaves only the dark), grain how\ngrainy (0.35), glow how much of it is on the edge as the next page comes in (0).\nduration is seconds to cross the page (0.55), hold the beat in the dark (0.15),\nreveal seconds to bring in the next one (1.3).\n\nColour: palette=\"dusk\" (default), \"ember\", \"aurora\" or \"dawn\". For anything else\npass palette=\"custom\" and set --light-ground, --light-cool, --light-deep and\n--light-pale yourself in components/transitions.css.\n\nIt is one small fragment shader and no 3D library. Where there is no WebGL the\npage simply changes. Browser back/forward is not animated.\n\nInspired by the transition on prismscience.org."
+    },
+    {
+      "name": "steps",
+      "type": "registry:component",
+      "title": "Steps",
+      "description": "The next page comes down in columns, so its edge is a staircase. Stairs, an arch, a valley or keys. No dependencies.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/transitions/steps.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/transitions/view-transition-core.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/transitions/transitions.css",
+          "type": "registry:file",
+          "target": "@components/transitions.css"
+        }
+      ],
+      "docs": "Wrap your layout with the transition. This is the only step:\n\n  // app/layout.tsx\n  import { StepsTransition } from \"@/components/steps\"\n\n  export default function RootLayout({ children }) {\n    return (\n      <html lang=\"en\">\n        <body>\n          <StepsTransition>{children}</StepsTransition>\n        </body>\n      </html>\n    )\n  }\n\nYour existing <Link>s and <a>s are intercepted automatically. New tabs,\nmodified clicks, downloads, external links and same-page hashes are left alone.\n\nThe next page comes down over this one in columns, each a moment behind its\nneighbour. There is nothing between the two pages: the staircase is the edge of\nthe next one.\n\nThe edge: steps is how many columns (12, up to 40), shape the order they fall in\n(\"stairs\", \"arch\", \"valley\" or \"scatter\"), from the side it comes from (\"top\",\n\"bottom\", \"left\" or \"right\"), spread the seconds between the first column and\nthe last (0.35), which is how tall the staircase stands.\n\nThe pages: drift is how far they give way (0.1; 0 keeps them still), dim how\ndark the last one gets (0.35). duration is seconds each column takes (0.85).\n\nIt plays on links only: router.push() still changes the page, with no animation.\nNeeds the View Transitions API: Chrome 111+, Safari 18+, Firefox 132+. Older\nbrowsers navigate normally. Browser back/forward is not animated.\n\nInspired by the transition on ohodesign.ch."
+    },
+    {
+      "name": "swing",
+      "type": "registry:component",
+      "title": "Swing",
+      "description": "The next page swings up on a hinge, one end first, while both pages lean. No dependencies.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/transitions/swing.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/transitions/view-transition-core.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/transitions/transitions.css",
+          "type": "registry:file",
+          "target": "@components/transitions.css"
+        }
+      ],
+      "docs": "Wrap your layout with the transition. This is the only step:\n\n  // app/layout.tsx\n  import { SwingTransition } from \"@/components/swing\"\n\n  export default function RootLayout({ children }) {\n    return (\n      <html lang=\"en\">\n        <body>\n          <SwingTransition>{children}</SwingTransition>\n        </body>\n      </html>\n    )\n  }\n\nYour existing <Link>s and <a>s are intercepted automatically. New tabs,\nmodified clicks, downloads, external links and same-page hashes are left alone.\n\nThe next page swings up over this one on a hinge at one side: its edge lifts at\nthe free end first and comes level as it reaches the top. Both pages lean with\nit and settle square.\n\nThe swing: hinge is which side it is on (\"right\"), lead how far ahead the free\nend gets (0.14; 0 lifts the edge level), tilt how far the pages lean in degrees\n(7), zoom how much larger they are at their furthest (1.3), which is what covers\nthe corners. dim is how dark the last page gets (0.6), duration seconds in all\n(1.25).\n\nIt plays on links only: router.push() still changes the page, with no animation.\nNeeds the View Transitions API: Chrome 111+, Safari 18+, Firefox 132+. Older\nbrowsers navigate normally. Browser back/forward is not animated.\n\nInspired by the transition on exoape.com."
+    },
+    {
+      "name": "corner",
+      "type": "registry:component",
+      "title": "Corner",
+      "description": "The next page slides in whole from the corner nearer to the link, a little off square, and straightens. No dependencies.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/transitions/corner.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/transitions/view-transition-core.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/transitions/transitions.css",
+          "type": "registry:file",
+          "target": "@components/transitions.css"
+        }
+      ],
+      "docs": "Wrap your layout with the transition. This is the only step:\n\n  // app/layout.tsx\n  import { CornerTransition } from \"@/components/corner\"\n\n  export default function RootLayout({ children }) {\n    return (\n      <html lang=\"en\">\n        <body>\n          <CornerTransition>{children}</CornerTransition>\n        </body>\n      </html>\n    )\n  }\n\nYour existing <Link>s and <a>s are intercepted automatically. New tabs,\nmodified clicks, downloads, external links and same-page hashes are left alone.\n\nThe next page slides in whole from a bottom corner, a few degrees off square,\nand straightens as it lands. The one it covers is nudged out of its way.\n\nfrom=\"near\" (default) picks the corner closer to the link that was clicked;\n\"left\" and \"right\" fix it. tilt is how far off square it sets out, in degrees\n(5), nudge how far the last page is moved (0.26 of the width), dim how dark it\ngets (0.45), duration seconds in all (1.25).\n\nColour: only what shows where the last page was. palette=\"ash\" (default),\n\"paper\" or \"ink\". For anything else pass palette=\"custom\" and set\n--corner-ground yourself in components/transitions.css.\n\nIt plays on links only: router.push() still changes the page, with no animation.\nNeeds the View Transitions API: Chrome 111+, Safari 18+, Firefox 132+. Older\nbrowsers navigate normally. Browser back/forward is not animated.\n\nInspired by the transition on thelinestudio.com."
     }
   ]
 }

@@ -24,12 +24,12 @@ Each transition is a drop-in provider wrapped around `{children}` in
 
 ## Where it stands
 
-**Shipped (11)** — in `registry.json`, built to `public/r/`, `ready: true`,
+**Shipped (14)** — in `registry.json`, built to `public/r/`, `ready: true`,
 listed at `/transitions`: crayon, riser, concertina, dither, spaces, tear,
-burst, cutout, bands, folder, light.
+burst, cutout, bands, folder, light, steps, swing, corner.
 
-**Lab only (4)** — `steps`, `swing`, `corner` and `block`, waiting on Ali at
-`/transitions/<slug>`. He asked for three and liked four.
+**Lab only (1)** — `block`, rebuilt on 27 December after Ali found the first one
+weak, and waiting on him at `/transitions/block`.
 
 All five picks in `design.md`, "Next transitions", are out.
 

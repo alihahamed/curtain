@@ -83,6 +83,9 @@ Every transition gets these for free:
 | `crayon` | `gsap`, `next-transition-router` |
 | `folder` | none |
 | `light` | `gsap`, `next-transition-router` |
+| `steps` | none |
+| `swing` | none |
+| `corner` | none |
 
 ## Known limits
 

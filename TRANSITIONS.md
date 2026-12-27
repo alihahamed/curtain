@@ -17,7 +17,7 @@ the cover, uncover — so they all fit `createTransition` with no new machinery.
 
 ## Shipped
 
-Eleven, in the order they were built. `lib/transitions.ts` is the source of
+Fourteen, in the order they were built. `lib/transitions.ts` is the source of
 truth for props and defaults; this table is the shape of the library.
 
 | | family | engine | notes |
@@ -33,6 +33,9 @@ truth for props and defaults; this table is the shape of the library.
 | **Bands** | graphic | View Transitions | Curved stripes drop over the page, and the next page is the last of them. |
 | **Light** | material | GSAP, WebGL | A shadow turns across the page into the dark, and the next page comes up from where the light went down. |
 | **Folder** | object | View Transitions | The page is filed under its own name, and the next one is tossed up in front. |
+| **Steps** | graphic | View Transitions | The next page comes down in columns, and its edge is a staircase. |
+| **Swing** | choreography | View Transitions | The next page swings up on a hinge while both pages lean. |
+| **Corner** | choreography | View Transitions | The next page slides in whole from the corner nearer to the link. |
 
 Zipper, Film Burn, Slate, Origin and Push were built and later removed. They are
 in the history at `5d6eb27`, and "zipper's" below means what is there.
