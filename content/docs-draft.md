@@ -61,7 +61,7 @@ npx shadcn@latest init
 Then add a transition (with bun, pnpm, npm and yarn tabs, like the home page):
 
 ```bash
-npx shadcn@latest add https://curtain-transitions.vercel.app/r/tear.json
+npx shadcn@latest add https://curtain.hiali.dev/r/tear.json
 ```
 
 This adds the transition, the core it runs on, and

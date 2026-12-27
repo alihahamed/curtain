@@ -1,7 +1,7 @@
 /** Single source of truth for the gallery, the detail pages and the registry docs. */
 
 /** Where the site lives. Every install command, share link and the sitemap are built on it. */
-export const SITE = 'https://curtain-transitions.vercel.app'
+export const SITE = 'https://curtain.hiali.dev'
 
 /** One row of the API table. */
 export type PropDoc = {

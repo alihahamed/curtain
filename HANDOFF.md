@@ -18,7 +18,7 @@ Each transition is a drop-in provider wrapped around `{children}` in
 - The eight-transition goal is met and passed. The work since has been the
   site: hero, navbar, search, install block, preview grid, testimonial ask,
   FAQ, footer, logo, listing page, and the full-screen stage.
-- The site is live at `https://curtain-transitions.vercel.app`, and every install
+- The site is live at `https://curtain.hiali.dev`, and every install
   link, `metadataBase` and the sitemap point there. Clean-install tests use the
   dev server's `/r/` instead, so they see what is not deployed yet.
 
@@ -197,12 +197,11 @@ a3c69db Rebuild the transitions listing as a live grid
    on 27 December with `npx vercel --prod` (the login is saved and `.vercel` is
    linked), and all fifteen install links answered there. Connecting the repo in
    Vercel, Settings, Git would end the need for it.
-3. **Domain.** Ali wants `curtain.hiali.dev` as the address. It is on the Vercel
-   project but has no DNS record yet. At Porkbun, `hiali.dev` needs a CNAME named
-   `curtain` to `1176280f60e82a58.vercel-dns-017.com`. Once it answers, change
-   `SITE` in `lib/transitions.ts`, the command in `README.md` and the one in
-   `content/docs-draft.md`, then deploy. Not before: every install command is
-   built on it.
+3. **Domain.** Moved to `curtain.hiali.dev` on 27 December 2026: a CNAME at
+   Porkbun to `1176280f60e82a58.vercel-dns-017.com`. The address lives in `SITE`
+   in `lib/transitions.ts`, and in `README.md` and `content/docs-draft.md`.
+   `curtain-transitions.vercel.app` must go on answering, since it is in
+   commands people have already copied.
 
 ## How to drive it
 
