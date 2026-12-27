@@ -119,7 +119,7 @@ export default function RootLayout({ children }) {
       'Browser back and forward are not animated — history navigation snaps.',
     ],
     inspiredBy: { name: 'Kasper Laigaard', url: 'https://www.kasperlaigaardstudio.com/' },
-    ready: false,
+    ready: true,
   },
   {
     slug: 'corner',
