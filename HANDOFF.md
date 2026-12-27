@@ -193,11 +193,14 @@ a3c69db Rebuild the transitions listing as a live grid
    page: whether the shadcn MCP server installs from custom registries, and
    whether Next.js still announces the route to screen readers with each
    engine. The live `/docs` page is the older, shorter version.
-2. **Deploying.** By 27 December the live site had caught up as far as light and
-   folder. It does not follow pushes to `main`: `/r/steps.json` was still 404 there half
-   an hour after it was pushed, and Ali had deployed nothing.
-3. **Domain.** Settled for now on the Vercel address. If a domain is bought, the
-   address is written in several files: `git grep curtain-transitions.vercel.app`.
+2. **Deploying.** The live site does not follow pushes to `main`. Deployed by hand
+   on 27 December with `npx vercel --prod` (the login is saved and `.vercel` is
+   linked), and all fifteen install links answered there. Connecting the repo in
+   Vercel, Settings, Git would end the need for it.
+3. **Domain.** `curtain.hiali.dev` is on the Vercel project but has no DNS record
+   yet (`hiali.dev` is at Porkbun), so it leads nowhere. Every link in the code
+   is still `curtain-transitions.vercel.app`: `git grep` for it when the domain
+   works and Ali says to move.
 
 ## How to drive it
 
