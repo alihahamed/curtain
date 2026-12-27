@@ -195,9 +195,9 @@ a3c69db Rebuild the transitions listing as a live grid
    page: whether the shadcn MCP server installs from custom registries, and
    whether Next.js still announces the route to screen readers with each
    engine. The live `/docs` page is the older, shorter version.
-2. **Deploying.** The live site does not follow pushes to `main`: on 25 December
-   `/r/burst.json` and the four after it were still 404 there. It needs
-   deploying by hand, or the repo connecting in Vercel.
+2. **Deploying.** By 27 December the live site had caught up as far as light and
+   folder. Whether it follows pushes to `main` by itself is not confirmed: check
+   `/r/steps.json` there, which was pushed that evening.
 3. **Domain.** Settled for now on the Vercel address. If a domain is bought, the
    address is written in several files: `git grep curtain-transitions.vercel.app`.
 
