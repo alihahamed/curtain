@@ -3,6 +3,7 @@
 import { Check, Copy } from 'lucide-react'
 import { useRef, useState } from 'react'
 import { IconButton } from '@/components/site/icon-button'
+import { SITE } from '@/lib/transitions'
 
 export const managers = [
   { id: 'bun', run: 'bunx --bun' },
@@ -11,7 +12,7 @@ export const managers = [
   { id: 'yarn', run: 'yarn dlx' },
 ] as const
 
-export const install = (run: string, slug: string) => `${run} shadcn@latest add https://curtain-transitions.vercel.app/r/${slug}.json`
+export const install = (run: string, slug: string) => `${run} shadcn@latest add ${SITE}/r/${slug}.json`
 
 /**
  * A copy control that opens a small menu on hover or focus, one row per

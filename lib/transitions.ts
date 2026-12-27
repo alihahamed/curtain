@@ -1,5 +1,8 @@
 /** Single source of truth for the gallery, the detail pages and the registry docs. */
 
+/** Where the site lives. Every install command, share link and the sitemap are built on it. */
+export const SITE = 'https://curtain-transitions.vercel.app'
+
 /** One row of the API table. */
 export type PropDoc = {
   name: string
@@ -993,4 +996,4 @@ export default function RootLayout({ children }) {
 export const bySlug = (slug: string) => transitions.find((t) => t.slug === slug)
 
 export const installCommand = (slug: string) =>
-  `npx shadcn@latest add https://curtain-transitions.vercel.app/r/${slug}.json`
+  `npx shadcn@latest add ${SITE}/r/${slug}.json`

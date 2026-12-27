@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Bricolage_Grotesque, Onest } from 'next/font/google'
 import { ThemeProvider } from 'next-themes'
+import { SITE } from '@/lib/transitions'
 import './globals.css'
 
 // See design.md: Bricolage for headings, medium or semibold; Onest, medium, for everything else.
@@ -8,7 +9,7 @@ const heading = Bricolage_Grotesque({ variable: '--font-heading', subsets: ['lat
 const text = Onest({ variable: '--font-text', subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://curtain-transitions.vercel.app'),
+  metadataBase: new URL(SITE),
   title: {
     default: 'Curtain — characterful page transitions for Next.js',
     template: '%s — Curtain',

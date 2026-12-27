@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { transitions } from '@/lib/transitions'
+import { installCommand, transitions } from '@/lib/transitions'
 import { CodeBlock } from '@/components/site/code-block'
 import { Mono, Rule, RuleHeading } from '@/components/site/catalogue'
 
@@ -38,7 +38,7 @@ export default function Docs() {
           it runs on, and the shared stylesheet. Nothing else is pulled in.
         </p>
         <div className="mt-5">
-          <CodeBlock code="npx shadcn@latest add https://curtain-transitions.vercel.app/r/crayon.json" />
+          <CodeBlock code={installCommand('crayon')} />
         </div>
         <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
           Files land in <code className="font-mono text-[12px]">components/</code>, including{' '}

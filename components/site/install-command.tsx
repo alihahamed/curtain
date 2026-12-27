@@ -4,7 +4,7 @@ import { Check, Copy } from 'lucide-react'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { IconButton } from '@/components/site/icon-button'
 import { Tip } from '@/components/site/tip'
-import { transitions } from '@/lib/transitions'
+import { SITE, transitions } from '@/lib/transitions'
 
 const managers = [
   { id: 'bun', run: 'bunx --bun' },
@@ -15,7 +15,7 @@ const managers = [
 type Manager = (typeof managers)[number]['id']
 
 const KEY = 'curtain:pm'
-const HOST = 'https://curtain-transitions.vercel.app/r/'
+const HOST = `${SITE}/r/`
 const names = transitions.filter((t) => t.ready).map((t) => t.slug)
 const ROTATE_MS = 2000
 

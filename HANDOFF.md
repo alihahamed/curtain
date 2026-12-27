@@ -197,10 +197,12 @@ a3c69db Rebuild the transitions listing as a live grid
    on 27 December with `npx vercel --prod` (the login is saved and `.vercel` is
    linked), and all fifteen install links answered there. Connecting the repo in
    Vercel, Settings, Git would end the need for it.
-3. **Domain.** `curtain.hiali.dev` is on the Vercel project but has no DNS record
-   yet (`hiali.dev` is at Porkbun), so it leads nowhere. Every link in the code
-   is still `curtain-transitions.vercel.app`: `git grep` for it when the domain
-   works and Ali says to move.
+3. **Domain.** Ali wants `curtain.hiali.dev` as the address. It is on the Vercel
+   project but has no DNS record yet. At Porkbun, `hiali.dev` needs a CNAME named
+   `curtain` to `1176280f60e82a58.vercel-dns-017.com`. Once it answers, change
+   `SITE` in `lib/transitions.ts`, the command in `README.md` and the one in
+   `content/docs-draft.md`, then deploy. Not before: every install command is
+   built on it.
 
 ## How to drive it
 
