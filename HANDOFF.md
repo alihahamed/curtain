@@ -24,12 +24,10 @@ Each transition is a drop-in provider wrapped around `{children}` in
 
 ## Where it stands
 
-**Shipped (14)** — in `registry.json`, built to `public/r/`, `ready: true`,
+**Shipped (15)** — in `registry.json`, built to `public/r/`, `ready: true`,
 listed at `/transitions`: crayon, riser, concertina, dither, spaces, tear,
-burst, cutout, bands, folder, light, steps, swing, corner.
-
-**Lab only (1)** — `block`, rebuilt on 27 December after Ali found the first one
-weak, and waiting on him at `/transitions/block`.
+burst, cutout, bands, folder, light, steps, swing, corner,
+block. Nothing is waiting in the lab.
 
 All five picks in `design.md`, "Next transitions", are out.
 
@@ -196,8 +194,8 @@ a3c69db Rebuild the transitions listing as a live grid
    whether Next.js still announces the route to screen readers with each
    engine. The live `/docs` page is the older, shorter version.
 2. **Deploying.** By 27 December the live site had caught up as far as light and
-   folder. Whether it follows pushes to `main` by itself is not confirmed: check
-   `/r/steps.json` there, which was pushed that evening.
+   folder. It does not follow pushes to `main`: `/r/steps.json` was still 404 there half
+   an hour after it was pushed, and Ali had deployed nothing.
 3. **Domain.** Settled for now on the Vercel address. If a domain is bought, the
    address is written in several files: `git grep curtain-transitions.vercel.app`.
 

@@ -346,6 +346,29 @@
         }
       ],
       "docs": "Wrap your layout with the transition. This is the only step:\n\n  // app/layout.tsx\n  import { CornerTransition } from \"@/components/corner\"\n\n  export default function RootLayout({ children }) {\n    return (\n      <html lang=\"en\">\n        <body>\n          <CornerTransition>{children}</CornerTransition>\n        </body>\n      </html>\n    )\n  }\n\nYour existing <Link>s and <a>s are intercepted automatically. New tabs,\nmodified clicks, downloads, external links and same-page hashes are left alone.\n\nThe next page slides in whole from a bottom corner, a few degrees off square,\nand straightens as it lands. The one it covers is nudged out of its way.\n\nfrom=\"near\" (default) picks the corner closer to the link that was clicked;\n\"left\" and \"right\" fix it. tilt is how far off square it sets out, in degrees\n(5), nudge how far the last page is moved (0.26 of the width), dim how dark it\ngets (0.45), duration seconds in all (1.25).\n\nColour: only what shows where the last page was. palette=\"ash\" (default),\n\"paper\" or \"ink\". For anything else pass palette=\"custom\" and set\n--corner-ground yourself in components/transitions.css.\n\nIt plays on links only: router.push() still changes the page, with no animation.\nNeeds the View Transitions API: Chrome 111+, Safari 18+, Firefox 132+. Older\nbrowsers navigate normally. Browser back/forward is not animated.\n\nInspired by the transition on thelinestudio.com."
+    },
+    {
+      "name": "block",
+      "type": "registry:component",
+      "title": "Block",
+      "description": "One flat block shuts over the page and sweeps off, shoving one page ahead of it and drawing the next in behind. No dependencies.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/transitions/block.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/transitions/view-transition-core.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/transitions/transitions.css",
+          "type": "registry:file",
+          "target": "@components/transitions.css"
+        }
+      ],
+      "docs": "Wrap your layout with the transition. This is the only step:\n\n  // app/layout.tsx\n  import { BlockTransition } from \"@/components/block\"\n\n  export default function RootLayout({ children }) {\n    return (\n      <html lang=\"en\">\n        <body>\n          <BlockTransition>{children}</BlockTransition>\n        </body>\n      </html>\n    )\n  }\n\nYour existing <Link>s and <a>s are intercepted automatically. New tabs,\nmodified clicks, downloads, external links and same-page hashes are left alone.\n\nOne flat block rises out of the bottom corner, stops with a strip of the page\nstill showing, shuts, and is gone in a single sweep to the side. The page being\nleft is shoved ahead of it, and the next one is drawn in behind.\n\nThe block: from is the bottom corner it rises from (\"right\" or \"left\"), strip\nhow wide the strip is before it shuts (0.1 of the screen; 0 goes straight\nthrough), pull how far it moves the pages (0.22; 0 keeps them still). duration\nis seconds to cover the page (0.74), reveal seconds to sweep off (0.82).\n\nColour: palette=\"words\" (default) takes the colour of the text nearest the\nmiddle of the page being left, so it is black on a white page and white on a\nblack one. \"ink\" and \"paper\" fix it. For anything else pass palette=\"custom\" and\nset --block-fill yourself in components/transitions.css.\n\nIt plays on links only: router.push() still changes the page, with no animation.\nNeeds the View Transitions API: Chrome 111+, Safari 18+, Firefox 132+. Older\nbrowsers navigate normally. Browser back/forward is not animated.\n\nInspired by the transition on kasperlaigaardstudio.com."
     }
   ]
 }

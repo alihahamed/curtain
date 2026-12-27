@@ -86,6 +86,7 @@ Every transition gets these for free:
 | `steps` | none |
 | `swing` | none |
 | `corner` | none |
+| `block` | none |
 
 ## Known limits
 
