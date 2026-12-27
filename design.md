@@ -144,7 +144,7 @@ Four quiet ones, liked by Ali the same evening. He asked for minimal and unique,
 - **Steps**, after [ohodesign.ch](https://ohodesign.ch/). Columns fall one after another, so the edge is a staircase. Theirs is a white sheet that covers, waits and leaves; ours is the edge of the next page, and can be an arch, a valley or keys.
 - **Swing**, after [exoape.com](https://www.exoape.com/). The next page rises while both lean and enlarge. Their edge stays near level; ours is on a hinge, so one end goes first.
 - **Corner**, after [thelinestudio.com](https://thelinestudio.com/). A whole page slides in off square and nudges the last one aside. Ours comes from the corner nearer to the link.
-- **Block**, after [kasperlaigaardstudio.com](https://www.kasperlaigaardstudio.com/). A flat block grows from a corner, stops short and closes. Theirs slides off sideways; ours opens at the opposite corner the way it came, in the colour of the page's own words.
+- **Block**, after [kasperlaigaardstudio.com](https://www.kasperlaigaardstudio.com/). A flat block grows from a corner, stops short and closes. First built with two pauses, a colour change and an exit by the far corner, and weaker for every one of them. Now it keeps their curve and their beat; ours moves the pages, shoving one ahead and drawing the other in behind, in the colour of the page's own words. Its demo is the one pair where both pages are paper, or a dark block has nothing to stand against.
 
 Looked at and passed over by Ali: Quarter Turn (nahelmoussi.com), Ripple (14islands.com), Lines (lagolago.nl), Room (stabondar.com), Negative (weagency.com).
 

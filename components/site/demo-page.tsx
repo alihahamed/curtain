@@ -7,9 +7,9 @@ import { PreviewProbe } from '@/components/site/preview-probe'
 import type { Light } from '@/lib/demo-shader'
 
 type Layout = 'centre' | 'frame' | 'split'
-/** Which layout and light each transition is shown on, and the two headlines. Neighbours in the gallery share neither. */
-const demos: Record<string, { layout: Layout; light: Light; evening: string; morning: string }> = {
-  block: { layout: 'centre', light: 'iris', evening: 'One switch, one lamp', morning: 'Nothing else to press' },
+/** Which layout and light each transition is shown on, and the two headlines. Neighbours in the gallery share neither. `paper` keeps both pages light, for a transition that is a dark shape, and `then` gives the second its own layout so they are still told apart. */
+const demos: Record<string, { layout: Layout; light: Light; evening: string; morning: string; then?: Layout; paper?: true }> = {
+  block: { layout: 'centre', then: 'split', paper: true, light: 'iris', evening: 'One switch, one lamp', morning: 'Nothing else to press' },
   corner: { layout: 'split', light: 'amber', evening: 'For the dark corner', morning: 'For the good chair' },
   swing: { layout: 'frame', light: 'blue', evening: 'Tilts where you look', morning: 'Folds away by day' },
   steps: { layout: 'centre', light: 'copper', evening: 'Light for the stairs', morning: 'One step at a time' },
@@ -43,7 +43,10 @@ const pages = ['Lamps', 'Rooms', 'Journal']
  * The whole page is one link, so a click anywhere turns it.
  */
 export function DemoPage({ slug, second = false }: { slug: string; second?: boolean }) {
-  const { layout, light, ...titles } = demos[slug]
+  const demo = demos[slug]
+  const { light, ...titles } = demo
+  const layout = (second && demo.then) || demo.layout
+  const paper = second || !!demo.paper
   const time = second ? 'morning' : 'evening'
   const { text, button, thing, about, price } = said[time]
   const href = `/preview/${slug}${second ? '' : '/b'}`
@@ -53,15 +56,15 @@ export function DemoPage({ slug, second = false }: { slug: string; second?: bool
     return { src: `${file}.avif`, srcSet: `${file}-small.avif 512w, ${file}.avif 1600w` }
   }
   // The next page has to arrive with its picture already in it.
-  const next = image(second)
+  const next = image(second && !demo.paper)
   preload(next.src, { as: 'image', imageSrcSet: next.srcSet, imageSizes: '100vw' })
 
   const action = (words: string) => <span className="demo-button">{words}</span>
   const picture = (
     <div className="demo-light">
       {/* eslint-disable-next-line @next/next/no-img-element -- already small, and it must be decoded in the frame the page appears */}
-      <img {...image(!second)} sizes="100vw" alt="" decoding="sync" fetchPriority="high" />
-      <DemoLight light={light} dark={!second} />
+      <img {...image(!paper)} sizes="100vw" alt="" decoding="sync" fetchPriority="high" />
+      <DemoLight light={light} dark={!paper} />
     </div>
   )
   const nav = pages.map((p) => <span key={p}>{p}</span>)
@@ -128,7 +131,7 @@ export function DemoPage({ slug, second = false }: { slug: string; second?: bool
     ),
   }
 
-  const cls = `demo demo-${layout} ${second ? 'demo-paper' : ''}`
+  const cls = `demo demo-${layout} ${paper ? 'demo-paper' : ''}`
   return (
     <>
       <Link href={href} className={cls} aria-label={titles[time]}>

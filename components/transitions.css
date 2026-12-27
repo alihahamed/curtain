@@ -706,12 +706,32 @@
 
 /* ---------- block ---------- */
 
+/*
+ * The block is a real element that only exists between the two snapshots, and
+ * stands between them: the page being left, the next one, and the block on top.
+ */
+:root { --block-fill: #111111; }
+:root[data-block='words'] { --block-fill: var(--block-words, #111111); }
+:root[data-block='ink']   { --block-fill: #111111; }
+:root[data-block='paper'] { --block-fill: #f4f1ea; }
+
 .block-sheet {
-  position: absolute;
+  position: fixed;
   inset: 0;
-  background: var(--block-fill, #111111);
-  /* Nothing of it until the first run says otherwise. */
-  clip-path: inset(100% 0 0 100%);
+  display: none;
+  background: var(--block-fill);
+  pointer-events: none;
+  view-transition-name: block-sheet;
 }
-.block-ink   { --block-fill: #111111; }
-.block-paper { --block-fill: #f4f1ea; }
+.vt-block[data-block-open] .block-sheet { display: block; }
+.vt-block[data-block-open] { view-transition-name: block-page; }
+.vt-block::view-transition { background: var(--block-fill); }
+.vt-block::view-transition-group(*) { animation: none; }
+.vt-block::view-transition-group(block-page) { z-index: 1; }
+.vt-block::view-transition-group(block-sheet) { z-index: 2; }
+.vt-block::view-transition-old(root),
+.vt-block::view-transition-new(block-page),
+.vt-block::view-transition-new(block-sheet) {
+  animation: none;
+  mix-blend-mode: normal;
+}

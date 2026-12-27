@@ -1,20 +1,19 @@
 'use client'
 
-import gsap from 'gsap'
-import { createTransition } from './transition-core'
+import { createViewTransition } from './view-transition-core'
 import './transitions.css'
 
 /**
  * Block.
  *
- * One flat block grows out of the bottom corner, stops just short, and closes.
- * It opens the same way at the opposite corner: a rim of the next page, then
- * all of it. Each side of the block keeps its own time, height ahead of width,
- * which is the whole of its character.
+ * One flat block rises out of the bottom corner, stops with a strip of the page
+ * still showing, shuts, and is gone in a single sweep to the side.
  *
- * The block is the colour of the words on the page it is over, so nothing new
- * is brought to the screen: black on a white page, white on a black one. If the
- * next page is the other way round, it turns over while it is closed.
+ * It has weight: the page being left is shoved ahead of it as it grows, and the
+ * next one is drawn in behind it as it goes, at a part of its speed.
+ *
+ * The block is the colour of the words on the page being left, so nothing new
+ * is brought to the screen: black on a white page, white on a black one.
  *
  * Inspired by the transition on kasperlaigaardstudio.com.
  *
@@ -22,101 +21,111 @@ import './transitions.css'
  *   <BlockTransition>{children}</BlockTransition>
  */
 export type BlockOptions = {
-  /** The bottom corner it grows from. It leaves by the top corner opposite. */
+  /** The bottom corner it rises from. It sweeps off to the other side. */
   from: 'right' | 'left'
-  /** How much of the page is left showing when it stops short, as a share of the screen. 0 goes straight through. */
-  rim: number
-  /** Seconds the width runs behind the height. */
-  lag: number
+  /** How wide the strip is that it leaves before it shuts, as a share of the screen. 0 goes straight through. */
+  strip: number
+  /** How far the pages are moved by it, as a share of the screen. 0 keeps them still. */
+  pull: number
   /** Seconds it takes to cover the page. */
   duration: number
-  /** Seconds it takes to uncover the next one. */
+  /** Seconds the sweep takes. */
   reveal: number
   /** Divides the whole run. Above 1 is faster. */
   speed: number
-  /** "words" is the colour of the text on whichever page it is over. "custom" applies nothing, leaving --block-fill to you. */
+  /** "words" is the colour of the text on the page being left. "custom" applies nothing, leaving --block-fill to you. */
   palette: 'words' | 'ink' | 'paper' | 'custom'
 }
 
 const DEFAULTS: BlockOptions = {
   from: 'right',
-  rim: 0.08,
-  lag: 0.07,
-  duration: 0.95,
-  reveal: 0.95,
+  strip: 0.1,
+  pull: 0.22,
+  duration: 0.74,
+  reveal: 0.82,
   speed: 1,
   palette: 'words',
 }
 
-/** What is not covered on each side, 0 to 1. */
-type Sides = { top: number; right: number; bottom: number; left: number }
+const FRAMES = 80
+/** How wide it already is as it comes over the edge. */
+const START = 0.3
+/** Seconds it is shut. Long enough to land, too short to be a pause. */
+const SHUT = 0.05
 
-const draw = (block: HTMLElement, s: Sides, from: BlockOptions['from']) => {
-  const [right, left] = from === 'right' ? [s.right, s.left] : [s.left, s.right]
-  block.style.clipPath = `inset(${[s.top, right, s.bottom, left].map((n) => `${(n * 100).toFixed(3)}%`).join(' ')})`
+const clamp = (n: number) => Math.min(1, Math.max(0, n))
+
+/** A CSS cubic-bezier as a function. One curve does for every side of the block. */
+const bezier = (x1: number, y1: number, x2: number, y2: number) => (p: number) => {
+  const at = (a: number, b: number, m: number) => 3 * (1 - m) ** 2 * m * a + 3 * (1 - m) * m * m * b + m ** 3
+  let lo = 0
+  let hi = 1
+  for (let i = 0; i < 24; i++) {
+    const m = (lo + hi) / 2
+    if (at(x1, x2, m) < p) lo = m
+    else hi = m
+  }
+  return p <= 0 ? 0 : p >= 1 ? 1 : at(y1, y2, (lo + hi) / 2)
 }
+const ease = bezier(0.7, 0.05, 0.27, 1)
 
-/** Seconds it takes to turn over, on the way between a dark page and a light one. */
-const TURN = 0.16
+const pc = (n: number) => `${(n * 100).toFixed(3)}%`
 
-/** The colour of the words nearest the middle of the screen, which is not always the body's. */
-const words = () => getComputedStyle(document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2) ?? document.body).color
-
-export const BlockTransition = createTransition<BlockOptions>({
+export const BlockTransition = createViewTransition<BlockOptions>({
+  name: 'block',
   defaults: DEFAULTS,
+  defs: <div className="block-sheet" aria-hidden="true" />,
+  duration: (o) => (o.duration + SHUT + o.reveal) / o.speed,
 
-  overlay: (o) => <div className={`block-sheet block-${o.palette}`} />,
-
-  leave: ({ overlay, options: o, done }) => {
-    const block = overlay.querySelector<HTMLElement>('.block-sheet')
-    if (!block) return done()
-    if (o.palette === 'words') block.style.setProperty('--block-fill', words())
-    else block.style.removeProperty('--block-fill')
-
-    const s: Sides = { top: 1, right: 0, bottom: 0, left: 1 }
-    const tl = gsap.timeline({ onUpdate: () => draw(block, s, o.from), onComplete: done })
-    // Two thirds of it to get most of the way, the rest to think about it and close.
-    const grow = o.rim ? o.duration * 0.72 : o.duration - o.lag
-    tl.to(s, { top: o.rim, duration: grow, ease: 'expo.inOut' }, 0)
-    tl.to(s, { left: o.rim, duration: grow, ease: 'expo.inOut' }, o.lag)
-    if (o.rim) {
-      const shut = o.duration * 0.36
-      tl.to(s, { top: 0, duration: shut, ease: 'power2.in' }, o.duration - shut - o.lag)
-      tl.to(s, { left: 0, duration: shut, ease: 'power2.in' }, o.duration - shut)
+  prepare: (o) => {
+    const root = document.documentElement
+    // Each preset is a rule on this, so with "custom" the variable is left to you.
+    root.dataset.block = o.palette
+    delete root.dataset.blockOpen
+    if (o.palette === 'words') {
+      // The words nearest the middle of the screen, whose colour is not always the body's.
+      const words = document.elementFromPoint(window.innerWidth / 2, window.innerHeight / 2) ?? document.body
+      root.style.setProperty('--block-words', getComputedStyle(words).color)
     }
-    tl.timeScale(o.speed)
-    return () => tl.kill()
+  },
+  // The next page gets a name of its own, so it can wait behind the block.
+  swap: () => {
+    document.documentElement.dataset.blockOpen = ''
   },
 
-  enter: ({ overlay, options: o, done }) => {
-    const block = overlay.querySelector<HTMLElement>('.block-sheet')
-    if (!block) return done()
+  ready: (o, seconds) => {
+    const way = o.from === 'left' ? -1 : 1
+    const whole = o.duration + SHUT + o.reveal
+    // Two thirds of covering is the rise. The rest is the strip, and shutting it.
+    const rise = o.strip ? o.duration * 0.68 : o.duration
+    const shut = o.duration * 0.27
+    const inset = (top: number, right: number, left: number) => `inset(${pc(top)} ${pc(way > 0 ? right : left)} 0 ${pc(way > 0 ? left : right)})`
 
-    const s: Sides = { top: 0, right: 0, bottom: 0, left: 0 }
-    const was = block.style.getPropertyValue('--block-fill')
-    const now = o.palette === 'words' ? words() : was
-    if (now !== was) {
-      block.style.setProperty('--block-fill', now)
-      block.animate({ backgroundColor: [was, now] }, { duration: (TURN * 1000) / o.speed, easing: 'ease-in-out' })
+    const block: Keyframe[] = []
+    const last: Keyframe[] = []
+    const next: Keyframe[] = []
+    const pages: Keyframe[] = []
+    for (let i = 0; i <= FRAMES; i++) {
+      const offset = i / FRAMES
+      const time = offset * whole
+      const up = ease(clamp(time / rise))
+      const closed = o.strip ? ease(clamp((time - o.duration + shut) / shut)) : up
+      const gone = ease(clamp((time - o.duration - SHUT) / o.reveal))
+      const left = o.strip ? 1 - START - (1 - START - o.strip) * up - o.strip * closed : (1 - START) * (1 - up)
+      block.push({ offset, clipPath: inset(1 - up, gone, left) })
+
+      // Shoved up and away, and larger by as much, so no edge of it is dragged into view.
+      const shove = (o.pull / 2.5) * (up * 0.8 + closed * 0.2)
+      last.push({ offset, transform: `translate(${pc(-way * shove)}, ${pc(-shove)}) scale(${(1 + 2 * shove).toFixed(4)})` })
+      // Drawn in by the trailing side of the block, and only ever seen on the far side of it.
+      next.push({ offset, clipPath: inset(0, 0, 1 - gone) })
+      pages.push({ offset, transform: `translate(${pc(way * o.pull * (1 - gone))}, 0)` })
     }
-    const tl = gsap.timeline({
-      delay: now === was ? 0 : TURN / o.speed,
-      onUpdate: () => draw(block, s, o.from),
-      onComplete: () => {
-        block.style.clipPath = ''
-        done()
-      },
-    })
-    // The way in, backwards: the rim first, then the rest, and height ahead of width again.
-    if (o.rim) {
-      const crack = o.reveal * 0.36
-      tl.to(s, { bottom: o.rim, duration: crack, ease: 'power2.out' }, 0)
-      tl.to(s, { right: o.rim, duration: crack, ease: 'power2.out' }, o.lag)
-    }
-    const go = o.rim ? o.reveal * 0.72 : o.reveal - o.lag
-    tl.to(s, { bottom: 1, duration: go, ease: 'expo.inOut' }, o.reveal - go - o.lag)
-    tl.to(s, { right: 1, duration: go, ease: 'expo.inOut' }, o.reveal - go)
-    tl.timeScale(o.speed)
-    return () => tl.kill()
+    const root = document.documentElement
+    const timing = { duration: seconds * 1000, fill: 'both', easing: 'linear' } as const
+    root.animate(block, { ...timing, pseudoElement: '::view-transition-group(block-sheet)' })
+    root.animate(last, { ...timing, pseudoElement: '::view-transition-old(root)' })
+    root.animate(next, { ...timing, pseudoElement: '::view-transition-group(block-page)' })
+    root.animate(pages, { ...timing, pseudoElement: '::view-transition-new(block-page)' })
   },
 })
