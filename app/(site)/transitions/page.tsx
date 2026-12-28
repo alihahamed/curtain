@@ -14,7 +14,7 @@ export default function Transitions() {
       <div className="relative text-center">
         <h1 className="font-heading text-[clamp(2.5rem,1.6rem+3.6vw,4.5rem)] leading-[1.02] tracking-[-0.02em]">Pick your exit</h1>
         <p className="mx-auto mt-4 max-w-[40ch] text-foreground/65 text-pretty">
-          Every transition, playing live. Each one installs on its own and brings only what it needs.
+          Every transition, playing. Each one installs on its own and brings only what it needs.
         </p>
       </div>
       <TransitionGrid />

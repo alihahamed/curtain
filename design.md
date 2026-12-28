@@ -129,6 +129,16 @@ The page a transition plays over is half of how the transition looks. It also ha
 - After changing a number in `lib/demo-shader.ts`, take the stills in `public/demo` again, or the light will jump as it starts.
 - Judge them in the gallery, at card size, next to the others, before anywhere else.
 
+## Gallery thumbnails
+
+The lamp shop is for the stage. In the gallery fifteen of them, each with its own light, fought the site and looked like one another.
+
+- Each card is a short film of the real transition over two plain pages with one word on each, so all that differs from card to card is the transition. `scripts/record-thumbs.mjs` makes them; the words and the order are in `lib/thumbs.ts`.
+- They play the whole time they are on screen. Resting halfway until pointed at was tried, and a stopped transition looks broken.
+- The pages match the theme: dark on dark, light on light. The other way round, the cards were the brightest thing on the page.
+- No two films are the same length, so the cards never turn together. The join is at rest on the first page.
+- Film one again after changing how it looks or how long it takes.
+
 ## Next transitions
 
 Five picked by Ali on 25 December 2026 from live sites, built one at a time, each in the lab until it was signed off. All five are out. In order:

@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react'
 import { CopyMenu } from '@/components/site/copy-menu'
 import { transitions } from '@/lib/transitions'
 
@@ -15,6 +15,25 @@ import { transitions } from '@/lib/transitions'
  * concertina's window shows hairlines again.
  */
 const slugs = ['tear', 'spaces', 'folder', 'light', 'concertina', 'crayon']
+
+/** The card itself: a window with whatever is shown in it, and the name and a copy control underneath. */
+export function CardFrame({ slug, window: size, ref, children }: { slug: string; window: string; ref?: Ref<HTMLDivElement>; children: ReactNode }) {
+  const { name } = transitions.find((t) => t.slug === slug)!
+  return (
+    <div ref={ref} data-tile className="card rounded-[20px] border border-border bg-card p-2.5">
+      <div className={`relative overflow-hidden rounded-[12px] border border-border bg-background ${size}`}>
+        <Link href={`/transitions/${slug}`} aria-label={`Open ${name}`} className="absolute inset-0 z-10 rounded-[12px]" />
+        {children}
+      </div>
+      <div className="flex items-center justify-between gap-2 pt-2.5 pb-0.5 pl-1.5">
+        <Link href={`/transitions/${slug}`} className="nav-item rounded-[6px] text-[15px] text-foreground">
+          {name}
+        </Link>
+        <CopyMenu slug={slug} />
+      </div>
+    </div>
+  )
+}
 
 export function Card({ slug }: { slug: string }) {
   const t = transitions.find((x) => x.slug === slug)!
@@ -42,28 +61,19 @@ export function Card({ slug }: { slug: string }) {
   }, [])
 
   return (
-    <div ref={ref} data-tile className="card rounded-[20px] border border-border bg-card p-2.5">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[12px] border border-border bg-background lg:aspect-auto lg:h-[280px]">
-        <Link href={`/transitions/${slug}`} aria-label={`Open ${t.name}`} className="absolute inset-0 z-10 rounded-[12px]" />
-        {mounted && (
-          <iframe
-            ref={frame}
-            onLoad={() => frame.current?.contentDocument?.documentElement.toggleAttribute('data-paused', !visible.current)}
-            src={`/preview/${slug}?loop`}
-            title={`${t.name} preview`}
-            tabIndex={-1}
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 size-full bg-background"
-          />
-        )}
-      </div>
-      <div className="flex items-center justify-between gap-2 pt-2.5 pb-0.5 pl-1.5">
-        <Link href={`/transitions/${slug}`} className="nav-item rounded-[6px] text-[15px] text-foreground">
-          {t.name}
-        </Link>
-        <CopyMenu slug={slug} />
-      </div>
-    </div>
+    <CardFrame ref={ref} slug={slug} window="aspect-[4/3] lg:aspect-auto lg:h-[280px]">
+      {mounted && (
+        <iframe
+          ref={frame}
+          onLoad={() => frame.current?.contentDocument?.documentElement.toggleAttribute('data-paused', !visible.current)}
+          src={`/preview/${slug}?loop`}
+          title={`${t.name} preview`}
+          tabIndex={-1}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 size-full bg-background"
+        />
+      )}
+    </CardFrame>
   )
 }
 

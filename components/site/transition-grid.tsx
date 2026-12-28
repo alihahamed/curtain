@@ -3,10 +3,12 @@
 import { Search } from 'lucide-react'
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { Card } from '@/components/site/bento'
+import { CardFrame } from '@/components/site/bento'
+import { Thumb } from '@/components/site/thumb'
+import { thumbs } from '@/lib/thumbs'
 import { transitions } from '@/lib/transitions'
 
-const shipped = transitions.filter((t) => t.ready)
+const shipped = Object.keys(thumbs).flatMap((slug) => transitions.filter((t) => t.ready && t.slug === slug))
 const kinds = [
   { id: 'all', label: 'All' },
   { id: 'overlay', label: 'Overlay' },
@@ -26,10 +28,10 @@ function morph(update: () => void) {
 }
 
 /**
- * The catalogue: every shipped transition as a live card, four to a row with
- * every second card set lower, so the row reads as a wave. Search and the
- * engine filter float in an island at the bottom of the screen. The same cards
- * as the home page, so each one plays and pauses off screen.
+ * The catalogue: every shipped transition as a card, three to a row with the
+ * middle column set lower, in the order lib/thumbs.ts hangs them. Each plays
+ * a film of itself while it is on screen. Search and the engine filter float in
+ * an island at the bottom of the screen.
  */
 export function TransitionGrid() {
   const [query, setQuery] = useState('')
@@ -61,14 +63,16 @@ export function TransitionGrid() {
   return (
     <>
       {list.length ? (
-        <div className="relative mx-auto mt-16 grid w-full max-w-[120rem] grid-cols-1 gap-5 pb-16 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        <div className="relative mx-auto mt-16 grid w-full max-w-[112rem] grid-cols-1 gap-5 pb-16 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {list.map((t) => (
             <div
               key={t.slug}
               className="stagger-cell"
               style={{ viewTransitionName: `card-${t.slug}`, viewTransitionClass: 'catalogue-card' } as React.CSSProperties}
             >
-              <Card slug={t.slug} />
+              <CardFrame slug={t.slug} window="aspect-[8/5]">
+                <Thumb slug={t.slug} />
+              </CardFrame>
             </div>
           ))}
         </div>

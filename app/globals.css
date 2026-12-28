@@ -678,17 +678,21 @@
 .catalogue-search:focus-within {
   background-color: color-mix(in oklab, var(--foreground) 10%, transparent);
 }
-/* Every second card sits lower, so a row of four reads up, down, up, down. */
-@media (min-width: 640px) {
+/* One column sits lower: the right one of two, the middle one of three. */
+@media (min-width: 640px) and (width < 1024px) {
   .stagger-cell:nth-child(2n) {
     translate: 0 3.5rem;
   }
 }
+@media (min-width: 1024px) {
+  .stagger-cell:nth-child(3n + 2) {
+    translate: 0 3.5rem;
+  }
+}
 
-
-/* The listing field covers the top of the screen and fades out into the page. */
+/* The listing field sits behind the title and is gone before the first card. */
 .listing-field {
-  mask-image: linear-gradient(to bottom, black 55%, transparent);
+  mask-image: linear-gradient(to bottom, black 20%, transparent);
 }
 
 /* Filtering the catalogue: cards glide to their new slots, leavers sink out, arrivals rise in.
