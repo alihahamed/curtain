@@ -108,8 +108,11 @@ export function TransitionStage({
     return () => window.removeEventListener('keydown', onKey)
   }, [prev.slug, next.slug, replay, setValues, t])
 
+  // With the docs or the knobs open you are reading or tuning, and they stay put.
+  const watching = playback.state !== 'idle' && !showDocs && !showProps
+
   return (
-    <div className="fixed inset-0 flex overflow-hidden bg-background">
+    <div className={`fixed inset-0 flex overflow-hidden bg-background ${watching ? 'stage-playing' : ''}`}>
       <aside
         data-lenis-prevent
         inert={!showDocs}
@@ -147,7 +150,7 @@ export function TransitionStage({
         {/* The name sits over the stage until the docs take it. On its own panel, because
             the demo page behind it brings its own colours. */}
         <div className={`absolute top-6 left-6 transition-opacity duration-300 sm:top-8 sm:left-8 ${showDocs ? 'pointer-events-none opacity-0' : 'opacity-100'}`}>
-          <div className="rounded-[14px] border border-border bg-background/85 px-4 py-3 backdrop-blur-xl">
+          <div className="stage-panel rounded-[14px] border border-border bg-background/85 px-4 py-3 backdrop-blur-xl [--away:-10px]">
             <Link href="/transitions" className="footer-link text-sm text-foreground/60">
               All transitions
             </Link>
@@ -158,7 +161,7 @@ export function TransitionStage({
 
       {/* Controls, in an island over the stage. */}
       <div className={`stage-island pointer-events-none bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] z-40 flex justify-center px-4 ${showDocs ? 'stage-island-aside' : ''}`}>
-        <div className="pointer-events-auto relative max-w-full rounded-[16px] border border-border bg-background/95 backdrop-blur-xl">
+        <div className="stage-panel pointer-events-auto relative max-w-full rounded-[16px] border border-border bg-background/95 backdrop-blur-xl [--away:16px]">
           {/* The style, over the controls: a look, then a colour. No need to open anything. */}
           <div className="no-scrollbar flex items-center gap-3 overflow-x-auto border-b border-border p-1.5">
             <Looks t={t} values={values} onChange={setValues} className="gap-1" pill="h-9 rounded-[10px] px-3 text-[14px]" />

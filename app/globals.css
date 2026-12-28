@@ -762,6 +762,23 @@
   }
 }
 
+/* While a transition plays, the panels over it step back and leave it the whole screen.
+   They go quickly and come back slowly, a moment after the page has landed. Not while
+   someone is on them with the keyboard. */
+@media (prefers-reduced-motion: no-preference) {
+  .stage-panel {
+    transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1) 200ms, translate 520ms cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+  }
+  .stage-playing .stage-panel:not(:has(:focus-visible)) {
+    opacity: 0;
+    translate: 0 var(--away);
+    pointer-events: none;
+    transition-duration: 180ms, 240ms;
+    transition-delay: 0ms;
+    transition-timing-function: cubic-bezier(0.4, 0, 1, 1);
+  }
+}
+
 /* The island keeps to the stage while the docs are open, where there is room for it. */
 .stage-island {
   position: fixed;
