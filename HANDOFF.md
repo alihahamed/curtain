@@ -43,7 +43,7 @@ in `TRANSITIONS.md` under "Deliberately not doing".
 **The site** — `app/(site)` carries the navbar; `app/(stage)` is the bare
 full-screen transition page and has no chrome. Pages: `/` (home, the only one
 with the footer), `/transitions` (listing: ASCII shader behind the title, cards that are films (`lib/thumbs.ts`, `scripts/record-thumbs.mjs`), a
-staggered 4-up grid, a fixed filter island, view-transition filtering),
+staggered 3-up grid, a fixed filter island, view-transition filtering),
 `/transitions/<slug>` (the stage: the demo full screen, an island, a docs
 panel), `/docs` (one page, built from `content/docs-draft.md`), `/lab/<slug>`
 (harness), `/brand` (logo judging).
