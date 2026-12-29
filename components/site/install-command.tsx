@@ -1,7 +1,7 @@
 'use client'
 
 import { Check, Copy } from 'lucide-react'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { IconButton } from '@/components/site/icon-button'
 import { Tip } from '@/components/site/tip'
 import { SITE, transitions } from '@/lib/transitions'
@@ -19,6 +19,30 @@ const HOST = `${SITE}/r/`
 const names = transitions.filter((t) => t.ready).map((t) => t.slug)
 const ROTATE_MS = 2000
 
+/** The manager picked last time. Kept here too, for a browser that will not store it. */
+let picked: Manager | null = null
+const listeners = new Set<() => void>()
+const subscribe = (f: () => void) => {
+  listeners.add(f)
+  return () => listeners.delete(f)
+}
+const saved = (): Manager => {
+  if (picked) return picked
+  try {
+    const id = localStorage.getItem(KEY)
+    return managers.find((m) => m.id === id)?.id ?? 'bun'
+  } catch {
+    return 'bun'
+  }
+}
+const choose = (id: Manager) => {
+  picked = id
+  try {
+    localStorage.setItem(KEY, id)
+  } catch {}
+  listeners.forEach((f) => f())
+}
+
 /**
  * The install line for the hero. Switching managers draws the new command
  * across the line like a curtain; copying sweeps the accent through the text
@@ -26,7 +50,7 @@ const ROTATE_MS = 2000
  * Given a slug it stays on that one; without, it turns through them all.
  */
 export function InstallCommand({ slug, className = '' }: { slug?: string; className?: string }) {
-  const [pm, setPm] = useState<Manager>('bun')
+  const pm = useSyncExternalStore(subscribe, saved, () => 'bun' as const)
   const [copied, setCopied] = useState(false)
   const [sweep, setSweep] = useState(0)
   const tabs = useRef<HTMLDivElement>(null)
@@ -52,13 +76,6 @@ export function InstallCommand({ slug, className = '' }: { slug?: string; classN
     if (measure.current) setNameW(measure.current.offsetWidth)
   }, [name])
 
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(KEY)
-      if (managers.some((m) => m.id === saved)) setPm(saved as Manager)
-    } catch {}
-  }, [])
-
   // The marker follows the active tab; measured, so tabs can be their natural width.
   useLayoutEffect(() => {
     const el = tabs.current?.querySelector<HTMLElement>(`[data-pm="${pm}"]`)
@@ -69,13 +86,6 @@ export function InstallCommand({ slug, className = '' }: { slug?: string; classN
     ro.observe(el)
     return () => ro.disconnect()
   }, [pm])
-
-  const choose = (id: Manager) => {
-    setPm(id)
-    try {
-      localStorage.setItem(KEY, id)
-    } catch {}
-  }
 
   const run = managers.find((m) => m.id === pm)!.run
   const command = `${run} shadcn@latest add ${HOST}${name}.json`
