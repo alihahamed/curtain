@@ -788,6 +788,8 @@
   --popover-foreground: var(--panel-ink);
   --muted: color-mix(in oklab, var(--panel-ink) 9%, var(--panel));
   --muted-foreground: color-mix(in oklab, var(--panel-ink) 62%, var(--panel));
+  --accent: color-mix(in oklab, var(--panel-ink) 14%, var(--panel));
+  --accent-foreground: var(--panel-ink);
   color: var(--foreground);
 }
 .stage-panel[data-on='paper'] {
