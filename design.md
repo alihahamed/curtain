@@ -114,6 +114,7 @@ Before a UI change lands, walk this once: nested corners are concentric, icons s
 - Every transition offers three looks above its props, each a whole setting picked in one press. A look is named for how it feels, never for its values, and must be reachable with the controls below it.
 - Nothing under the pointer moves. The snippet above the controls grows as props are added, and the panel scrolls by the same amount in the same frame. Buttons that come and go keep their space.
 - The title sits on its own panel, since the demo page behind it brings its own colours.
+- The panels are the other of the page they lie on: white over a dark page, dark over a light one, whatever the site's theme. The same colour as the page left a hairline to find them by. They change over while they are away for a transition, and cross-fade as one piece when the docs or the knobs keep them in view.
 
 ## Demo pages
 
