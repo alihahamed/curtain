@@ -84,7 +84,13 @@ export function SiteNav({ stars }: { stars: number | null }) {
     return () => window.removeEventListener('resize', place)
   }, [target])
 
-  useEffect(() => setOpen(false), [pathname])
+  // Going somewhere closes the menu, in the same render as the page it went to.
+  const [at, setAt] = useState(pathname)
+  if (at !== pathname) {
+    setAt(pathname)
+    setOpen(false)
+  }
+
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
