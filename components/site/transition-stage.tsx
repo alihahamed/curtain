@@ -114,8 +114,9 @@ export function TransitionStage({
     return () => window.removeEventListener('keydown', onKey)
   }, [prev.slug, next.slug, replay, router, setValues, t])
 
-  // With the docs or the knobs open you are reading or tuning, and they stay put.
-  const watching = playback.state !== 'idle' && !showDocs && !showProps
+  // The knobs hang off the island, so with them open it stays put. Beside the docs it
+  // still leaves, since the stage is smaller there and it covers more of it.
+  const watching = playback.state !== 'idle' && !showProps
 
   // The panels are the other of the page. Some transitions swap the page as they
   // start, while the panels are still on their way out, so the change waits until
