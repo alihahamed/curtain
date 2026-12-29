@@ -1,8 +1,7 @@
 import Link from 'next/link'
-import { Suspense, type ReactNode } from 'react'
+import { type ReactNode } from 'react'
 import { preload } from 'react-dom'
 import { DemoLight } from '@/components/site/demo-light'
-import { AutoAdvance } from '@/components/site/auto-advance'
 import { PreviewProbe, type Ground } from '@/components/site/preview-probe'
 import type { Light } from '@/lib/demo-shader'
 
@@ -141,9 +140,6 @@ export function DemoPage({ slug, second = false }: { slug: string; second?: bool
       <Link href={href} className={cls} aria-label={titles[time]}>
         {body[layout]}
       </Link>
-      <Suspense>
-        <AutoAdvance href={href} />
-      </Suspense>
       <PreviewProbe ground={paper ? 'paper' : 'dark'} />
     </>
   )

@@ -488,11 +488,6 @@
   transition-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-/* A preview running on its own in a tile has nothing to click, so the hints go. */
-.loop .preview-hint {
-  visibility: hidden;
-}
-
 
 /* The grid is black; the field shows only through a short fade at its top, so it reads as the hero running out. */
 .field-fade {

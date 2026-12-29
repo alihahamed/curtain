@@ -6,11 +6,7 @@ import { useEffect, useState } from 'react'
 const NUMERIC = /^-?\d+(\.\d+)?$/
 
 const parse = (params: URLSearchParams): Record<string, string | number> =>
-  Object.fromEntries(
-    [...params.entries()]
-      .filter(([k]) => k !== 'loop') // the tiles' auto-advance flag, not an option
-      .map(([k, v]) => [k, NUMERIC.test(v) ? Number(v) : v]),
-  )
+  Object.fromEntries([...params.entries()].map(([k, v]) => [k, NUMERIC.test(v) ? Number(v) : v]))
 
 /**
  * Options for a preview frame. They start from the query string, and the page

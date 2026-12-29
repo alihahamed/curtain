@@ -1,7 +1,6 @@
 'use client'
 
 import { useLayoutEffect, useRef } from 'react'
-import { pageScrolling } from '@/components/site/auto-advance'
 import { createRig, looks, type Light, type Rig } from '@/lib/demo-shader'
 
 /**
@@ -28,7 +27,6 @@ export function DemoLight({ light, dark }: { light: Light; dark: boolean }) {
   useLayoutEffect(() => {
     const box = host.current
     if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const root = document.documentElement
     let frame = 0
     let wait = 0
     let last = 0
@@ -47,11 +45,6 @@ export function DemoLight({ light, dark }: { light: Light; dark: boolean }) {
     }
     const start = () => {
       if (!rig || built !== light) {
-        // Building it takes a few frames' worth of work. The still covers until the scroll is over.
-        if (pageScrolling()) {
-          wait = window.setTimeout(start, 200)
-          return
-        }
         rig = createRig(light)
         built = light
         seconds = looks[light].at
@@ -67,7 +60,7 @@ export function DemoLight({ light, dark }: { light: Light; dark: boolean }) {
       })
     }
     const sync = () => {
-      if (document.hidden || root.hasAttribute('data-paused')) {
+      if (document.hidden) {
         stop()
         if (rig) {
           rig.canvas.remove()
@@ -80,12 +73,9 @@ export function DemoLight({ light, dark }: { light: Light; dark: boolean }) {
     }
 
     sync()
-    const watch = new MutationObserver(sync)
-    watch.observe(root, { attributes: true, attributeFilter: ['data-paused'] })
     document.addEventListener('visibilitychange', sync)
     return () => {
       stop()
-      watch.disconnect()
       document.removeEventListener('visibilitychange', sync)
     }
   }, [light, dark])
