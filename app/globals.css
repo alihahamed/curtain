@@ -766,6 +766,31 @@
   }
 }
 
+/* The panels over the stage are the other of the page they lie on: white on a dark
+   page, dark on a light one. They follow the page and not the site's theme, since
+   that is what they have to be told apart from. The site's own names are pointed at
+   these, so everything inside a panel comes along. */
+.stage-panel {
+  --panel: #f4f4f3;
+  --panel-ink: #171717;
+  --panel-line: rgb(0 0 0 / 0.11);
+  --panel-raised: #ffffff;
+  --background: var(--panel);
+  --foreground: var(--panel-ink);
+  --border: var(--panel-line);
+  --popover: var(--panel-raised);
+  --popover-foreground: var(--panel-ink);
+  --muted: color-mix(in oklab, var(--panel-ink) 9%, var(--panel));
+  --muted-foreground: color-mix(in oklab, var(--panel-ink) 62%, var(--panel));
+  color: var(--foreground);
+}
+.stage-panel[data-on='paper'] {
+  --panel: #111110;
+  --panel-ink: #fafafa;
+  --panel-line: rgb(255 255 255 / 0.12);
+  --panel-raised: #1a1a19;
+}
+
 /* While a transition plays, the panels over it step back and leave it the whole screen.
    They go quickly and come back slowly, a moment after the page has landed. Not while
    someone is on them with the keyboard. */
