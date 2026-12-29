@@ -7,12 +7,13 @@ import { IconButton } from '@/components/site/icon-button'
 import { Tip } from '@/components/site/tip'
 
 const subscribe = () => () => {}
-const mounted = () => useSyncExternalStore(subscribe, () => true, () => false)
+/** False while the server's markup is still what is on screen, since the server cannot know the theme. */
+const useMounted = () => useSyncExternalStore(subscribe, () => true, () => false)
 
 /** Sun or moon, cross-faded rather than swapped (design.md, motion in the interface). */
 export function ThemeToggle({ className }: { className?: string }) {
   const { resolvedTheme, setTheme } = useTheme()
-  const ready = mounted()
+  const ready = useMounted()
   const dark = !ready || resolvedTheme === 'dark'
   return (
     <Tip content={dark ? 'Lights on' : 'Lights off'}>
