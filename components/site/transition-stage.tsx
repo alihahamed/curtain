@@ -160,7 +160,7 @@ export function TransitionStage({
         {/* The name sits over the stage until the docs take it. On its own panel, because
             the demo page behind it brings its own colours. */}
         <div className={`absolute top-6 left-6 transition-opacity duration-300 sm:top-8 sm:left-8 ${showDocs ? 'pointer-events-none opacity-0' : 'opacity-100'}`}>
-          <div data-on={ground} className="stage-panel rounded-[14px] border border-border bg-background/85 px-4 py-3 backdrop-blur-xl [--away:-10px]">
+          <div data-on={ground} className="stage-panel rounded-[14px] border border-border bg-background/95 px-4 py-3 backdrop-blur-xl [--away:-10px]">
             <Link href="/transitions" className="footer-link text-sm text-foreground/60">
               All transitions
             </Link>
