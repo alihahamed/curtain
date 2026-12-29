@@ -766,6 +766,12 @@
   }
 }
 
+/* Colours, so they can be faded. The panel turns as one thing, not a part at a time. */
+@property --panel { syntax: '<color>'; inherits: true; initial-value: #f4f4f3; }
+@property --panel-ink { syntax: '<color>'; inherits: true; initial-value: #171717; }
+@property --panel-line { syntax: '<color>'; inherits: true; initial-value: rgb(0 0 0 / 0.11); }
+@property --panel-raised { syntax: '<color>'; inherits: true; initial-value: #ffffff; }
+
 /* The panels over the stage are the other of the page they lie on: white on a dark
    page, dark on a light one. They follow the page and not the site's theme, since
    that is what they have to be told apart from. The site's own names are pointed at
@@ -796,7 +802,11 @@
    someone is on them with the keyboard. */
 @media (prefers-reduced-motion: no-preference) {
   .stage-panel {
-    transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1) 200ms, translate 520ms cubic-bezier(0.22, 1, 0.36, 1) 200ms;
+    /* The colours are done by the time the panel starts to come back. */
+    transition:
+      opacity 420ms cubic-bezier(0.22, 1, 0.36, 1) 200ms,
+      translate 520ms cubic-bezier(0.22, 1, 0.36, 1) 200ms,
+      --panel 200ms ease-out, --panel-ink 200ms ease-out, --panel-line 200ms ease-out, --panel-raised 200ms ease-out;
   }
   .stage-playing .stage-panel:not(:has(:focus-visible)) {
     opacity: 0;
