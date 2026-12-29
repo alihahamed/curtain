@@ -27,7 +27,15 @@ Each transition is a drop-in provider wrapped around `{children}` in
 **Shipped (15)** — in `registry.json`, built to `public/r/`, `ready: true`,
 listed at `/transitions`: crayon, riser, concertina, dither, spaces, tear,
 burst, cutout, bands, folder, light, steps, swing, corner,
-block. Nothing is waiting in the lab.
+block.
+
+**In the lab (1)** — bang: a comic-book explosion on a canvas, set off where the
+link was pressed. Waiting on Ali's word. Publishing it means the registry entry
+and `npx shadcn build` (its CSS is not in `public/r/` yet), `ready: true`, a line
+and a film in the gallery (`lib/thumbs.ts`, `scripts/record-thumbs.mjs`), the
+README and `TRANSITIONS.md` tables, and taking the `Bang` look off Burst. Sound
+was tried and dropped. Measure it on a real GPU (`--use-angle=gl`): software
+rendering runs every preview at about 12fps, Burst included.
 
 All five picks in `design.md`, "Next transitions", are out.
 

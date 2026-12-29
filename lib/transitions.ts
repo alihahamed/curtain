@@ -563,6 +563,76 @@ export default function RootLayout({ children }) {
     ready: true,
   },
   {
+    slug: 'bang',
+    name: 'Bang',
+    tagline: 'The page dives into whatever you pressed, and the next one explodes out of it.',
+    description:
+      'A comic-book explosion, set off by the press. The page is seen through a star that gathers itself up, swells, and dives into the link. For a beat nothing moves at all. Then it goes off, and the page inside the star is the next one.\n\nEverything is weighed towards that one hit. The way in is quiet, and the shake, the smoke and the speed lines all belong to the explosion. The points of the star get there before the rest of it does, and it leaves a few flecks of ink behind on the way out.\n\nThe ink is redrawn twelve times a second, the way a cartoon is, while the move itself runs as fast as the screen does. Turn on the word for BANG! across the front of it, or the same thing in Japanese.',
+    engine: 'GSAP',
+    dependencies: ['gsap', 'next-transition-router'],
+    accent: ['#1e7fe0', '#ffd21f', '#f03226'],
+    duration: 1770,
+    beats: { before: 'The star dives into the press', after: 'It goes off on the next page', swapAt: 600 },
+    usage: `import { BangTransition } from '@/components/bang'
+
+export default function RootLayout({ children }) {
+  return (
+    <html lang="en">
+      <body>
+        <BangTransition>{children}</BangTransition>
+      </body>
+    </html>
+  )
+}`,
+    swatches: [
+      { name: 'pop', from: '#1e7fe0', to: '#ffd21f' },
+      { name: 'red', from: '#e63a2e', to: '#fff0d2' },
+      { name: 'manga', from: '#ffffff', to: '#15110f' },
+    ],
+    props: [
+      { name: 'children', type: 'ReactNode', def: '—', description: 'Your app. Wrap the contents of <body>. (Required)' },
+      { name: 'word', type: '"none" | "bang" | "dokan"', def: '"none"', description: 'Lettering over the explosion. "dokan" is ドカン！, the same word in manga.' },
+      { name: 'from', type: '"click" | "center"', def: '"click"', description: 'Where it goes off: wherever was pressed, or the middle of the screen.' },
+      { name: 'points', type: 'number', def: '15', description: 'How many points the star has, 8 to 28.' },
+      { name: 'size', type: 'number', def: '0.4', description: 'How big the star is where it hangs, as a share of the screen’s shorter side.' },
+      { name: 'smoke', type: 'number', def: '5', description: 'Clouds of smoke thrown out by the hit, 0 to 5.' },
+      { name: 'shake', type: 'number', def: '1', description: 'How hard the hit shakes the drawing. 0 is not at all.' },
+      { name: 'duration', type: 'number', def: '0.6', description: 'Seconds the page takes to be gathered up.' },
+      { name: 'freeze', type: 'number', def: '0.1', description: 'Seconds nothing moves before it goes off. The route swaps just before this.' },
+      { name: 'hold', type: 'number', def: '0.3', description: 'Seconds the star hangs with the next page in it. A word adds a little to this, so it can be read.' },
+      { name: 'reveal', type: 'number', def: '0.38', description: 'Seconds the star takes to open to the whole screen.' },
+      { name: 'speed', type: 'number', def: '1', description: 'Multiplies the whole timeline. Above 1 is faster.' },
+      { name: 'palette', type: '"pop" | "red" | "manga" | "custom"', def: '"pop"', description: 'Colours. "custom" applies no preset, leaving --bang-ink, ground, dot, band, tint, face and shine to you.' },
+    ],
+    controls: [
+      { kind: 'select', key: 'palette', label: 'Palette', options: ['pop', 'red', 'manga'], def: 'pop' },
+      { kind: 'select', key: 'word', label: 'Word', options: ['none', 'bang', 'dokan'], def: 'none' },
+      { kind: 'select', key: 'from', label: 'Goes off at', options: ['click', 'center'], def: 'click' },
+      { kind: 'range', key: 'points', label: 'Points', min: 8, max: 28, step: 1, def: 15 },
+      { kind: 'range', key: 'size', label: 'Size', min: 0.2, max: 0.7, step: 0.02, def: 0.4 },
+      { kind: 'range', key: 'smoke', label: 'Smoke', min: 0, max: 5, step: 1, def: 5 },
+      { kind: 'range', key: 'shake', label: 'Shake', min: 0, max: 2.5, step: 0.1, def: 1 },
+      { kind: 'range', key: 'duration', label: 'Duration', min: 0.3, max: 1.4, step: 0.05, def: 0.6 },
+      { kind: 'range', key: 'freeze', label: 'Freeze', min: 0, max: 0.5, step: 0.02, def: 0.1 },
+      { kind: 'range', key: 'hold', label: 'Hold', min: 0.1, max: 1, step: 0.05, def: 0.3 },
+      { kind: 'range', key: 'reveal', label: 'Reveal', min: 0.2, max: 1.2, step: 0.02, def: 0.38 },
+      { kind: 'range', key: 'speed', label: 'Speed', min: 0.4, max: 2.5, step: 0.05, def: 1 },
+    ],
+    looks: [
+      { name: 'Say it', values: { word: 'bang' } },
+      { name: 'Manga', values: { palette: 'manga', word: 'dokan' } },
+      { name: 'Red alert', values: { palette: 'red', points: 22, shake: 1.8, freeze: 0.2 } },
+    ],
+    notes: [
+      'It goes off where the link was pressed. From the keyboard it uses the middle of the link.',
+      'No two stars are alike: the points are dealt again for every navigation.',
+      'Drawn on one canvas, with no images and no font. The dots are printed once, while the page is idle.',
+      'If the next page is slow the still beat simply lasts longer, so it never goes off on an empty page.',
+      'Browser back and forward are not animated — history navigation snaps.',
+    ],
+    ready: false,
+  },
+  {
     slug: 'burst',
     name: 'Burst',
     tagline: 'A star closes on the page, then goes off on the next one.',

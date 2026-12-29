@@ -17,6 +17,7 @@ const demos: Record<string, { layout: Layout; light: Light; evening: string; mor
   light: { layout: 'centre', light: 'copper', evening: 'Good light for bad weather', morning: 'Mornings need less of it' },
   bands: { layout: 'centre', light: 'teal', evening: 'Evenings, lit properly', morning: 'Mornings, left alone' },
   cutout: { layout: 'split', light: 'amber', evening: 'One lamp per corner', morning: 'Some corners can wait' },
+  bang: { layout: 'centre', light: 'amber', evening: 'Switches with a snap', morning: 'On before you blink' },
   burst: { layout: 'frame', light: 'blue', evening: 'Stay up a little later', morning: 'Get up a little slower' },
   tear: { layout: 'split', light: 'violet', evening: 'Shades made of paper', morning: 'Or linen, for daylight' },
   spaces: { layout: 'frame', light: 'copper', evening: 'The room next door', morning: 'And the one after' },

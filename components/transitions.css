@@ -472,6 +472,39 @@
 .burst-lagoon  { --burst-ring-1: #d8fff1; --burst-ring-2: #5ee0c1; --burst-ring-3: #1b9aaa; --burst-ring-4: #0b4f6c; --burst-ground: #04202c; }
 .burst-mono    { --burst-ring-1: #ffffff; --burst-ring-2: #bdbdbd; --burst-ring-3: #7a7a7a; --burst-ring-4: #3a3a3a; --burst-ground: #0a0a0a; }
 
+/* ---------- bang ---------- */
+
+/*
+ * The canvas reads these. Ground and band are the two flat colours, dot and
+ * tint are printed over them, and face and shine are the lettering's.
+ */
+:root {
+  --bang-ink: #15110f;
+  --bang-ground: #1e7fe0;
+  --bang-dot: #1560b8;
+  --bang-band: #ffd21f;
+  --bang-tint: #ff9d0a;
+  --bang-face: #f03226;
+  --bang-shine: #fffaf0;
+}
+
+.bang {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+}
+
+/* Scoped to its own canvas — see the note on `.crayon svg`. */
+.bang canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.bang-pop   { --bang-ink: #15110f; --bang-ground: #1e7fe0; --bang-dot: #1560b8; --bang-band: #ffd21f; --bang-tint: #ff9d0a; --bang-face: #f03226; --bang-shine: #fffaf0; }
+.bang-red   { --bang-ink: #15110f; --bang-ground: #e63a2e; --bang-dot: #bf2820; --bang-band: #fff0d2; --bang-tint: #f3bf86; --bang-face: #ffc21a; --bang-shine: #fffaf0; }
+.bang-manga { --bang-ink: #15110f; --bang-ground: #ffffff; --bang-dot: #b9b5ae; --bang-band: #ffffff; --bang-tint: #8d8984; --bang-face: #ffffff; --bang-shine: #ffffff; }
+
 /* ---------- cutout ---------- */
 
 /*
