@@ -8,7 +8,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test": "node --test lib/",
+    "check": "npm run typecheck && npm run lint && npm test"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",
