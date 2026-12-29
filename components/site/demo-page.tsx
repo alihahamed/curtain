@@ -141,7 +141,7 @@ export function DemoPage({ slug, second = false }: { slug: string; second?: bool
       <Suspense>
         <AutoAdvance href={href} />
       </Suspense>
-      <PreviewProbe />
+      <PreviewProbe ground={paper ? 'paper' : 'dark'} />
     </>
   )
 }
