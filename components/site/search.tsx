@@ -4,13 +4,14 @@ import { Search as SearchIcon, X } from 'lucide-react'
 import { IconButton } from '@/components/site/icon-button'
 import { useRouter } from 'next/navigation'
 import { useEffect, useMemo, useRef, useState } from 'react'
+import { topicHref, topics } from '@/lib/docs'
 import { transitions } from '@/lib/transitions'
 
 type Entry = { href: string; title: string; hint: string }
 
 const pages: Entry[] = [
   { href: '/transitions', title: 'Catalogue', hint: 'Every shipped transition' },
-  { href: '/docs', title: 'Getting started', hint: 'Install, wrap your layout, the two engines' },
+  ...topics.map((t) => ({ href: topicHref(t), title: t.slug ? t.title : 'Docs', hint: t.lead })),
   { href: 'https://github.com/alihahamed/curtain', title: 'GitHub', hint: 'Source and issues' },
 ]
 
