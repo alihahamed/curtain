@@ -1,7 +1,8 @@
 'use client'
 
-import { useId, useMemo, useState, type CSSProperties } from 'react'
-import type { Control } from '@/lib/transitions'
+import { useMemo, useState } from 'react'
+import { Choices, Slider } from '@/components/site/field'
+import type { Control, TransitionMeta } from '@/lib/transitions'
 
 export type Values = Record<string, string | number>
 
@@ -17,74 +18,35 @@ export const changedOnly = (controls: Control[], values: Values) =>
 function Row({
   control,
   value,
+  swatches,
   onChange,
-  bare = false,
 }: {
   control: Control
   value: string | number
+  swatches?: TransitionMeta['swatches']
   onChange: (v: string | number) => void
-  bare?: boolean
 }) {
-  const name = useId()
-  const base = bare
-    ? 'flex items-center gap-4 px-4 py-2.5'
-    : 'flex items-center gap-3 rounded-lg border border-border bg-muted/20 px-3 py-2.5'
+  if (control.kind === 'range')
+    return <Slider small control={control} name={<span>{control.label}</span>} label={control.label} value={Number(value)} onChange={onChange} />
 
-  if (control.kind === 'color') {
+  if (control.kind === 'select')
     return (
-      <label className={base}>
-        <span className="flex-1 text-[13px]">{control.label}</span>
-        <input
-          type="color"
-          value={String(value)}
-          onChange={(e) => onChange(e.target.value)}
-          className="size-5 cursor-pointer rounded border border-border bg-transparent"
-        />
-        <code className="w-[4.5rem] rounded bg-muted px-1.5 py-0.5 text-center font-mono text-[11px] text-muted-foreground">
-          {String(value)}
-        </code>
-      </label>
+      <div className="flex min-h-10 flex-wrap items-center justify-between gap-x-4 gap-y-2 px-3.5 py-1">
+        <span className="text-[13.5px]">{control.label}</span>
+        <Choices small label={control.label} options={control.options} value={String(value)} swatches={swatches} onChange={onChange} />
+      </div>
     )
-  }
 
-  if (control.kind === 'select') {
-    return (
-      <fieldset className={`${base} flex-wrap`}>
-        <legend className="float-left text-[13px]">{control.label}</legend>
-        <span className="ml-auto flex flex-wrap justify-end gap-1">
-          {control.options.map((o) => (
-            <label
-              key={o}
-              className="nav-control flex h-8 cursor-pointer items-center rounded-[8px] bg-foreground/[0.06] px-2.5 text-[13px] text-foreground/70 has-checked:bg-foreground has-checked:text-background has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-brand"
-            >
-              <input type="radio" name={name} value={o} checked={String(value) === o} onChange={() => onChange(o)} className="sr-only" />
-              {o}
-            </label>
-          ))}
-        </span>
-      </fieldset>
-    )
-  }
-
-  const along = (v: number) => (v - control.min) / (control.max - control.min)
   return (
-    <label className={base}>
-      <span className="w-24 shrink-0 text-[13px]">{control.label}</span>
-      {/* The same slider as the docs: a tick at the default, the accent on what has moved. */}
-      <span className="prop-track -my-2 min-w-0 flex-1" style={{ '--p': along(Number(value)), '--d': along(control.def) } as CSSProperties}>
-        <input
-          type="range"
-          min={control.min}
-          max={control.max}
-          step={control.step}
-          value={Number(value)}
-          onChange={(e) => onChange(+e.target.value)}
-          className="prop-range"
-        />
-      </span>
-      <code className="w-12 shrink-0 text-right text-[13px] tabular-nums text-foreground/80">
-        {Number(value)}
-      </code>
+    <label className="flex h-10 cursor-pointer items-center gap-3 px-3.5 text-[13.5px]">
+      <span className="flex-1">{control.label}</span>
+      <span className="text-foreground/60">{String(value)}</span>
+      <input
+        type="color"
+        value={String(value)}
+        onChange={(e) => onChange(e.target.value)}
+        className="colour-well h-7 w-11 cursor-pointer rounded-[8px] border border-foreground/20 bg-transparent"
+      />
     </label>
   )
 }
@@ -96,6 +58,7 @@ function Row({
 export function Customize({
   controls,
   values,
+  swatches,
   onChange,
   onReset,
   title = 'Customize',
@@ -106,6 +69,7 @@ export function Customize({
 }: {
   controls: Control[]
   values: Values
+  swatches?: TransitionMeta['swatches']
   onChange: (next: Values) => void
   onReset: () => void
   title?: string
@@ -123,13 +87,13 @@ export function Customize({
           reset
         </button>
       </div>
-      <div className={bare ? 'divide-y divide-border border-t border-border' : stacked ? 'grid gap-2.5' : 'grid gap-2.5 md:grid-cols-2 xl:grid-cols-3'}>
+      <div className={bare ? 'grid gap-2 px-2.5 pb-2.5' : stacked ? 'grid gap-2.5' : 'grid gap-2.5 md:grid-cols-2 xl:grid-cols-3'}>
         {controls.map((c) => (
           <Row
             key={c.key}
             control={c}
             value={values[c.key] ?? c.def}
-            bare={bare}
+            swatches={swatches}
             onChange={(v) => onChange({ ...values, [c.key]: v })}
           />
         ))}

@@ -259,7 +259,7 @@ export function TransitionStage({
                   Reset
                 </button>
               </div>
-              <Customize controls={controls} values={values} onChange={setValues} onReset={reset} stacked bare />
+              <Customize controls={controls} values={values} swatches={t.swatches} onChange={setValues} onReset={reset} stacked bare />
             </div>
           )}
         </div>
