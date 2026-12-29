@@ -1,7 +1,7 @@
 'use client'
 
-import { useEffect, useRef, type ReactNode } from 'react'
-import { useRouter } from 'next/navigation'
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
+import { usePathname, useRouter } from 'next/navigation'
 
 export type ViewTransitionConfig<O> = {
   /**
@@ -46,15 +46,20 @@ const prefersReducedMotion = () =>
   typeof window !== 'undefined' &&
   window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
-/** Left alone: new tab, modified click, downloads, external, and same-page hashes. */
+/**
+ * How long to hold the old page for a new one that has not arrived. The browser
+ * gives up on its own at four seconds and plays nothing, so this comes first.
+ */
+const LONGEST_WAIT = 3500
+
+/** Left alone: new tab, modified click, downloads, external, the page already open, and data-transition-ignore. */
 const isPlainInternalLink = (a: HTMLAnchorElement, e: MouseEvent) => {
-  if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return false
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return false
   if (a.target && a.target !== '_self') return false
-  if (a.hasAttribute('download')) return false
+  if (a.hasAttribute('download') || a.hasAttribute('data-transition-ignore')) return false
   const url = new URL(a.href, location.href)
   if (url.origin !== location.origin) return false
-  if (url.pathname === location.pathname && url.hash) return false
-  return true
+  return url.pathname !== location.pathname
 }
 
 /**
@@ -79,6 +84,14 @@ export function createViewTransition<O extends object>(config: ViewTransitionCon
     const options = { ...config.defaults, ...(overrides as Partial<O>) } as O
     const latest = useRef(options)
     latest.current = options
+
+    // Tells a waiting transition that the next page is in the document.
+    const pathname = usePathname()
+    const arrived = useRef<(() => void) | null>(null)
+    useLayoutEffect(() => {
+      arrived.current?.()
+      arrived.current = null
+    }, [pathname])
 
     useEffect(() => {
       const onClick = (e: MouseEvent) => {
@@ -109,7 +122,12 @@ export function createViewTransition<O extends object>(config: ViewTransitionCon
 
         const transition = document.startViewTransition(() => {
           config.swap?.(o)
-          router.push(href)
+          return new Promise<void>((resolve) => {
+            arrived.current?.()
+            arrived.current = resolve
+            setTimeout(resolve, LONGEST_WAIT)
+            router.push(href)
+          })
         })
 
         const cleanup = () => root.classList.remove(`vt-${config.name}`)
@@ -151,8 +169,11 @@ export function createViewTransition<O extends object>(config: ViewTransitionCon
           })
       }
 
-      document.addEventListener('click', onClick)
-      return () => document.removeEventListener('click', onClick)
+      // On <html>, one step under the document, where React listens. From the document this runs
+      // after next/link has already changed the page, which can then beat the snapshot of the old one.
+      const root = document.documentElement
+      root.addEventListener('click', onClick)
+      return () => root.removeEventListener('click', onClick)
     }, [router])
 
     return (
