@@ -118,31 +118,31 @@ export function ToolStack() {
 const faqs: { q: string; a: string }[] = [
   {
     q: 'How do I add one?',
-    a: 'Install it with the shadcn CLI, then wrap the children of your root layout in it. That is the whole integration.',
+    a: 'Add it with the shadcn CLI, then wrap the children of your root layout in it.',
   },
   {
     q: 'Do I have to change my links?',
-    a: 'No. Plain left clicks on same-origin links are picked up automatically. Clicks held with a modifier, links with a target or download, external links and same-page hashes are left alone.',
+    a: 'No. A normal click on a link to another page of your site plays the transition. New tabs, downloads, links to other sites and links within the page work as they always did.',
   },
   {
     q: 'What happens with reduced motion?',
-    a: 'When a visitor asks for reduced motion the animation is skipped and the page changes instantly. You do not have to opt in.',
+    a: 'If someone has asked their system for less motion, nothing plays and the page changes at once. You don’t have to turn this on.',
   },
   {
     q: 'Which browsers does it work in?',
-    a: 'The overlay transitions run on GSAP in the page. The native ones need the View Transitions API, so Chrome 111, Safari 18 and Firefox 132 or later. Older browsers simply navigate without the animation.',
+    a: 'Chrome 111, Safari 18, Firefox 144 and anything newer play all of them. In an older browser the native ones are skipped and the page simply changes.',
   },
   {
     q: 'Does it slow navigation down?',
-    a: 'Overlay transitions wait for their leave phase before the next route loads, which suits a portfolio more than an app you click through all day. The native ones have nothing extra to load.',
+    a: 'The overlay ones do, a little. They cover the old page before asking for the next, which takes between half a second and 1.6 seconds. The native ones start loading on the click and add 1 to 2.5 KB, so use those in an app.',
   },
   {
     q: 'Can I change the colours and timing?',
-    a: 'Every transition takes a duration in seconds and a speed that divides it. Colours are custom properties in components/transitions.css, and your overrides survive reinstalling another transition.',
+    a: 'Yes. Every transition has a speed, and its own page shows the rest with a live preview. Colours are palettes, or your own CSS variables.',
   },
   {
     q: 'Are back and forward animated?',
-    a: 'Not yet. History navigation snaps in both engines.',
+    a: 'No. The page changes straight away, with either kind.',
   },
   {
     q: 'Can I use two at once?',
