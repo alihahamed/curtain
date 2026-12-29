@@ -75,7 +75,7 @@ export const transitions: TransitionMeta[] = [
     duration: 1610,
     beats: { after: 'The block shuts, and sweeps off with the next page behind it', swapAt: 0 },
     requires:
-      'The View Transitions API — Chrome 111+, Safari 18+, Firefox 132+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
+      'The View Transitions API — Chrome 111+, Safari 18+, Firefox 144+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
     usage: `import { BlockTransition } from '@/components/block'
 
 export default function RootLayout({ children }) {
@@ -136,7 +136,7 @@ export default function RootLayout({ children }) {
     duration: 1250,
     beats: { after: 'The next page slides in from the corner and straightens', swapAt: 0 },
     requires:
-      'The View Transitions API — Chrome 111+, Safari 18+, Firefox 132+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
+      'The View Transitions API — Chrome 111+, Safari 18+, Firefox 144+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
     usage: `import { CornerTransition } from '@/components/corner'
 
 export default function RootLayout({ children }) {
@@ -197,7 +197,7 @@ export default function RootLayout({ children }) {
     duration: 1250,
     beats: { after: 'The edge lifts at one end, and the next page swings up behind it', swapAt: 0 },
     requires:
-      'The View Transitions API — Chrome 111+, Safari 18+, Firefox 132+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
+      'The View Transitions API — Chrome 111+, Safari 18+, Firefox 144+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
     usage: `import { SwingTransition } from '@/components/swing'
 
 export default function RootLayout({ children }) {
@@ -252,7 +252,7 @@ export default function RootLayout({ children }) {
     duration: 1200,
     beats: { after: 'The staircase comes down, and the next page is behind it', swapAt: 0 },
     requires:
-      'The View Transitions API — Chrome 111+, Safari 18+, Firefox 132+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
+      'The View Transitions API — Chrome 111+, Safari 18+, Firefox 144+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
     usage: `import { StepsTransition } from '@/components/steps'
 
 export default function RootLayout({ children }) {
@@ -309,7 +309,7 @@ export default function RootLayout({ children }) {
     duration: 1280,
     beats: { after: 'The page is filed, and the next one lands in front', swapAt: 0 },
     requires:
-      'The View Transitions API — Chrome 111+, Safari 18+, Firefox 132+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
+      'The View Transitions API — Chrome 111+, Safari 18+, Firefox 144+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
     usage: `import { FolderTransition } from '@/components/folder'
 
 export default function RootLayout({ children }) {
@@ -440,7 +440,7 @@ export default function RootLayout({ children }) {
     duration: 1700,
     beats: { after: 'The stripes fall, and the page falls in behind them', swapAt: 0 },
     requires:
-      'The View Transitions API — Chrome 111+, Safari 18+, Firefox 132+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
+      'The View Transitions API — Chrome 111+, Safari 18+, Firefox 144+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
     usage: `import { BandsTransition } from '@/components/bands'
 
 export default function RootLayout({ children }) {
@@ -506,7 +506,7 @@ export default function RootLayout({ children }) {
     duration: 1970,
     beats: { after: 'One piece is tossed off, the next unwinds and opens', swapAt: 0 },
     requires:
-      'The View Transitions API — Chrome 111+, Safari 18+, Firefox 132+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
+      'The View Transitions API — Chrome 111+, Safari 18+, Firefox 144+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
     usage: `import { CutoutTransition } from '@/components/cutout'
 
 export default function RootLayout({ children }) {
@@ -711,7 +711,7 @@ export default function RootLayout({ children }) {
     duration: 550,
     beats: { after: 'The strip slides across and lands', swapAt: 0 },
     requires:
-      'The View Transitions API \u2014 Chrome 111+, Safari 18+, Firefox 132+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
+      'The View Transitions API \u2014 Chrome 111+, Safari 18+, Firefox 144+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
     usage: `import { SpacesTransition } from '@/components/spaces'
 
 export default function RootLayout({ children }) {
@@ -968,7 +968,7 @@ export default function RootLayout({ children }) {
     duration: 700,
     beats: { after: 'The new page slides in over the old one', swapAt: 0 },
     requires:
-      'The View Transitions API — Chrome 111+, Safari 18+, Firefox 132+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
+      'The View Transitions API — Chrome 111+, Safari 18+, Firefox 144+. Older browsers navigate normally with no animation. Nothing breaks, but there is no fallback effect.',
     usage: `import { RiserTransition } from '@/components/riser'
 
 export default function RootLayout({ children }) {
