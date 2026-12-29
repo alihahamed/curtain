@@ -115,6 +115,12 @@ export function TransitionStage({
   // With the docs or the knobs open you are reading or tuning, and they stay put.
   const watching = playback.state !== 'idle' && !showDocs && !showProps
 
+  // The panels are the other of the page. Some transitions swap the page as they
+  // start, while the panels are still on their way out, so the change waits until
+  // the run is over and they are gone.
+  const [ground, setGround] = useState(opensOn)
+  if (!watching && ground !== playback.ground) setGround(playback.ground)
+
   return (
     <div className={`fixed inset-0 flex overflow-hidden bg-background ${watching ? 'stage-playing' : ''}`}>
       <aside
@@ -165,7 +171,7 @@ export function TransitionStage({
 
       {/* Controls, in an island over the stage. */}
       <div className={`stage-island pointer-events-none bottom-[calc(1.25rem+env(safe-area-inset-bottom,0px))] z-40 flex justify-center px-4 ${showDocs ? 'stage-island-aside' : ''}`}>
-        <div className="stage-panel pointer-events-auto relative max-w-full rounded-[16px] border border-border bg-background/95 backdrop-blur-xl [--away:16px]">
+        <div data-on={ground} className="stage-panel pointer-events-auto relative max-w-full rounded-[16px] border border-border bg-background/95 backdrop-blur-xl [--away:16px]">
           {/* The style, over the controls: a look, then a colour. No need to open anything. */}
           <div className="no-scrollbar flex items-center gap-3 overflow-x-auto border-b border-border p-1.5">
             <Looks t={t} values={values} onChange={setValues} className="gap-1" pill="h-9 rounded-[10px] px-3 text-[14px]" />
