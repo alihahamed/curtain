@@ -80,7 +80,7 @@ Before a UI change lands, walk this once: nested corners are concentric, icons s
 - Under the hero, the first six of the gallery as the gallery's own cards, three across, two on a tablet, one on a phone: a bordered card, the film inset in its own rounded window, the name and a copy control under it. The grid is the page's black. The field belongs to the hero and fades out over its last 320px, in either theme, with the mask on a wrapper that never moves (parallax would otherwise slide the faded edge out of the clip), so it reads as the hero running out rather than a second surface starting. The first row peeks above the fold.
 - Nothing pins and nothing fades on scroll. The field drifts up slower than the page and grows a little as the hero leaves, and the card columns arrive at slightly different speeds. On GSAP ScrollTrigger; reduced motion scrolls plainly.
 - The cards play the gallery's films (see Gallery thumbnails), not live previews: six of those running at once made the scroll hitch, and the two pages disagreed about what a transition looks like. The copy control opens a menu of the four package managers on hover.
-- After the grid, in order: an ask in place of testimonials (no card, just a large "Your words could sit right here." over a drifting wall of question-mark tiles at 35% opacity, inert and faded on every edge, a button to post on X at @AhmedAli8177), the tools it is built on (Next.js, GSAP, Tailwind CSS) as brand marks in their own colours (Next.js in the foreground, since it is monochrome) with their names between dashed rules, then the FAQ. Each rises 48px as it comes in, once, with no fade.
+- After the grid, in order: an ask in place of testimonials (no card, just a large "Your words could sit right here." over a drifting wall of question-mark tiles at 35% opacity, inert and faded on every edge, a button to post on X at @alihahamed), the tools it is built on (Next.js, GSAP, Tailwind CSS) as brand marks in their own colours (Next.js in the foreground, since it is monochrome) with their names between dashed rules, then the FAQ. Each rises 48px as it comes in, once, with no fade.
 - As the grid scrolls away the card columns part at different speeds, the middle one fastest.
 - The FAQ is the beui bouncy accordion: rows in one rounded group that split apart around the open one on a spring. Its answers come from the docs and nowhere else. If the docs do not say it, the FAQ does not either.
 
@@ -161,6 +161,13 @@ The lamp shop is for the stage. In the gallery fifteen of them, each with its ow
 - The pages match the theme: dark on dark, light on light. The other way round, the cards were the brightest thing on the page.
 - No two films are the same length, so the cards never turn together. The join is at rest on the first page.
 - Film one again after changing how it looks or how long it takes.
+- Each film is made in two sizes, and a card gets the small one unless the screen would show the difference. A still loads as it comes near and only for the theme in use. Nobody on data saver or reduced motion is sent a film.
+
+## Loading
+
+- What arrives quickly is never announced: a skeleton or a loader waits a moment before it shows, so on a good connection neither is seen.
+- A card is a quiet skeleton, then its still, then its film, each covering the last. Nothing changes size.
+- The stage waits on the colour its page will have, under the mark, with "Setting the stage". After twelve seconds it says so and offers to try again.
 
 ## Next transitions
 

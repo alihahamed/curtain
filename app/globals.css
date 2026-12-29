@@ -1238,6 +1238,23 @@
   color: var(--foreground);
 }
 
+/*
+ * Something is on its way. Quiet, and only after a moment, so what arrives
+ * quickly is never seen to have been waited for. It sits under what it stands
+ * in for and is simply covered.
+ */
+.skeleton {
+  background: linear-gradient(100deg, transparent 30%, color-mix(in oklab, var(--foreground) 7%, transparent) 50%, transparent 70%) 150% 0 / 250% 100% no-repeat, color-mix(in oklab, var(--foreground) 5%, transparent);
+  animation: skeleton 1.6s 250ms ease-in-out infinite;
+}
+@keyframes skeleton { to { background-position: -100% 0, 0 0; } }
+.stage-wait { animation: stage-wait 300ms 350ms ease-out backwards; }
+@keyframes stage-wait { from { opacity: 0; } }
+.stage-wait-mark { animation: stage-wait-mark 1.6s ease-in-out infinite alternate; }
+@keyframes stage-wait-mark { from { opacity: 0.35; } to { opacity: 0.9; } }
+@media (prefers-reduced-motion: reduce) {
+  .skeleton, .stage-wait-mark { animation: none; }
+}
 .docs-cover {
   mask-image: linear-gradient(to bottom, black 45%, transparent), linear-gradient(to right, transparent, black 28%);
   mask-composite: intersect;

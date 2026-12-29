@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Customize, useCustomize } from '@/components/site/customize'
 import { CopyMenu } from '@/components/site/copy-menu'
+import { LogoMark } from '@/components/site/logo-mark'
 import { IconButton } from '@/components/site/icon-button'
 import { Colours, Looks, looksOf } from '@/components/site/looks'
 import { Timeline } from '@/components/site/timeline'
@@ -16,6 +17,44 @@ import { usePlayback } from '@/components/site/use-playback'
 import type { TransitionMeta } from '@/lib/transitions'
 
 type Neighbour = { slug: string; name: string }
+
+/**
+ * Over the stage until its page has loaded and is listening, on the colour that
+ * page will have. It only shows itself if that takes a moment, and after a good
+ * while it offers to try again.
+ */
+function Waiting({ ground, onRetry }: { ground: Ground; onRetry: () => void }) {
+  const [long, setLong] = useState(false)
+  useEffect(() => {
+    if (long) return
+    const t = window.setTimeout(() => setLong(true), 12000)
+    return () => window.clearTimeout(t)
+  }, [long])
+  return (
+    <div role="status" className={`stage-wait absolute inset-0 grid place-items-center ${ground === 'dark' ? 'bg-[#0a0a0a] text-[#fafafa]' : 'bg-[#f4f1ea] text-[#1c1b1a]'}`}>
+      <div className="flex flex-col items-center gap-5 text-[15px]">
+        <LogoMark className={`size-10 ${long ? 'opacity-50' : 'stage-wait-mark'}`} />
+        {long ? (
+          <>
+            <p>This one didn&rsquo;t load.</p>
+            <button
+              type="button"
+              onClick={() => {
+                setLong(false)
+                onRetry()
+              }}
+              className="h-11 rounded-[10px] border border-current/20 px-4"
+            >
+              Try again
+            </button>
+          </>
+        ) : (
+          <p className="opacity-60">Setting the stage</p>
+        )}
+      </div>
+    </div>
+  )
+}
 
 /**
  * One transition, playing across the whole screen, with its controls in an
@@ -180,6 +219,8 @@ export function TransitionStage({
           title={`${name} playing`}
           className={`absolute inset-0 size-full border-0 bg-background transition-opacity duration-200 ${covered ? 'opacity-0' : ''}`}
         />
+
+        {!playback.ready && <Waiting ground={opensOn} onRetry={() => setLoad((l) => ({ ...l, n: l.n + 1 }))} />}
 
         {/* The name sits over the stage until the docs take it. On its own panel, because
             the demo page behind it brings its own colours. */}
