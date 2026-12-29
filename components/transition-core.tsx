@@ -65,12 +65,20 @@ export function createTransition<O extends object>(config: TransitionConfig<O>) 
     const latest = useRef(options)
     latest.current = options
 
+    /** Stops the phase that is playing. Null when nothing is. */
+    const stop = useRef<(() => void) | null>(null)
+
     useEffect(() => {
       if (ref.current) config.setup?.(ref.current, latest.current)
     }, [])
 
     const run = (phase: Phase<O>) => (next: () => void) => {
       const overlay = ref.current
+
+      // A link clicked while the last page is still being uncovered. Left running, that phase
+      // would report itself finished in the middle of this one, and the router would take it
+      // for this one ending: the page never changes and the screen stays covered.
+      stop.current?.()
 
       // No overlay yet, or the user asked for less motion — navigate straight through.
       if (!overlay || prefersReducedMotion()) {
@@ -82,6 +90,7 @@ export function createTransition<O extends object>(config: TransitionConfig<O>) 
       const done = () => {
         if (settled) return
         settled = true
+        stop.current = null
         clearTimeout(timer)
         next()
       }
@@ -98,11 +107,14 @@ export function createTransition<O extends object>(config: TransitionConfig<O>) 
         done()
       }
 
-      return () => {
+      const end = () => {
         clearTimeout(timer)
         settled = true
+        if (stop.current === end) stop.current = null
         cleanup?.()
       }
+      if (!settled) stop.current = end
+      return end
     }
 
     return (
