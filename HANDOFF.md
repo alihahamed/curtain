@@ -184,8 +184,10 @@ bundles until `3bf5f83`.
    whether Next.js still announces the route to screen readers with each
    engine. The live `/docs` page is the older, shorter version.
 2. **Deploying.** The live site does not follow pushes to `main`. Deployed by hand
-   on 27 December with `npx vercel --prod` (the login is saved and `.vercel` is
-   linked), and all fifteen install links answered there. Connecting the repo in
+   on 29 December with `npx vercel --prod --yes` (the login is saved and `.vercel` is
+   linked), and all sixteen install links answered there with what is in
+   `public/r/`. `.vercelignore` keeps the tools out of the upload. `logos/` has to
+   go up, since `/brand` reads it as it builds. Connecting the repo in
    Vercel, Settings, Git would end the need for it.
 3. **Domain.** Moved to `curtain.hiali.dev` on 27 December 2026: a CNAME at
    Porkbun to `1176280f60e82a58.vercel-dns-017.com`. The address lives in `SITE`
