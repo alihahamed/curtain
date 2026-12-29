@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState, type RefObject } from 'react'
-import type { ProbeState } from './preview-probe'
+import type { Ground, ProbeState } from './preview-probe'
 
 export type Playback = {
   /** The frame has loaded and is listening. */
@@ -9,13 +9,17 @@ export type Playback = {
   state: ProbeState
   /** The last full run, in ms either side of the swap. */
   measured: { before: number; after: number } | null
+  /** What the page in the frame is printed on. */
+  ground: Ground
 }
 
-const REST: Playback = { ready: false, state: 'idle', measured: null }
-
-/** Follows the transition playing in a frame. `onReady` fires when a fresh frame can take a click. */
-export function usePlayback(frame: RefObject<HTMLIFrameElement | null>, onReady: () => void) {
-  const [playback, setPlayback] = useState(REST)
+/**
+ * Follows the transition playing in a frame. `onReady` fires when a fresh frame
+ * can take a click, and `opensOn` is what its first page is printed on, for
+ * before it has loaded and said so.
+ */
+export function usePlayback(frame: RefObject<HTMLIFrameElement | null>, onReady: () => void, opensOn: Ground) {
+  const [playback, setPlayback] = useState<Playback>({ ready: false, state: 'idle', measured: null, ground: opensOn })
   const run = useRef({ state: 'idle' as ProbeState, start: 0, swap: 0 })
   const ready = useRef(onReady)
   useEffect(() => {
@@ -27,9 +31,10 @@ export function usePlayback(frame: RefObject<HTMLIFrameElement | null>, onReady:
       if (e.origin !== location.origin || e.source !== frame.current?.contentWindow) return
       const state = e.data?.curtain as ProbeState | undefined
       if (!state) return
+      const ground = e.data.ground as Ground
       const r = run.current
       if (state === 'idle' && r.state === 'idle') {
-        setPlayback((p) => (p.ready ? p : { ...p, ready: true }))
+        setPlayback((p) => (p.ready && p.ground === ground ? p : { ...p, ready: true, ground }))
         ready.current()
       }
       if (state === r.state) return
@@ -48,6 +53,7 @@ export function usePlayback(frame: RefObject<HTMLIFrameElement | null>, onReady:
       setPlayback((p) => ({
         ready: true,
         state,
+        ground,
         // Under reduced motion the page just changes, which is not a run worth timing.
         measured: finished && measured.after > 60 ? measured : p.measured,
       }))

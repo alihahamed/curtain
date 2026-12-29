@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { opensOn } from '@/components/site/demo-page'
 import { TransitionStage } from '@/components/site/transition-stage'
 import { bySlug, transitions } from '@/lib/transitions'
 
@@ -26,5 +27,5 @@ export default async function TransitionPage({ params }: PageProps<'/transitions
   const at = (n: number) => shipped[(n + shipped.length) % shipped.length]
   const near = (o: (typeof shipped)[number]) => ({ slug: o.slug, name: o.name })
 
-  return <TransitionStage t={t} prev={near(at(i - 1))} next={near(at(i + 1))} />
+  return <TransitionStage t={t} prev={near(at(i - 1))} next={near(at(i + 1))} opensOn={opensOn(slug)} />
 }

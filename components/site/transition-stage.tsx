@@ -10,6 +10,7 @@ import { Colours, Looks, looksOf } from '@/components/site/looks'
 import { Timeline } from '@/components/site/timeline'
 import { Tip } from '@/components/site/tip'
 import { TransitionDocs } from '@/components/site/transition-docs'
+import type { Ground } from '@/components/site/preview-probe'
 import { usePlayback } from '@/components/site/use-playback'
 import type { TransitionMeta } from '@/lib/transitions'
 
@@ -28,10 +29,13 @@ export function TransitionStage({
   t,
   prev,
   next,
+  opensOn,
 }: {
   t: TransitionMeta
   prev: Neighbour
   next: Neighbour
+  /** What the demo's first page is printed on. */
+  opensOn: Ground
 }) {
   const { slug, name, tagline, controls } = t
   const frame = useRef<HTMLIFrameElement>(null)
@@ -60,7 +64,7 @@ export function TransitionStage({
     setCovered(false)
     // A beat for the page to be seen, and for tear to build its scene while idle.
     window.setTimeout(replay, 450)
-  })
+  }, opensOn)
 
   const mountOnly = controls.flatMap((c) => (c.kind === 'select' && c.fresh ? [values[c.key]] : [])).join()
   const mounted = useRef(mountOnly)

@@ -3,7 +3,7 @@ import { Suspense, type ReactNode } from 'react'
 import { preload } from 'react-dom'
 import { DemoLight } from '@/components/site/demo-light'
 import { AutoAdvance } from '@/components/site/auto-advance'
-import { PreviewProbe } from '@/components/site/preview-probe'
+import { PreviewProbe, type Ground } from '@/components/site/preview-probe'
 import type { Light } from '@/lib/demo-shader'
 
 type Layout = 'centre' | 'frame' | 'split'
@@ -33,6 +33,9 @@ const said = {
 }
 
 const pages = ['Lamps', 'Rooms', 'Journal']
+
+/** What the first of a transition's two pages is printed on. */
+export const opensOn = (slug: string): Ground => (demos[slug]?.paper ? 'paper' : 'dark')
 
 /**
  * A page for the preview frames: the front of a lamp shop that does not exist,
