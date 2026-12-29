@@ -101,7 +101,7 @@ export function Tooltip({
   // Position:fixed means these viewport coords place the tooltip directly, so
   // it escapes every ancestor's stacking context and overflow.
   const place = useCallback(() => {
-    const el = anchorRef.current;
+    const el = (externalAnchorRef ?? wrapperRef).current;
     if (!el) return;
     const r = el.getBoundingClientRect();
     const cx = r.left + r.width * (anchorPoint?.x ?? 0.5);
@@ -120,7 +120,7 @@ export function Tooltip({
     next.left = Math.max(GAP + dx, Math.min(next.left, window.innerWidth - GAP - width + dx));
     next.top = Math.max(GAP + dy, Math.min(next.top, window.innerHeight - GAP - height + dy));
     setCoords(previous => previous?.top === next.top && previous.left === next.left ? previous : next);
-  }, [side, anchorRef, anchorPoint]);
+  }, [side, externalAnchorRef, anchorPoint]);
 
   const positioned = coords !== null;
   useLayoutEffect(() => {
