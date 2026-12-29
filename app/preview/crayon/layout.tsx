@@ -8,7 +8,7 @@ const COLOURS = { crayon1: '--crayon-1', crayon2: '--crayon-2', crayon3: '--cray
 
 function Frame({ children }: { children: React.ReactNode }) {
   const options = usePreviewOptions()
-  const { crayon1, crayon2, crayon3, ...rest } = options
+  const rest = Object.fromEntries(Object.entries(options).filter(([key]) => !(key in COLOURS)))
   return (
     <div style={{ display: 'contents', ...cssVars(options, COLOURS) }}>
       <CrayonTransition {...(rest as Partial<CrayonOptions>)}>{children}</CrayonTransition>
