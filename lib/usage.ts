@@ -23,7 +23,7 @@ export function liveUsage(
   const vars = changed.flatMap((c) =>
     c.kind === 'color' ? [`  ${c.cssVar}: ${values[c.key]};`] : [],
   )
-  const css = vars.length ? `:root {\n${vars.join('\n')}\n}` : null
+  const css = vars.length ? `html:root {\n${vars.join('\n')}\n}` : null
 
   const lines = t.usage.split('\n')
   const imports = lines.flatMap((l, i) => (l.startsWith('import ') ? [i] : []))

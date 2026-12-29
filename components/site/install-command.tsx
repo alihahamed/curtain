@@ -113,6 +113,7 @@ export function InstallCommand({ slug, className = '' }: { slug?: string; classN
 
   return (
     <div
+      data-fixed={slug ? '' : undefined}
       className={`install w-full max-w-[40rem] rounded-[14px] border border-border bg-background p-1.5 text-left ${className}`}
       onPointerEnter={() => setHeld(true)}
       onPointerLeave={() => setHeld(false)}
@@ -153,10 +154,10 @@ export function InstallCommand({ slug, className = '' }: { slug?: string; classN
         type="button"
         onClick={copy}
         aria-label={`Copy: ${command}`}
-        className="install-line relative mt-1.5 block w-full overflow-hidden rounded-[8px] border-t border-border px-3 pt-4 pb-3.5 text-left text-[15px] leading-relaxed tracking-[0.01em] sm:px-4"
+        className="install-line relative mt-1.5 block w-full overflow-hidden rounded-[8px] bg-foreground/[0.045] px-3 py-3.5 text-left text-[15px] leading-relaxed tracking-[0.01em] sm:px-4"
       >
         <span key={pm} className="install-text block">
-          <span className="text-muted-foreground">{run}</span> shadcn@latest add{' '}
+          <span className="install-run text-muted-foreground">{run}</span> shadcn@latest add{' '}
           {/* In the hero the name turns over, so the line must not rewrap under it. Fixed to one, the host can wrap. */}
           <span className={slug ? '' : 'whitespace-nowrap'}>
             <span className={`text-muted-foreground ${slug ? 'break-all' : ''}`}>{HOST}</span>

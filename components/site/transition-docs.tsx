@@ -152,7 +152,7 @@ export function TransitionDocs({
   const { code, lit, own, css } = liveUsage(t, values)
   const tuned = lit.length > 0 || css !== null
   useSteady(root, `${code}${css}`)
-  const version = [lit.length > 0 || !css ? code : '', css ? `/* transitions.css */\n${css}` : ''].filter(Boolean).join('\n\n')
+  const version = [lit.length > 0 || !css ? code : '', css ? `/* app/globals.css */\n${css}` : ''].filter(Boolean).join('\n\n')
 
   const set = (key: string) => (v: string | number) => onChange({ ...values, [key]: v })
   const controlOf = (name: string) => t.controls.find((c) => c.key === name)
@@ -207,7 +207,7 @@ export function TransitionDocs({
         <CodeBlock code={code} label="app/layout.tsx" lit={lit} own={own} />
         {css && (
           <div className="mt-4">
-            <CodeBlock code={css} label="components/transitions.css" />
+            <CodeBlock code={css} label="app/globals.css" />
           </div>
         )}
         <div className="mt-6 border-y border-border">
@@ -240,7 +240,7 @@ export function TransitionDocs({
           {colours.map((c) => (
             <PropRow
               key={c.key}
-              prop={{ name: c.label, type: c.cssVar, def: c.def, description: 'A CSS variable in transitions.css.' }}
+              prop={{ name: c.label, type: c.cssVar, def: c.def, description: 'A CSS variable.' }}
               control={c}
               value={values[c.key]}
               onChange={set(c.key)}
