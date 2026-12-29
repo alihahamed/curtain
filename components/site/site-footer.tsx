@@ -17,7 +17,7 @@ const links = [
   { href: `https://github.com/${REPO}`, label: 'GitHub', external: true },
 ]
 
-const X_PROFILE = 'https://x.com/AhmedAli8177'
+const X_PROFILE = 'https://x.com/alihahamed'
 
 function XMark({ className = '' }: { className?: string }) {
   return <span aria-hidden="true" className={`brand-mark ${className}`} style={{ '--mark': 'url(/brands/x.svg)' } as React.CSSProperties} />
