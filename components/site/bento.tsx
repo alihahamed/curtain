@@ -1,29 +1,18 @@
-'use client'
-
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react'
 import { CopyMenu } from '@/components/site/copy-menu'
+import { Thumb } from '@/components/site/thumb'
+import { thumbs } from '@/lib/thumbs'
 import { transitions } from '@/lib/transitions'
 
-/**
- * Six transitions as cards, three across with the middle column wider for the
- * two that move sideways (spaces, concertina): a bordered card with the preview
- * inset in its own rounded window, the name and a copy control under it.
- * The preview is the real thing in a frame at 1:1, loaded once when first near and paused off screen.
- * Not scaled: a scaled frame puts whole-pixel edges on half pixels, and
- * concertina's window shows hairlines again.
- */
-const slugs = ['tear', 'spaces', 'folder', 'light', 'concertina', 'crayon']
-
-/** The card itself: a window with whatever is shown in it, and the name and a copy control underneath. */
-export function CardFrame({ slug, window: size, ref, children }: { slug: string; window: string; ref?: Ref<HTMLDivElement>; children: ReactNode }) {
+/** A transition as a card, here and in the gallery: its film inset in a rounded window, the name and a copy control under it. */
+export function Card({ slug }: { slug: string }) {
   const { name } = transitions.find((t) => t.slug === slug)!
   return (
-    <div ref={ref} data-tile className="card rounded-[20px] border border-border bg-card p-2.5">
-      <div className={`relative overflow-hidden rounded-[12px] border border-border bg-background ${size}`}>
+    <div data-tile className="card rounded-[20px] border border-border bg-card p-2.5">
+      <div className="relative aspect-[8/5] overflow-hidden rounded-[12px] border border-border bg-background">
         <Link href={`/transitions/${slug}`} aria-label={`Open ${name}`} className="absolute inset-0 z-10 rounded-[12px]" />
-        {children}
+        <Thumb slug={slug} />
       </div>
       <div className="flex items-center justify-between gap-2 pt-2.5 pb-0.5 pl-1.5">
         <Link href={`/transitions/${slug}`} className="nav-item rounded-[6px] text-[15px] text-foreground">
@@ -35,52 +24,11 @@ export function CardFrame({ slug, window: size, ref, children }: { slug: string;
   )
 }
 
-export function Card({ slug }: { slug: string }) {
-  const t = transitions.find((x) => x.slug === slug)!
-  const ref = useRef<HTMLDivElement>(null)
-  const frame = useRef<HTMLIFrameElement>(null)
-  const [mounted, setMounted] = useState(false)
-  const visible = useRef(false)
-
-  // Loaded the first time the card comes near, then kept: unmounting it on the way
-  // out made every return reload the preview. Off screen it is paused instead, by a
-  // flag on the frame's own document that the auto-advance reads.
-  useEffect(() => {
-    const el = ref.current
-    if (!el) return
-    const io = new IntersectionObserver(
-      ([e]) => {
-        visible.current = e.isIntersecting
-        if (e.isIntersecting) setMounted(true)
-        frame.current?.contentDocument?.documentElement.toggleAttribute('data-paused', !e.isIntersecting)
-      },
-      { rootMargin: '15% 0px' },
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [])
-
-  return (
-    <CardFrame ref={ref} slug={slug} window="aspect-[4/3] lg:aspect-auto lg:h-[280px]">
-      {mounted && (
-        <iframe
-          ref={frame}
-          onLoad={() => frame.current?.contentDocument?.documentElement.toggleAttribute('data-paused', !visible.current)}
-          src={`/preview/${slug}?loop`}
-          title={`${t.name} preview`}
-          tabIndex={-1}
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 size-full bg-background"
-        />
-      )}
-    </CardFrame>
-  )
-}
-
+/** The first six of the gallery, in its order. */
 export function Bento() {
   return (
-    <div data-tiles className="mx-auto grid w-full max-w-[82rem] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-[1fr_1.2fr_1fr]">
-      {slugs.map((slug) => (
+    <div data-tiles className="mx-auto grid w-full max-w-[82rem] grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {Object.keys(thumbs).slice(0, 6).map((slug) => (
         <Card key={slug} slug={slug} />
       ))}
     </div>

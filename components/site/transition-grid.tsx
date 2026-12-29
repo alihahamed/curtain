@@ -3,8 +3,7 @@
 import { Search } from 'lucide-react'
 import { useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { CardFrame } from '@/components/site/bento'
-import { Thumb } from '@/components/site/thumb'
+import { Card } from '@/components/site/bento'
 import { thumbs } from '@/lib/thumbs'
 import { transitions } from '@/lib/transitions'
 
@@ -70,9 +69,7 @@ export function TransitionGrid() {
               className="stagger-cell"
               style={{ viewTransitionName: `card-${t.slug}`, viewTransitionClass: 'catalogue-card' } as React.CSSProperties}
             >
-              <CardFrame slug={t.slug} window="aspect-[8/5]">
-                <Thumb slug={t.slug} />
-              </CardFrame>
+              <Card slug={t.slug} />
             </div>
           ))}
         </div>
