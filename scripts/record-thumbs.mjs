@@ -113,7 +113,9 @@ async function film(slug, theme) {
   const size = 'scale=1120:700:flags=lanczos'
   // Screenshots are full range. Said out loud, or the darks come out crushed.
   const video = `${size}:in_range=full:in_color_matrix=bt601:out_range=limited:out_color_matrix=bt709,format=yuv420p`
-  await ff(['-vf', video, '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:v', 'libx264', '-preset', 'slow', '-crf', '23', '-movflags', '+faststart', '-an', `public/thumbs/${slug}-${theme}.mp4`], out)
+  // Large for big cards on sharp screens, small for everything else (components/site/thumb.tsx).
+  for (const [name, to] of [['', '1120:700'], ['-sm', '720:450']])
+    await ff(['-vf', video.replace('1120:700', to), '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '25', '-movflags', '+faststart', '-an', `public/thumbs/${slug}-${theme}${name}.mp4`], out)
   await ff(['-vf', size, '-frames:v', '1', '-quality', '86', `public/thumbs/${slug}-${theme}.webp`], [at(0, pose)])
   if (process.env.SHEET) {
     const n = 20

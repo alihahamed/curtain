@@ -43,7 +43,7 @@ const counts = shipped.map((t) => own(t).length)
 /** A transition playing, wider than the words. */
 const Film = ({ slug }: { slug: string }) => (
   <div className="relative my-9 aspect-[8/5] overflow-hidden rounded-[16px] border border-border bg-background lg:-mx-14">
-    <Thumb slug={slug} />
+    <Thumb slug={slug} wide />
   </div>
 )
 
