@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     title: 'Curtain — characterful page transitions for Next.js',
     description:
       'Page transitions with actual personality, installed with the shadcn CLI. One line in your layout.',
-    images: [{ url: '/og.png?v=2', width: 2400, height: 1260, alt: 'The name Curtain, half way through a page transition' }],
+    images: ['/og.png'],
   },
   twitter: {
     card: 'summary_large_image',
