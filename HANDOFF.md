@@ -1,6 +1,6 @@
 # Handoff
 
-State of the project at the end of the session on 2026-10-09, written so the
+State of the project at the end of the session on 2026-12-29, written so the
 next session can pick up without re-deriving anything. Read `CLAUDE.md` for the
 standing conventions and `design.md` for the house style; this file is the
 situation.
@@ -30,6 +30,16 @@ burst, cutout, bands, folder, light, steps, swing, corner,
 block, bang.
 
 Nothing is waiting in the lab.
+
+**The stage's panels** are the other of the page under them: white over a dark
+page, dark over a light one, whatever the site's theme. `PreviewProbe` sends the
+page's ground with every message, `usePlayback` keeps it, and the stage applies
+it once a run is over (`--panel` and its three neighbours in `globals.css`).
+A tab open across that change shows a white bar on a light page until reloaded,
+because the frame in it is still the old one.
+
+**Checks**: `npm run check` is types, lint and tests, all clean. The invariants
+in `CLAUDE.md` are tests now (`lib/library.test.mjs`).
 
 Bang was the last in. Sound was tried on it and dropped on Ali's word. Its word
 is a variant, off unless asked for. Measure it on a real GPU (`--use-angle=gl`):
@@ -166,32 +176,6 @@ bundles until `3bf5f83`.
 - `next build` while `next dev` runs is fine, but delete `.next/types`
   afterwards. Kill throwaway servers by port.
 
-## Session commit log (newest first, this session)
-
-```
-df29190 Move origin onto the demo shell too
-5d13b40 Move riser and film burn onto the demo shell
-dc41abb Point the metadata at the share image
-0acf0ab Draw the share image
-0ccb063 Add a typecheck script
-74bf53d Remove the specimen band
-947f2ef Remove the old preview frame
-0874b6f Stage: no navbar, no autoplay, no theme toggle, a plainer props list
-d91f5b0 A transition's page is now the transition, full screen
-2245e49 Animate the catalogue filter
-522615c Listing: wider grid, island fixed in place
-49fc136 ASCII field over the listing, footer on the home page only
-74f9ac4 Transitions listing: a staggered grid and a floating filter island
-a3c69db Rebuild the transitions listing as a live grid
-3d00f4c Smooth scrolling with Lenis
-2c8c188 Draft the docs content, section by section
-0de3e42 License the library under MIT
-3d83ed2 Capitalise Curtain across the site
-273e37b Ship the curtain logo: finials and rings, capital C
-```
-
-`git log` has the rest; the house style for messages is in there too.
-
 ## Open items, in priority order
 
 1. **Docs content.** `content/docs-draft.md` is written and waiting on Ali's
@@ -211,9 +195,9 @@ a3c69db Rebuild the transitions listing as a live grid
 
 ## How to drive it
 
-- Lab: `localhost:3000/lab/<slug>`. Stage: `/transitions/<slug>`. Preview:
+- Lab: `localhost:3000/lab/<slug>` (3001 when a session starts its own server). Stage: `/transitions/<slug>`. Preview:
   `/preview/<slug>` and `/b`; `?speed=0.2` (and any prop) in the query.
-- `npm run typecheck` before committing; after a production `next build`,
+- `npm run check` before committing; after a production `next build`,
   clear `.next/types` or `tsc` reads the stale route types.
 - The Playwright browser window is the one Ali screenshots from; navigating it
   opens the page for him. Note `browser_run_code_unsafe` wants an
