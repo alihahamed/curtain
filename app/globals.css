@@ -904,83 +904,84 @@
 }
 
 /*
- * A prop's slider is the rule under it. The tick is the default, and the
- * stretch between the default and where it is now takes the accent, so a
- * changed prop is visible from across the panel.
+ * A number is a box that fills to where it is. The handle is the slider's own
+ * thumb, so what is drawn and what is dragged cannot part. The notch in the
+ * bottom edge is the default, and the handle takes the accent once it has left.
  */
-.prop-track {
-  --at: calc(2px + var(--p) * (100% - 4px));
-  --home: calc(2px + var(--d) * (100% - 4px));
+.field {
+  --height: 3.125rem;
+  --grip: 1.5rem;
+  --in: 6px;
+  --thumb: 3px;
+  --run: calc(100% - 2 * var(--in) - var(--thumb));
+  --ink: var(--foreground);
   position: relative;
-  height: 2.5rem;
+  height: var(--height);
+  overflow: hidden;
+  border-radius: 13px;
+  background:
+    linear-gradient(color-mix(in oklab, var(--ink) 12%, transparent) 0 0) 0 / calc(var(--in) + var(--thumb) / 2 + var(--p) * var(--run)) 100% no-repeat,
+    color-mix(in oklab, var(--ink) 7%, transparent);
 }
-.prop-track::before {
+.field-small {
+  --height: 2.5rem;
+  --grip: 1.125rem;
+  border-radius: 10px;
+}
+.field::after {
   content: '';
   position: absolute;
-  left: var(--home);
-  top: 50%;
-  width: 2px;
-  height: 10px;
-  translate: -50% -50%;
-  background: color-mix(in oklab, var(--foreground) 45%, transparent);
-}
-.prop-range {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  appearance: none;
-  background: none;
-  cursor: ew-resize;
-  touch-action: pan-y;
-  --rail: linear-gradient(
-    90deg,
-    var(--rail-off) min(var(--at), var(--home)),
-    var(--brand) min(var(--at), var(--home)) max(var(--at), var(--home)),
-    var(--rail-off) max(var(--at), var(--home))
-  );
-  --rail-off: color-mix(in oklab, var(--foreground) 16%, transparent);
-}
-.prop-range::-webkit-slider-runnable-track {
-  height: 2px;
-  background: var(--rail);
-}
-.prop-range::-moz-range-track {
-  height: 2px;
-  background: var(--rail);
-}
-.prop-range::-webkit-slider-thumb {
-  appearance: none;
-  width: 4px;
-  height: 20px;
-  margin-top: -9px;
-  border-radius: 2px;
-  background: var(--foreground);
-  transition: scale 150ms ease-out;
-}
-.prop-range::-moz-range-thumb {
-  width: 4px;
-  height: 20px;
-  border: 0;
-  border-radius: 2px;
-  background: var(--foreground);
-  transition: scale 150ms ease-out;
-}
-.prop-range:focus-visible { outline: none; }
-.prop-range:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--brand); outline-offset: 3px; }
-.prop-range:focus-visible::-moz-range-thumb { outline: 2px solid var(--brand); outline-offset: 3px; }
-.prop-range:hover::-webkit-slider-thumb { scale: 1.5 1.15; }
-.prop-range:hover::-moz-range-thumb { scale: 1.5 1.15; }
-.prop-range:active::-webkit-slider-thumb { scale: 1.5 0.9; }
-.prop-range:active::-moz-range-thumb { scale: 1.5 0.9; }
-
-/* The default, named under its tick. Slides back by its own share so it never leaves the rail. */
-.prop-home {
-  position: absolute;
-  top: calc(50% + 0.85rem);
-  left: calc(var(--d) * 100%);
-  translate: calc(var(--d) * -100%) 0;
+  bottom: 0;
+  left: calc(var(--in) + var(--d) * var(--run));
+  width: var(--thumb);
+  height: 5px;
+  border-radius: 2px 2px 0 0;
+  background: color-mix(in oklab, var(--ink) 45%, transparent);
   pointer-events: none;
 }
+.field:has(:focus-visible) {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+.field input {
+  position: absolute;
+  inset: 0 var(--in);
+  width: calc(100% - 2 * var(--in));
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  background: none;
+  outline: none;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.field input::-webkit-slider-runnable-track { height: 100%; }
+.field input::-moz-range-track { height: 100%; background: none; }
+.field input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb);
+  height: var(--grip);
+  margin-top: calc((var(--height) - var(--grip)) / 2);
+  border-radius: 2px;
+  background: var(--ink);
+  transition: scale 150ms ease-out, background-color 150ms ease-out, opacity 150ms ease-out;
+}
+.field input::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--grip);
+  border: 0;
+  border-radius: 2px;
+  background: var(--ink);
+  transition: scale 150ms ease-out, background-color 150ms ease-out, opacity 150ms ease-out;
+}
+.field[data-changed] input::-webkit-slider-thumb { background: var(--brand); }
+.field[data-changed] input::-moz-range-thumb { background: var(--brand); }
+.field[data-crowded] input::-webkit-slider-thumb { opacity: 0.3; }
+.field[data-crowded] input::-moz-range-thumb { opacity: 0.3; }
+.field:hover input::-webkit-slider-thumb { scale: 1 1.3; }
+.field:hover input::-moz-range-thumb { scale: 1 1.3; }
+.field input:active::-webkit-slider-thumb { scale: 1.34 1; }
+.field input:active::-moz-range-thumb { scale: 1.34 1; }
 
 /* A look, picked whole. */
 .look {
