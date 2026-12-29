@@ -61,7 +61,7 @@ full-screen transition page and has no chrome. Pages: `/` (home, the only one
 with the footer), `/transitions` (listing: ASCII shader behind the title, cards that are films (`lib/thumbs.ts`, `scripts/record-thumbs.mjs`), a
 staggered 3-up grid, a fixed filter island, view-transition filtering),
 `/transitions/<slug>` (the stage: the demo full screen, an island, a docs
-panel), `/docs` (one page with an index beside it; sizes in `lib/weights.ts`), `/lab/<slug>`
+panel), `/docs/<topic>` (eleven topics on a sheet: `lib/docs.ts`, `docs-frame.tsx`, `docs-topics.tsx`; sizes in `lib/weights.ts`), `/lab/<slug>`
 (harness), `/brand` (logo judging).
 
 **Preview pages** — all use `DemoPage`, the front of a made-up lamp shop in one
@@ -189,7 +189,7 @@ bundles until `3bf5f83`.
 ## Open items, in priority order
 
 1. **Docs content.** Rewritten on 29 December 2026 from the old draft, with every
-   claim run first. "Why I made it" is in Ali's voice and he has not read it yet.
+   claim run first, and split into topics the same day. Ali has approved "Why I made it".
 2. **Deploying.** The live site does not follow pushes to `main`. Deployed by hand
    on 29 December with `npx vercel --prod --yes` (the login is saved and `.vercel` is
    linked), and all sixteen install links answered there with what is in

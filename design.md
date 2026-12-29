@@ -132,9 +132,23 @@ The page a transition plays over is half of how the transition looks. It also ha
 - After changing a number in `lib/demo-shader.ts`, take the stills in `public/demo` again, or the light will jump as it starts.
 - Judge them in the gallery, at card size, next to the others, before anywhere else.
 
+## Code blocks
+
+- The same box everywhere, and the same box as the install command: the file's name and its icon on the rim, the code on a lighter floor.
+- Coloured like an editor, one hue for each role, in both themes. A colour in CSS or JSON shows a swatch of itself. A terminal has a `$`, drawn and never copied.
+- Lines to add carry a bar and the rest of the file is held back. A line the reader has just changed flashes, then stays lifted.
+
+## Scrollbar
+
+- One everywhere: a rounded pill with nothing behind it. The page's floats over the page, is faint at rest, brightens as it moves and thickens under the pointer. A touch screen keeps its own.
+
 ## Docs page
 
-- One page, so it can be read in one go and searched with the browser. An index beside it on a wide screen, a single row under the nav on a narrow one. Sections are what the reader wants to do, not what the code is called.
+- One topic at a time on a raised sheet, with the index on the ground beside it, or in a row above it on a phone. Every topic has an address of its own (`lib/docs.ts`; the words are in `components/site/docs-topics.tsx`).
+- The cover is @yassine's ember mosaic from openshaders.com, kept to the right so the title has the quiet side. It stays mounted from topic to topic, so it never starts again.
+- The sheets turn with the library's own native core: up for the next topic, down for an earlier one.
+- Words and code share one column; films and galleries run a little wider.
+- Options, palettes and waiting times are read out of the library, so they cannot fall behind it.
 - Every claim on it has been run, and every sample is code that works. Sizes and browser versions carry the date they were checked.
 - It says plainly what does not work. The home page's FAQ says the same things in fewer words.
 
