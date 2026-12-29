@@ -1,0 +1,8 @@
+# Read by the deploy, which sends the folder and not the repository.
+.claude
+.agents
+.playwright-mcp
+.remember
+skills-lock.json
+logos
+content
