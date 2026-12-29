@@ -101,5 +101,10 @@ Every transition gets these for free:
 
 ```bash
 npm run dev                  # demo site, doubles as the registry host
+npm run check                # types, lint and tests. Run it before a commit
 npx shadcn@latest build      # regenerate public/r/*.json from registry.json
 ```
+
+`registry/transitions/` is the source and `components/` is a copy the site plays, so an
+edit to one goes to both. `transitions.css` is inside every item, so after changing it, build
+them all. The tests fail if either is forgotten.
