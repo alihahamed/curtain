@@ -174,7 +174,7 @@ export function TransitionDocs({
     <div ref={root} className="mt-10">
       <nav
         aria-label="On this page"
-        className="docs-in sticky top-0 z-10 -mx-6 flex h-14 items-center justify-between gap-3 border-b border-border bg-background px-6 sm:-mx-9 sm:px-9"
+        className="docs-in sticky top-0 z-10 -mx-6 flex h-14 items-center justify-between gap-3 border-b border-border bg-background pr-16 pl-6 sm:-mx-9 sm:pr-20 sm:pl-9"
         style={{ '--i': 1 } as CSSProperties}
       >
         <div className="no-scrollbar flex h-full gap-4 overflow-x-auto text-[13px] whitespace-nowrap">

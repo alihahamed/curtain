@@ -97,7 +97,7 @@ Before a UI change lands, walk this once: nested corners are concentric, icons s
 
 - A transition's own page is the transition, playing across the whole screen. It has its own layout with no navbar and no footer; nothing sits over the transition but the title panel and the island.
 - The demo waits rather than looping: it plays when you click the stage, press Play or change a prop, so what you watch is what you asked for.
-- One island at the bottom holds everything, in two rows. The top is the style: the looks, then the colours as dots, so changing how it plays never means opening the docs. Under it, show or hide the docs, play, the props panel, the install command, and the two neighbours. No theme toggle; the stage is for watching. Arrow keys move between transitions, R replays, D opens the docs, and the number keys pick a look.
+- One island at the bottom holds everything, in two rows. The top is the style: the looks, then the colours as dots, so changing how it plays never means opening the docs. Under it, show the docs, play, the props panel, the install command, and the two neighbours. No theme toggle; the stage is for watching. Arrow keys move between transitions, R replays, D opens the docs, and the number keys pick a look.
 - No dropdowns. A choice shows all of its options, since there are never more than six.
 - The docs slide in from the left and the transition keeps playing in what is left of the screen. On a phone they cover it as a sheet. No scrollbar, in the panel or in a code block inside it.
 - The docs are where you change things, not only where you read about them. Each prop is a row with its own control, the stage plays the change back once, and the snippet rewrites itself, so what is copied is what was just watched. The props panel on the island turns the same values.
@@ -107,14 +107,15 @@ Before a UI change lands, walk this once: nested corners are concentric, icons s
 - Show it before saying it. Colour presets are tiles, a type is its choices, a default is named under its tick, and in the usage snippet the lines to add are bright while the reader's own layout is held back.
 - How it works opens with a timeline to scale: a curve of how much of the screen is taken, with the page swap flagged on it. It runs off the real frame, and once a prop has changed it shows the timing of the run just watched.
 - Sections have plain headings and no numbers, since they are not a sequence. Props are rows, never a table; a table carried a minimum width and scrolled sideways inside the panel.
-- With the docs open on a wide screen the island centres on the stage, so it never sits on the words.
+- With the docs open on a wide screen the island centres on the stage, so it never sits on the words. It still leaves while a transition plays. Only the knobs keep it, since they hang off it.
+- What opens the docs is on the island and what closes them is in the docs, top right, in reach however far down the words are. The two are never both on screen. Escape and D close them too, and the keyboard's place goes from one button to the other.
 - The sections arrive after the panel does, each one behind the last, a block every 55ms. The panel is what moves; the words only catch up.
 - The props panel is a plain list, one control per row, with no scrollbar in sight.
 - Changing a prop hands it to the page already running, which plays once from where it is. The frame is never reloaded in view; the rare option a transition reads only as it mounts fades out and back. A change made mid-run waits for the run to finish.
 - Every transition offers three looks above its props, each a whole setting picked in one press. A look is named for how it feels, never for its values, and must be reachable with the controls below it.
 - Nothing under the pointer moves. The snippet above the controls grows as props are added, and the panel scrolls by the same amount in the same frame. Buttons that come and go keep their space.
 - The title sits on its own panel, since the demo page behind it brings its own colours.
-- The panels are the other of the page they lie on: white over a dark page, dark over a light one, whatever the site's theme. The same colour as the page left a hairline to find them by. They change over while they are away for a transition, and cross-fade as one piece when the docs or the knobs keep them in view.
+- The panels are the other of the page they lie on: white over a dark page, dark over a light one, whatever the site's theme. The same colour as the page left a hairline to find them by. They change over while they are away for a transition, and cross-fade as one piece when the knobs keep them in view.
 
 ## Demo pages
 

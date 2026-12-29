@@ -105,6 +105,7 @@ export function TransitionStage({
       if ((e.target as HTMLElement | null)?.closest('input, textarea, [contenteditable]')) return
       if (e.key === 'r') replay()
       if (e.key === 'd') setShowDocs((v) => !v)
+      if (e.key === 'Escape') setShowDocs(false)
       const look = looksOf(t)[Number(e.key) - 1]
       if (look) setValues(look.values)
       if (e.key === 'ArrowLeft') router.push(`/transitions/${prev.slug}`)
@@ -124,6 +125,18 @@ export function TransitionStage({
   const [ground, setGround] = useState(opensOn)
   if (!watching && ground !== playback.ground) setGround(playback.ground)
 
+  // The button that opens the docs is on the island and the one that closes them is in
+  // the docs, so each hands the keyboard to the other.
+  const opener = useRef<HTMLButtonElement>(null)
+  const closer = useRef<HTMLButtonElement>(null)
+  const wasOpen = useRef(false)
+  useEffect(() => {
+    if (wasOpen.current === showDocs) return
+    wasOpen.current = showDocs
+    const to = showDocs ? closer.current : opener.current
+    to?.focus({ preventScroll: true })
+  }, [showDocs])
+
   return (
     <div className={`fixed inset-0 flex overflow-hidden bg-background ${watching ? 'stage-playing' : ''}`}>
       <aside
@@ -131,6 +144,14 @@ export function TransitionStage({
         inert={!showDocs}
         className={`stage-docs overflow-y-auto border-border bg-background ${showDocs ? 'stage-docs-open' : ''}`}
       >
+        {/* Takes no room of its own, and stays in the corner however far down the words are. */}
+        <div className="sticky top-0 z-20 h-0">
+          <div className="absolute top-2 right-4 sm:right-7">
+            <IconButton ref={closer} label="Close the docs" onClick={() => setShowDocs(false)}>
+              <X />
+            </IconButton>
+          </div>
+        </div>
         <div className="w-full overflow-x-clip px-6 pt-12 pb-28 sm:px-9">
           <header className="docs-in" style={{ '--i': 0 } as React.CSSProperties}>
             <Link href="/transitions" className="footer-link text-[13px] text-foreground/60">
@@ -181,20 +202,23 @@ export function TransitionStage({
             <Colours t={t} values={values} onChange={setValues} />
           </div>
           <div className="flex items-center justify-center gap-1 p-1.5">
-            <Tip content={showDocs ? 'Hide the words' : 'Read the docs'}>
-              <button
-                type="button"
-                onClick={() => setShowDocs((v) => !v)}
-                aria-pressed={showDocs}
-                aria-label={showDocs ? 'Hide docs' : 'Show docs'}
-                className="nav-control flex h-10 items-center gap-2 rounded-[10px] bg-foreground/[0.06] px-3 text-sm"
-              >
-                {showDocs ? <X className="size-4" aria-hidden="true" /> : <PanelLeftOpen className="size-4" aria-hidden="true" />}
-                <span className="hidden sm:inline">{showDocs ? 'Hide docs' : 'Show docs'}</span>
-              </button>
-            </Tip>
-
-            <span className="mx-0.5 h-6 w-px bg-border" />
+            {!showDocs && (
+              <>
+                <Tip content="Read the docs">
+                  <button
+                    ref={opener}
+                    type="button"
+                    onClick={() => setShowDocs(true)}
+                    aria-label="Show docs"
+                    className="nav-control flex h-10 items-center gap-2 rounded-[10px] bg-foreground/[0.06] px-3 text-sm"
+                  >
+                    <PanelLeftOpen className="size-4" aria-hidden="true" />
+                    <span className="hidden sm:inline">Show docs</span>
+                  </button>
+                </Tip>
+                <span className="mx-0.5 h-6 w-px bg-border" />
+              </>
+            )}
 
             <Tip content="Play it again">
               <IconButton label="Play the transition" onClick={replay}>
