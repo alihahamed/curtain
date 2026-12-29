@@ -132,6 +132,12 @@ The page a transition plays over is half of how the transition looks. It also ha
 - After changing a number in `lib/demo-shader.ts`, take the stills in `public/demo` again, or the light will jump as it starts.
 - Judge them in the gallery, at card size, next to the others, before anywhere else.
 
+## Docs page
+
+- One page, so it can be read in one go and searched with the browser. An index beside it on a wide screen, a single row under the nav on a narrow one. Sections are what the reader wants to do, not what the code is called.
+- Every claim on it has been run, and every sample is code that works. Sizes and browser versions carry the date they were checked.
+- It says plainly what does not work. The home page's FAQ says the same things in fewer words.
+
 ## Gallery thumbnails
 
 The lamp shop is for the stage. In the gallery fifteen of them, each with its own light, fought the site and looked like one another.

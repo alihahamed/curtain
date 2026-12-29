@@ -91,11 +91,15 @@ Every transition gets these for free:
 
 ## Known limits
 
-- **Browser back/forward is not animated.** `next-transition-router` has no popstate
-  handling, so history navigation snaps.
+- **Browser back/forward is not animated.** The page changes straight away.
 - **Overlay transitions cost real time.** The route does not start loading until the leave
   phase finishes — crayon is ~1.75s. Right for a portfolio, wrong for an app.
-- **`router.push()` skips the animation** unless you use `useTransitionRouter`.
+- **`router.push()` skips the animation.** With an overlay transition, `useTransitionRouter`
+  plays it. Native ones play on links only.
+- **Native transitions need** Chrome or Edge 111, Safari 18 or Firefox 144. Older browsers
+  change the page with no animation.
+
+The rest is in [the docs](https://curtain.hiali.dev/docs).
 
 ## Development
 

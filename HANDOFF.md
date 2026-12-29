@@ -61,7 +61,7 @@ full-screen transition page and has no chrome. Pages: `/` (home, the only one
 with the footer), `/transitions` (listing: ASCII shader behind the title, cards that are films (`lib/thumbs.ts`, `scripts/record-thumbs.mjs`), a
 staggered 3-up grid, a fixed filter island, view-transition filtering),
 `/transitions/<slug>` (the stage: the demo full screen, an island, a docs
-panel), `/docs` (one page, built from `content/docs-draft.md`), `/lab/<slug>`
+panel), `/docs` (one page with an index beside it; sizes in `lib/weights.ts`), `/lab/<slug>`
 (harness), `/brand` (logo judging).
 
 **Preview pages** — all use `DemoPage`, the front of a made-up lamp shop in one
@@ -176,13 +176,20 @@ bundles until `3bf5f83`.
 - `next build` while `next dev` runs is fine, but delete `.next/types`
   afterwards. Kill throwaway servers by port.
 
+- Two bugs only a second click could find, fixed in the cores on 29 December 2026.
+  An overlay link clicked while the last page was still being uncovered left the
+  screen covered for good (the old phase reported itself finished in the middle of
+  the new one). And the native core listened on the document, after `next/link`, so
+  the page changed twice and on a busy machine before its snapshot. Test a core
+  change in a fresh `create-next-app` with all of them installed: click, back,
+  forward, click again at 30, 200 and 500ms into the reveal, a page that takes
+  1.5s, `#hash`, `?query`, from half way down, reduced motion; with
+  `cacheComponents` on and off; in Chrome, Firefox and WebKit.
+
 ## Open items, in priority order
 
-1. **Docs content.** `content/docs-draft.md` is written and waiting on Ali's
-   read. Two bracketed notes in it are facts to verify before they go on the
-   page: whether the shadcn MCP server installs from custom registries, and
-   whether Next.js still announces the route to screen readers with each
-   engine. The live `/docs` page is the older, shorter version.
+1. **Docs content.** Rewritten on 29 December 2026 from the old draft, with every
+   claim run first. "Why I made it" is in Ali's voice and he has not read it yet.
 2. **Deploying.** The live site does not follow pushes to `main`. Deployed by hand
    on 29 December with `npx vercel --prod --yes` (the login is saved and `.vercel` is
    linked), and all sixteen install links answered there with what is in
@@ -191,7 +198,7 @@ bundles until `3bf5f83`.
    Vercel, Settings, Git would end the need for it.
 3. **Domain.** Moved to `curtain.hiali.dev` on 27 December 2026: a CNAME at
    Porkbun to `1176280f60e82a58.vercel-dns-017.com`. The address lives in `SITE`
-   in `lib/transitions.ts`, and in `README.md` and `content/docs-draft.md`.
+   in `lib/transitions.ts`, and in `README.md`.
    `curtain-transitions.vercel.app` must go on answering, since it is in
    commands people have already copied.
 
