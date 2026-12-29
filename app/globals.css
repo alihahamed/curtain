@@ -280,8 +280,6 @@
 }
 .search-list {
   padding-right: 4px;
-  scrollbar-width: thin;
-  scrollbar-color: color-mix(in oklab, var(--foreground) 18%, transparent) transparent;
 }
 
 /* Hero entrance: each piece rises in turn. One-shot, so keyframes (design.md). */
@@ -334,7 +332,7 @@
   transition-timing-function: ease-out;
 }
 .install-line:hover {
-  background-color: color-mix(in oklab, var(--foreground) 4%, transparent);
+  background-color: color-mix(in oklab, var(--foreground) 7.5%, transparent);
 }
 /* A new command is drawn across the line, left to right. */
 @keyframes install-draw {
@@ -842,60 +840,89 @@
 }
 
 /*
- * Code colour. The one place on the site where colour carries content rather
- * than state (design.md), because a code block that reads like an editor is
- * worth more than the consistency. One hue per role, held across both themes.
+ * Code, coloured the way an editor would: one hue for each role, held across
+ * both themes. The name of the file sits on the rim, the code on a lighter floor.
  */
-.code-block {
-  --tok-plain: #d6deeb;
-  --tok-keyword: #c792ea;
-  --tok-string: #c3e88d;
-  --tok-tag: #7fdbca;
-  --tok-component: #ffcb6b;
-  --tok-attr: #82aaff;
-  --tok-number: #f78c6c;
-  --tok-punct: #7a8794;
-  --tok-comment: #637777;
-  background: color-mix(in oklab, var(--foreground) 3%, transparent);
+.code-block, .install[data-fixed] {
+  --tok-plain: #ededed;
+  --tok-punct: #a0a0a0;
+  --tok-comment: #8f8f8f;
+  --tok-keyword: #f75f8f;
+  --tok-name: #52a8ff;
+  --tok-attr: #c472fb;
+  --tok-value: #62c073;
+  --tok-number: #ff9907;
   color: var(--tok-plain);
 }
-:root:not(.dark) .code-block {
+:root:not(.dark) :is(.code-block, .install[data-fixed]) {
   --tok-plain: #1c1b1a;
-  --tok-keyword: #7c3aed;
-  --tok-string: #15803d;
-  --tok-tag: #0f766e;
-  --tok-component: #b45309;
-  --tok-attr: #1d4ed8;
-  --tok-number: #c2410c;
   --tok-punct: #6f675a;
-  --tok-comment: #8a8270;
+  --tok-comment: #6f675a;
+  --tok-keyword: #bd1259;
+  --tok-name: #0059d1;
+  --tok-attr: #7a18c4;
+  --tok-value: #0f6e2e;
+  --tok-number: #9a4a00;
 }
 .tok-keyword { color: var(--tok-keyword); }
-.tok-string { color: var(--tok-string); }
-.tok-tag { color: var(--tok-tag); }
-.tok-component { color: var(--tok-component); }
+.tok-component { color: var(--tok-name); }
 .tok-attr { color: var(--tok-attr); }
+.tok-string, .tok-tag { color: var(--tok-value); }
 .tok-number { color: var(--tok-number); }
 .tok-punct { color: var(--tok-punct); }
 .tok-comment { color: var(--tok-comment); font-style: italic; }
+/* The install command, where it sits among code. In the hero it stays quiet. */
+.install[data-fixed] .install-run { color: var(--tok-keyword); }
+.install[data-fixed] .install-name { color: var(--tok-name); }
+/* A colour written in the code, shown beside itself. */
+.tok-colour { color: var(--tok-value); }
+.tok-colour::before {
+  content: '';
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.4em;
+  border-radius: 3px;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--foreground) 22%, transparent);
+  vertical-align: -0.06em;
+}
 
+/* Long lines run out softly at the edge, which is the only sign there is more. */
+.code-floor {
+  background: color-mix(in oklab, var(--foreground) 4.5%, transparent);
+}
+.code-floor pre {
+  mask-image: linear-gradient(to right, black calc(100% - 28px), transparent);
+}
 .code-line {
   display: block;
-  padding-inline: 0.875rem;
+  padding-inline: 0.875rem 1.75rem;
+}
+/* What a terminal shows before a command. Drawn, so it is never copied. */
+.code-line-prompt::before {
+  content: '$';
+  margin-right: 0.7em;
+  color: var(--tok-punct);
 }
 /* The layout the reader already has, held back so the lines to add stand out. */
 .code-line-theirs {
-  opacity: 0.42;
+  opacity: 0.45;
   transition: opacity 200ms ease-out;
 }
-.code-block:hover .code-line-theirs { opacity: 0.75; }
+.code-block:hover .code-line-theirs { opacity: 0.8; }
+.code-line-own {
+  background: color-mix(in oklab, var(--foreground) 5%, transparent);
+  box-shadow: inset 2px 0 color-mix(in oklab, var(--foreground) 45%, transparent);
+}
 /* A line the reader has written, by moving something. Flashes as it changes, then stays lifted. */
 .code-line-lit {
-  background: color-mix(in oklab, var(--foreground) 7%, transparent);
+  background: color-mix(in oklab, var(--foreground) 9%, transparent);
+  box-shadow: inset 2px 0 var(--foreground);
   animation: code-line-lit 600ms ease-out;
 }
 @keyframes code-line-lit {
-  from { background: color-mix(in oklab, var(--foreground) 18%, transparent); }
+  from { background: color-mix(in oklab, var(--foreground) 20%, transparent); }
 }
 
 /*
@@ -1210,6 +1237,79 @@
 .docs-link[aria-current] {
   color: var(--foreground);
 }
+
+.docs-cover {
+  mask-image: linear-gradient(to bottom, black 45%, transparent), linear-gradient(to right, transparent, black 28%);
+  mask-composite: intersect;
+}
+.docs-turn {
+  color: color-mix(in oklab, var(--foreground) 65%, transparent);
+  transition: color 150ms ease-out, background-color 150ms ease-out;
+}
+.docs-turn:hover {
+  color: var(--foreground);
+  background-color: color-mix(in oklab, var(--foreground) 4%, transparent);
+}
+/*
+ * A sheet arriving in the docs (docs-turn.tsx). The last page is held on top of
+ * the next one and lets go at the end; the new sheet and the index, which only
+ * the next page has a name for, come in above both.
+ */
+.sheet-in.vt-sheet .docs-sheet { view-transition-name: docs-sheet; }
+.sheet-in.vt-sheet .docs-nav { view-transition-name: docs-nav; }
+.vt-sheet::view-transition-old(root) {
+  z-index: 1;
+  animation: sheet-leave var(--vt-duration) linear both;
+}
+.vt-sheet::view-transition-new(docs-nav) { animation: none; }
+.vt-sheet::view-transition-new(docs-sheet) {
+  animation: sheet-up var(--vt-duration) cubic-bezier(0.65, 0, 0.15, 1) both;
+}
+.vt-sheet[data-sheet='down']::view-transition-new(docs-sheet) { animation-name: sheet-down; }
+@keyframes sheet-leave { 70% { opacity: 1; } to { opacity: 0; } }
+@keyframes sheet-up { from { clip-path: inset(100% 0 0 round 24px); translate: 0 48px; } to { clip-path: inset(0 round 24px); translate: 0 0; } }
+@keyframes sheet-down { from { clip-path: inset(0 0 100% round 24px); translate: 0 -48px; } to { clip-path: inset(0 round 24px); translate: 0 0; } }
+
+/*
+ * One scrollbar everywhere: a pill with nothing behind it. The page's is drawn
+ * by ScrollBar and floats; anything that scrolls inside the page gets this one.
+ * Firefox takes a width and a colour and no more.
+ */
+@supports not selector(::-webkit-scrollbar) {
+  * { scrollbar-width: thin; scrollbar-color: color-mix(in oklab, var(--foreground) 24%, transparent) transparent; }
+}
+::-webkit-scrollbar { width: 12px; height: 12px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb {
+  border: 4px solid transparent;
+  border-radius: 99px;
+  background: color-mix(in oklab, var(--foreground) 24%, transparent) content-box;
+}
+::-webkit-scrollbar-thumb:hover { background-color: color-mix(in oklab, var(--foreground) 45%, transparent); }
+.own-scrollbar { scrollbar-width: none; }
+.own-scrollbar::-webkit-scrollbar { display: none; }
+.scroll-rail {
+  position: fixed;
+  z-index: 60;
+  top: 6px;
+  right: 0;
+  bottom: 6px;
+  width: 16px;
+  touch-action: none;
+}
+html:not(.own-scrollbar) .scroll-rail, .scroll-rail[data-off] { display: none; }
+.scroll-pill {
+  position: absolute;
+  top: 0;
+  right: 4px;
+  width: 4px;
+  border-radius: 99px;
+  background: var(--foreground);
+  opacity: 0.22;
+  transition: width 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 300ms ease-out;
+}
+.scroll-rail[data-moving] .scroll-pill { opacity: 0.5; }
+.scroll-rail:hover .scroll-pill, .scroll-rail[data-held] .scroll-pill { width: 8px; opacity: 0.7; }
 
 .no-scrollbar {
   scrollbar-width: none;
