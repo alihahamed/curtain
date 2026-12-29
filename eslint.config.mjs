@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Session scratch and installed skills. Neither is ours to keep tidy.
+    ".playwright-mcp/**",
+    ".remember/**",
+    ".claude/**",
+    ".agents/**",
   ]),
 ]);
 
