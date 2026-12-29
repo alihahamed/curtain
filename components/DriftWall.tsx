@@ -302,6 +302,7 @@ const DriftWall = ({
     const inner = (
       <span className={innerClass}>
         {item.image ? (
+          // eslint-disable-next-line @next/next/no-img-element -- lazy, and its size is the tile's
           <img
             src={item.image}
             alt={item.title ?? ''}
