@@ -7,6 +7,7 @@
 export const thumbs: Record<string, { words: [string, string]; pose: number }> = {
   tear: { words: ['Rip', 'Here'], pose: 1400 },
   steps: { words: ['Up', 'Down'], pose: 560 },
+  bang: { words: ['Tick', 'Boom'], pose: 330 },
   folder: { words: ['Lost', 'Found'], pose: 530 },
   light: { words: ['Dusk', 'Dawn'], pose: 340 },
   concertina: { words: ['Fold', 'Open'], pose: 560 },
@@ -15,7 +16,7 @@ export const thumbs: Record<string, { words: [string, string]; pose: number }> =
   corner: { words: ['This', 'That'], pose: 540 },
   cutout: { words: ['Snip', 'Stick'], pose: 230 },
   spaces: { words: ['Next', 'Door'], pose: 125 },
-  burst: { words: ['Pop', 'Bang'], pose: 390 },
+  burst: { words: ['Spin', 'Spark'], pose: 390 },
   block: { words: ['Full', 'Stop'], pose: 1180 },
   crayon: { words: ['Draw', 'Again'], pose: 500 },
   riser: { words: ['Low', 'High'], pose: 365 },

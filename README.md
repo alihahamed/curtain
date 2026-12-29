@@ -87,6 +87,7 @@ Every transition gets these for free:
 | `swing` | none |
 | `corner` | none |
 | `block` | none |
+| `bang` | `gsap`, `next-transition-router` |
 
 ## Known limits
 
