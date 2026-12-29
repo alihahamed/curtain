@@ -1,16 +1,17 @@
 /**
  * The gallery, in the order it is hung: strongest first, loud beside quiet.
+ * The home page shows the first six.
  * `words` is what the two plain pages say, and `pose` is how many milliseconds
  * in its still is taken. Changing either means filming that one again
  * (scripts/record-thumbs.mjs).
  */
 export const thumbs: Record<string, { words: [string, string]; pose: number }> = {
-  tear: { words: ['Rip', 'Here'], pose: 1400 },
   steps: { words: ['Up', 'Down'], pose: 560 },
   bang: { words: ['Tick', 'Boom'], pose: 330 },
   folder: { words: ['Lost', 'Found'], pose: 530 },
   light: { words: ['Dusk', 'Dawn'], pose: 340 },
   concertina: { words: ['Fold', 'Open'], pose: 560 },
+  tear: { words: ['Rip', 'Here'], pose: 1400 },
   swing: { words: ['Shut', 'Ajar'], pose: 500 },
   bands: { words: ['Over', 'Under'], pose: 490 },
   corner: { words: ['This', 'That'], pose: 540 },
