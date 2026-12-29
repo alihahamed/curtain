@@ -2,6 +2,7 @@
 
 import { ChevronLeft, ChevronRight, PanelLeftOpen, Play, Settings2, X } from 'lucide-react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Customize, useCustomize } from '@/components/site/customize'
 import { CopyMenu } from '@/components/site/copy-menu'
@@ -38,6 +39,7 @@ export function TransitionStage({
   opensOn: Ground
 }) {
   const { slug, name, tagline, controls } = t
+  const router = useRouter()
   const frame = useRef<HTMLIFrameElement>(null)
   const { values, setValues, reset, query } = useCustomize(controls)
   const [showDocs, setShowDocs] = useState(false)
@@ -105,12 +107,12 @@ export function TransitionStage({
       if (e.key === 'd') setShowDocs((v) => !v)
       const look = looksOf(t)[Number(e.key) - 1]
       if (look) setValues(look.values)
-      if (e.key === 'ArrowLeft') location.assign(`/transitions/${prev.slug}`)
-      if (e.key === 'ArrowRight') location.assign(`/transitions/${next.slug}`)
+      if (e.key === 'ArrowLeft') router.push(`/transitions/${prev.slug}`)
+      if (e.key === 'ArrowRight') router.push(`/transitions/${next.slug}`)
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [prev.slug, next.slug, replay, setValues, t])
+  }, [prev.slug, next.slug, replay, router, setValues, t])
 
   // With the docs or the knobs open you are reading or tuning, and they stay put.
   const watching = playback.state !== 'idle' && !showDocs && !showProps
