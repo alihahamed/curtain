@@ -894,6 +894,7 @@ export default function RootLayout({ children }) {
       'Drawn on a canvas from one number. Nothing is in the DOM per cell, so cells across is free to go high.',
       'Browser back and forward are not animated \u2014 history navigation snaps.',
     ],
+    inspiredBy: { name: 'Teletech', url: 'https://www.teletech.events/' },
     ready: true,
   },
   {
@@ -954,6 +955,7 @@ export default function RootLayout({ children }) {
       'The slats never resize. The page is clipped into one slot and back out, which is what keeps the row a band instead of turning the screen into stripes.',
       'Browser back and forward are not animated \u2014 history navigation snaps.',
     ],
+    inspiredBy: { name: 'Accordion Productions', url: 'https://www.accordion.net.au/' },
     ready: true,
   },
   {

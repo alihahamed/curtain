@@ -17,6 +17,8 @@ import './transitions.css'
  * can scrub it, the cells stay square on any viewport, and it costs nothing
  * at rest.
  *
+ * Inspired by the transition on teletech.events.
+ *
  *   // app/layout.tsx
  *   <DitherTransition>{children}</DitherTransition>
  */

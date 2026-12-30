@@ -22,6 +22,8 @@ import './transitions.css'
  * them for real would mean a preserve-3d subtree, and nothing inside one of
  * those can be promoted to its own compositor layer.
  *
+ * Inspired by the transition on accordion.net.au.
+ *
  *   // app/layout.tsx
  *   <ConcertinaTransition>{children}</ConcertinaTransition>
  */
